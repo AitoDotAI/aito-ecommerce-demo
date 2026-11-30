@@ -89,3 +89,54 @@ seed that does not generate on main is replaced by the **smallest seed above
 it that generates on main**, found by generating on main only, with no check
 read. Nothing else changes. M1-0 had already been run (seeds 42 and 7: all 24
 files byte-identical to main).
+
+## Amendment 2, 2026-11-30 (Antti 30.11; before any code or generation for it)
+
+Antti, 30.11, on the M1-a failure: pricing findings should be ranked by
+confidence and impact, so low volume sinks on its own; and low volume may
+itself be the finding ("caused by mispricing or ... items we want removed"),
+which "speaks a bit against systematically cutting out all low volume items".
+So M1 keeps its draw from all promoted SKUs (no volume filter), and two more
+planted effects give the shop its low-volume cases. M1's run of 27.11 stands
+as reported (M1-a failed); nothing below rescores it.
+
+A finding made while reading the code: the 15 mispriced SKUs (ADR 0027) have
+their list price raised before history starts, so `raised_since` is 1.0 and
+nothing lowers their demand; they are price outliers of their category only.
+They stay as they are.
+
+### M2, overpriced low sellers (`ON["M2"]`)
+
+10 SKUs (`N_OVERPRICED`), drawn with `stream(seed, "M2")` from the SKUs sorted
+by SKU that are not mispriced, not M1, not `DEMO_ANCHORS` and not launched in
+the window. Their list price is raised in place by a markup drawn per SKU from
+(1.35, 1.55) (`OVERPRICED_MARKUP`), after `plan_promotions` and before the
+catalogue events. Unlike the mispriced, the markup weighs on demand: cart and
+purchase odds × markup^ε, click × markup^(ε/3) (ε the SKU's own elasticity,
+as L2 does for a list-price rise). Offers work on them as on any product.
+
+### M3, dead products (`ON["M3"]`)
+
+10 SKUs (`N_DEAD`), drawn with `stream(seed, "M3")` from the same pool minus
+M2's. Nobody wants them at any price: click, cart and purchase odds × 0.15
+(`DEAD_ODDS`) in every month, on offer or not.
+
+### Checks
+
+Seeds 42, 7, 99 and the **three smallest seeds ≥ 9001 that generate on main
+a9361ab** (found by generating on main only, no check read). Pooled over the
+six. Units are `monthly_sales.units_sold` over the whole window.
+
+| id | what | pass |
+|---|---|---|
+| M23-0 | M2 and M3 off (M1 on): byte-identical to this branch at f692422 with M1 on, seeds 42 and 7; all of M1, M2, M3 off: byte-identical to main a9361ab, seed 42 | identical |
+| M2-a | Σ units of the M2 SKUs, planted ÷ the M2-off generation (same seed) | ≤ 0.80 |
+| M2-b | every M2 SKU's list price ÷ its category's median list price (planted, first month) | ≥ 1.30 for all |
+| M3-a | Σ units of the M3 SKUs, planted ÷ the M3-off generation | ≤ 0.25 |
+| M3-b | Σ units of the M3 SKUs in their offer months ÷ the same months in the M3-off generation | ≤ 0.25 |
+| M1-c | #206 re-check with no volume floor: the misplaced SKUs' pooled share ratio on offer (Σ units ÷ Σ shop units in their offer months, over Σ baseline units ÷ Σ baseline shop units, baseline as Margin watch: full-price months among the 12 before) ÷ the same pooled ratio of all full-price product-months with a baseline, last 8 months | within [0.9, 1.1] |
+
+M1-c uses the six seeds above with M1, M2 and M3 all on. A failed check is
+reported as failed; nothing is moved. The ranking that would put these on the
+shop's pages (impact × confidence, a low-volume finding) is designed in
+aito-shopify, not here, and is Antti's to pick.
