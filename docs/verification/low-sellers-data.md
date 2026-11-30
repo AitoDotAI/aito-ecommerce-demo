@@ -28,6 +28,9 @@ Not tuned or re-run after seeing this. What reading the code shows (diagnosis, n
 - **M1-c passes**: with no volume floor, misplaced promotions sell like full-price products (0.99), as planted. Together with
   27.11's M1-a failure (0.85 on the 27 product-months above the floor), the floor-gated subset was the unrepresentative one.
 
+**The planted M2 and M3 effects are NOT verified.** The data is usable for the demo, but no pricing-finding claim may lean on
+M2 or M3 until an amendment passes.
+
 What a fix would need (not done, Antti's and the CPO's call): an amendment 3 that sets M2/M3's strength on the purchase
 probability (or applies DEAD_ODDS also to the buy-again and checkout paths), a like-for-like M2-b, bars derived from that
 mechanism, and fresh seeds.
