@@ -2134,6 +2134,25 @@ def _misplaced(seed: int, promotions: lifecycle.Promotions) -> frozenset[str]:
     return lifecycle.plan_misplaced(seed, promotions) if planted_switches.ON["M1"] else frozenset()
 
 
+def _low_seller_odds(promotions: lifecycle.Promotions, sku: str) -> tuple[float, float]:
+    """(click, cart-and-purchase) odds of M2's overpriced and M3's dead products: markup^(ε/3) and markup^ε, or DEAD_ODDS on every step."""
+    if sku in promotions.dead:
+        return lifecycle.DEAD_ODDS, lifecycle.DEAD_ODDS
+    markup = promotions.overpriced.get(sku)
+    if markup is None:
+        return 1.0, 1.0
+    eps = promotions.elasticity[sku]
+    return markup ** (eps / 3), markup ** eps
+
+
+def _apply_markups(products: list, events, markups: dict[str, float]) -> None:
+    """M2: the list price is raised from the start (a level, not a rise: `raised_since` stays 1.0)."""
+    for p in products:
+        if p.sku in markups:
+            events.original_list[p.sku] = round(events.original_list[p.sku] * markups[p.sku], 2)
+            p.price_eur = events.list_price(p.sku, _MONTH_WINDOW[-1])
+
+
 def _price_and_state_odds(shop, customer: Customer, product: Product, state) -> tuple[float, float, float]:
     """(click, cart-and-purchase, purchase-only) odds from the product's state,
     its price and its quality: every price effect sits here (ADR 0045)."""
@@ -2156,7 +2175,8 @@ def _price_and_state_odds(shop, customer: Customer, product: Product, state) -> 
     # ADR 0056: what a planted incident does to this customer's odds on this product (the impression pass has no customer history).
     incident = incidents.purchase_odds(shop.events.incidents, shop.incident_hits, customer.customer_id, product, state.month) \
         if hasattr(shop, "incident_hits") else 1.0
-    return click, odds * price * quality * listed * incident, purchase_only
+    low_click, low_odds = _low_seller_odds(shop.promotions, product.sku)
+    return click * low_click, odds * price * quality * listed * incident * low_odds, purchase_only
 
 
 def _merchandising_weight(events: catalogue_events.CatalogueEvents, product: Product, state, hit: bool = True) -> float:
@@ -3483,6 +3503,12 @@ def main() -> None:
     # ADR 0032: launches and price rises, decided before any order too.
     events = catalogue_events.plan_catalogue_events(random.Random(RNG_SEED + 32), products, _MONTH_WINDOW,
                                                     promotions.mispriced)
+    # M2, M3: the low sellers, drawn whatever the switches say; each acts only when its switch is on. The markup is applied to the
+    # list price as if before the events (they read no price; only `original_list` does), so it is a level from the start.
+    low = lifecycle.plan_low_sellers(RNG_SEED, products, promotions, events.launch_month, catalogue_events.DEMO_ANCHORS)
+    promotions = dataclasses.replace(promotions, overpriced=low.overpriced if planted_switches.ON["M2"] else {},
+                                     dead=low.dead if planted_switches.ON["M3"] else frozenset())
+    _apply_markups(products, events, promotions.overpriced)
     # ADR 0056: planted incidents, found in the catalogue by name; each acts only when its switch is on.
     events = dataclasses.replace(events, incidents=incidents.plan(products, catalogue_events.DEMO_ANCHORS))
     # ADR 0062: demand that moves over time; each part acts only when its switch is on.
@@ -3594,6 +3620,9 @@ def main() -> None:
         write_json(answer_key / "nps_comments.json", [{"nps_response_id": rid, **truth} for rid, truth in sorted(history.comment_truth.items())])
     if planted_switches.ON["M1"]:
         write_json(answer_key / "misplaced_promotions.json", [{"sku": sku} for sku in sorted(promotions.misplaced)])
+    if planted_switches.ON["M2"] or planted_switches.ON["M3"]:
+        write_json(answer_key / "low_sellers.json", [{"sku": sku, "kind": "overpriced", "markup": round(k, 4)} for sku, k in sorted(promotions.overpriced.items())]
+                   + [{"sku": sku, "kind": "dead"} for sku in sorted(promotions.dead)])
     if any(planted_switches.ON[i] for i in ("E1", "E2", "E3", "E4")):
         write_json(answer_key / "incidents.json", incidents.answer_key_rows(events.incidents, history.incident_hits))
     write_json(DATA_DIR / "impressions.json", impressions)

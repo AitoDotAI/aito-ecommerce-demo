@@ -140,3 +140,11 @@ M1-c uses the six seeds above with M1, M2 and M3 all on. A failed check is
 reported as failed; nothing is moved. The ranking that would put these on the
 shop's pages (impact × confidence, a low-volume finding) is designed in
 aito-shopify, not here, and is Antti's to pick.
+
+### Amendment 2a, 2026-11-30 (before any generation for amendment 2)
+
+M2's markup is applied right after `plan_catalogue_events` (which needs the
+launches to exclude them), to `original_list` and `price_eur`. The events draw
+nothing from prices, so this is the same list price from the start as "before
+the catalogue events": `raised_since` stays 1.0 and a later rise compounds on
+the marked-up price. The answer key gains `answer_key/low_sellers.json`.
