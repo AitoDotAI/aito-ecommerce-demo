@@ -94,6 +94,10 @@ def product_name_map(products: Iterable[dict], mapping: dict[str, str] = RELEASE
     return out
 
 
+# list keys whose producer writes them sorted (src/customer_facts.py); see Rebrander.value
+SORTED_LISTS = frozenset({"brands", "products"})
+
+
 class Rebrander:
     """Rewrites rows: brand values, brand field values inside derived labels, full product names inside any string
     (longest name first). Dict keys are rewritten the same way as strings."""
@@ -117,10 +121,10 @@ class Rebrander:
             return self.text(v)
         if isinstance(v, list):
             out = [self.value(x, key) for x in v]
-            # a list its producer kept sorted (a profile's brands) stays sorted under the new names
-            if key in BRAND_KEYS and all(isinstance(x, str) for x in v) and v == sorted(v):
-                out = sorted(out)
-            return out
+            # re-sorted only where the producer sorts: src/customer_facts.py writes "brands" and "products" with
+            # sorted(); anything else keeps its written order (favorite_brands is an rng.sample, and a two-item list
+            # that happens to be alphabetical is not a sorted one: S1 caught a re-sort there)
+            return sorted(out) if key in SORTED_LISTS and all(isinstance(x, str) for x in out) else out
         if isinstance(v, dict):
             if isinstance(v.get("field"), str) and v["field"].rsplit(".", 1)[-1] in BRAND_KEYS and v.get("value") in self.mapping:
                 return {**{k: self.value(x, k) for k, x in v.items() if k != "value"}, "value": self.mapping[v["value"]]}

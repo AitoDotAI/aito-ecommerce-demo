@@ -56,11 +56,15 @@ def layout_of(path: Path, text: str, obj) -> str:
     raise ValueError(f"{path}: none of the known layouts reproduces this file byte for byte; not rewriting it")
 
 
+# release 5 as committed on main (its data/ is identical at 169dde1); not HEAD, which holds release 6 once it is committed
+RELEASE_5 = "9405b60"
+
+
 def rebrander_for_release() -> Rebrander:
-    """Built from the release-5 product names as COMMITTED (git HEAD), never from the working tree: once products.json
+    """Built from the release-5 product names as COMMITTED (RELEASE_5), never from the working tree: once products.json
     is rewritten, its names no longer start with a release-5 brand, and a map built from it would miss every name."""
     def committed(rel: str) -> list[dict]:
-        return json.loads(subprocess.run(["git", "show", f"HEAD:data/{rel}"], cwd=DATA.parent, check=True, capture_output=True, text=True).stdout)
+        return json.loads(subprocess.run(["git", "show", f"{RELEASE_5}:data/{rel}"], cwd=DATA.parent, check=True, capture_output=True, text=True).stdout)
     check_mapping()
     # the trial release names its products its own way: both catalogues' names are mapped
     names = product_name_map(committed("products.json")) | product_name_map(committed("trial/products.json"))
@@ -68,9 +72,9 @@ def rebrander_for_release() -> Rebrander:
 
 
 def committed_text(path: Path) -> str | None:
-    """The file as committed at HEAD (release 5), or None for a file git does not track (a generated, ignored one)."""
+    """The file as committed in RELEASE_5, or None for a file git does not track (a generated, ignored one)."""
     rel = path.relative_to(DATA.parent).as_posix()
-    r = subprocess.run(["git", "show", f"HEAD:{rel}"], cwd=DATA.parent, capture_output=True, text=True)
+    r = subprocess.run(["git", "show", f"{RELEASE_5}:{rel}"], cwd=DATA.parent, capture_output=True, text=True)
     return r.stdout if r.returncode == 0 else None
 
 

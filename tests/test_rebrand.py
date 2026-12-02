@@ -79,6 +79,14 @@ def test_names_brand_columns_and_texts_are_rewritten_and_nothing_else():
     assert [w for w, _ in scan_for_real_brands(rows)] == ["[3].first_name", "[3].note"]
 
 
+def test_FAIL_FIRST_a_list_is_re_sorted_only_where_its_producer_sorts():
+    # S1 (2.12): favorite_brands is an rng.sample, so ["Orijen", "Royal Canin"] is a draw that happens to be alphabetical;
+    # a re-sort put it in an order the generator never writes. A customer's "brands" fact is written sorted
+    r = Rebrander({})
+    assert r.value({"favorite_brands": ["Orijen", "Royal Canin"]}) == {"favorite_brands": ["Wildmarrow", "Aurelian Vet"]}
+    assert r.value({"brands": ["Orijen", "Royal Canin"]}) == {"brands": ["Aurelian Vet", "Wildmarrow"]}
+
+
 def test_a_name_that_does_not_start_with_its_brand_is_refused():
     with pytest.raises(ValueError, match="does not start with its brand"):
         product_name_map([{"sku": "S9", "name": "Dog Food by Acana", "brand": "Acana"}])

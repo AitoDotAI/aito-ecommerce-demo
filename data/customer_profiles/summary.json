@@ -583,28 +583,28 @@
  "margin_cut": 0.323,
  "ranking_variables": [
   {
-   "id": "brand:Tundrafield",
-   "label": "Brand: Tundrafield"
+   "id": "brand:Aurelian Vet",
+   "label": "Brand: Aurelian Vet"
   },
   {
    "id": "brand:Fernholm Nutrition Plan",
    "label": "Brand: Fernholm Nutrition Plan"
   },
   {
-   "id": "brand:Wildmarrow",
-   "label": "Brand: Wildmarrow"
-  },
-  {
    "id": "brand:PetNord",
    "label": "Brand: PetNord"
   },
   {
-   "id": "brand:Aurelian Vet",
-   "label": "Brand: Aurelian Vet"
-  },
-  {
    "id": "brand:Tassuliini",
    "label": "Brand: Tassuliini"
+  },
+  {
+   "id": "brand:Tundrafield",
+   "label": "Brand: Tundrafield"
+  },
+  {
+   "id": "brand:Wildmarrow",
+   "label": "Brand: Wildmarrow"
   },
   {
    "id": "category:accessories (cat)",
