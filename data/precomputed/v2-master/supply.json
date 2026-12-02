@@ -27,7 +27,7 @@
     "reorder_queue": [
       {
         "sku": "SKU-PT-0287",
-        "name": "Hill's Science Plan Turkey Cat Food 4kg",
+        "name": "Fernholm Nutrition Plan Turkey Cat Food 4kg",
         "category": "dry-food",
         "supplier": "S-12",
         "lead_time_days": 7,
@@ -69,7 +69,7 @@
       },
       {
         "sku": "SKU-PT-0044",
-        "name": "Eukanuba Senior Lamb Dog Food 12kg",
+        "name": "Kestrova Senior Lamb Dog Food 12kg",
         "category": "dry-food",
         "supplier": "S-09",
         "lead_time_days": 7,
@@ -90,7 +90,7 @@
       },
       {
         "sku": "SKU-PT-0025",
-        "name": "Hill's Science Plan Puppy Lamb Dog Food 15kg, light recipe",
+        "name": "Fernholm Nutrition Plan Puppy Lamb Dog Food 15kg, light recipe",
         "category": "dry-food",
         "supplier": "S-02",
         "lead_time_days": 7,
@@ -111,7 +111,7 @@
       },
       {
         "sku": "SKU-PT-0049",
-        "name": "Eukanuba Grain Free Salmon Dog Food 12kg",
+        "name": "Kestrova Grain Free Salmon Dog Food 12kg",
         "category": "dry-food",
         "supplier": "S-02",
         "lead_time_days": 7,
@@ -132,7 +132,7 @@
       },
       {
         "sku": "SKU-PT-0338",
-        "name": "Whiskas Indoor Salmon Cat Food 12kg",
+        "name": "Purrsy Indoor Salmon Cat Food 12kg",
         "category": "dry-food",
         "supplier": "S-03",
         "lead_time_days": 7,
@@ -153,7 +153,7 @@
       },
       {
         "sku": "SKU-PT-0320",
-        "name": "Orijen Sensitive Salmon Cat Food 15kg",
+        "name": "Wildmarrow Sensitive Salmon Cat Food 15kg",
         "category": "dry-food",
         "supplier": "S-09",
         "lead_time_days": 7,
@@ -216,7 +216,7 @@
       },
       {
         "sku": "SKU-PT-0269",
-        "name": "Royal Canin Sensitive Whitefish Cat Food 12kg",
+        "name": "Aurelian Vet Sensitive Whitefish Cat Food 12kg",
         "category": "dry-food",
         "supplier": "S-06",
         "lead_time_days": 7,
@@ -237,7 +237,7 @@
       },
       {
         "sku": "SKU-PT-0053",
-        "name": "Eukanuba Large Breed Beef Dog Food 12kg",
+        "name": "Kestrova Large Breed Beef Dog Food 12kg",
         "category": "dry-food",
         "supplier": "S-06",
         "lead_time_days": 7,
@@ -258,7 +258,7 @@
       },
       {
         "sku": "SKU-PT-0003",
-        "name": "Royal Canin Large Breed Chicken Dog Food 12kg",
+        "name": "Aurelian Vet Large Breed Chicken Dog Food 12kg",
         "category": "dry-food",
         "supplier": "S-04",
         "lead_time_days": 7,
@@ -279,7 +279,7 @@
       },
       {
         "sku": "SKU-PT-0282",
-        "name": "Hill's Science Plan Indoor Chicken Cat Food 15kg, light recipe",
+        "name": "Fernholm Nutrition Plan Indoor Chicken Cat Food 15kg, light recipe",
         "category": "dry-food",
         "supplier": "S-07",
         "lead_time_days": 7,
@@ -342,7 +342,7 @@
       },
       {
         "sku": "SKU-PT-0276",
-        "name": "Hill's Science Plan Indoor Tuna Cat Food 12kg",
+        "name": "Fernholm Nutrition Plan Indoor Tuna Cat Food 12kg",
         "category": "dry-food",
         "supplier": "S-01",
         "lead_time_days": 7,
@@ -363,7 +363,7 @@
       },
       {
         "sku": "SKU-PT-0356",
-        "name": "Whiskas Sensitive Whitefish Cat Food 7kg",
+        "name": "Purrsy Sensitive Whitefish Cat Food 7kg",
         "category": "dry-food",
         "supplier": "S-09",
         "lead_time_days": 7,
@@ -384,7 +384,7 @@
       },
       {
         "sku": "SKU-PT-0503",
-        "name": "Trixie Carrier, small",
+        "name": "Tassuliini Carrier, small",
         "category": "accessories",
         "supplier": "S-12",
         "lead_time_days": 21,
@@ -405,7 +405,7 @@
       },
       {
         "sku": "SKU-PT-0273",
-        "name": "Hill's Science Plan Sensitive Salmon Cat Food 4kg",
+        "name": "Fernholm Nutrition Plan Sensitive Salmon Cat Food 4kg",
         "category": "dry-food",
         "supplier": "S-10",
         "lead_time_days": 7,
@@ -426,7 +426,7 @@
       },
       {
         "sku": "SKU-PT-0274",
-        "name": "Hill's Science Plan Salmon Cat Food 7kg, light recipe",
+        "name": "Fernholm Nutrition Plan Salmon Cat Food 7kg, light recipe",
         "category": "dry-food",
         "supplier": "S-11",
         "lead_time_days": 7,
@@ -447,7 +447,7 @@
       },
       {
         "sku": "SKU-PT-0042",
-        "name": "Eukanuba Chicken Dog Food 12kg",
+        "name": "Kestrova Chicken Dog Food 12kg",
         "category": "dry-food",
         "supplier": "S-07",
         "lead_time_days": 7,
@@ -468,7 +468,7 @@
       },
       {
         "sku": "SKU-PT-0504",
-        "name": "Trixie Carrier, medium",
+        "name": "Tassuliini Carrier, medium",
         "category": "accessories",
         "supplier": "S-01",
         "lead_time_days": 21,
@@ -489,7 +489,7 @@
       },
       {
         "sku": "SKU-PT-0270",
-        "name": "Royal Canin Grain Free Whitefish Cat Food 7kg",
+        "name": "Aurelian Vet Grain Free Whitefish Cat Food 7kg",
         "category": "dry-food",
         "supplier": "S-07",
         "lead_time_days": 7,
@@ -510,7 +510,7 @@
       },
       {
         "sku": "SKU-PT-0630",
-        "name": "Tetra Tropical Flakes, single",
+        "name": "Aquadotte Tropical Flakes, single",
         "category": "aquarium",
         "supplier": "S-07",
         "lead_time_days": 28,
@@ -531,7 +531,7 @@
       },
       {
         "sku": "SKU-PT-0609",
-        "name": "JBL Filter Pads, single",
+        "name": "Rippleward Filter Pads, single",
         "category": "aquarium",
         "supplier": "S-10",
         "lead_time_days": 28,
@@ -552,7 +552,7 @@
       },
       {
         "sku": "SKU-PT-0094",
-        "name": "Orijen Puppy Beef Dog Food 2kg",
+        "name": "Wildmarrow Puppy Beef Dog Food 2kg",
         "category": "dry-food",
         "supplier": "S-11",
         "lead_time_days": 7,
@@ -615,7 +615,7 @@
       },
       {
         "sku": "SKU-PT-0351",
-        "name": "Whiskas Turkey Cat Food 4kg",
+        "name": "Purrsy Turkey Cat Food 4kg",
         "category": "dry-food",
         "supplier": "S-04",
         "lead_time_days": 7,
@@ -636,7 +636,7 @@
       },
       {
         "sku": "SKU-PT-0038",
-        "name": "Hill's Science Plan Sensitive Turkey Dog Food 2kg",
+        "name": "Fernholm Nutrition Plan Sensitive Turkey Dog Food 2kg",
         "category": "dry-food",
         "supplier": "S-03",
         "lead_time_days": 7,
@@ -657,7 +657,7 @@
       },
       {
         "sku": "SKU-PT-0614",
-        "name": "JBL Tropical Flakes, single",
+        "name": "Rippleward Tropical Flakes, single",
         "category": "aquarium",
         "supplier": "S-03",
         "lead_time_days": 28,
@@ -678,7 +678,7 @@
       },
       {
         "sku": "SKU-PT-0184",
-        "name": "Whimzees Grain Free Daily Dental Treats 200g, medium dogs",
+        "name": "Chewbrite Twists Grain Free Daily Dental Treats 200g, medium dogs",
         "category": "dental-treats",
         "supplier": "S-05",
         "lead_time_days": 14,
@@ -720,7 +720,7 @@
       },
       {
         "sku": "SKU-PT-0117",
-        "name": "Royal Canin Senior Turkey Dog Food 400g",
+        "name": "Aurelian Vet Senior Turkey Dog Food 400g",
         "category": "wet-food",
         "supplier": "S-10",
         "lead_time_days": 10,
@@ -762,7 +762,7 @@
       },
       {
         "sku": "SKU-PT-0387",
-        "name": "Hill's Science Plan Chicken Cat Food 400g, classic recipe",
+        "name": "Fernholm Nutrition Plan Chicken Cat Food 400g, classic recipe",
         "category": "wet-food",
         "supplier": "S-04",
         "lead_time_days": 10,
@@ -783,7 +783,7 @@
       },
       {
         "sku": "SKU-PT-0191",
-        "name": "Whimzees Grain Free Fresh Breath Dental Treats 120g",
+        "name": "Chewbrite Twists Grain Free Fresh Breath Dental Treats 120g",
         "category": "dental-treats",
         "supplier": "S-12",
         "lead_time_days": 14,
@@ -825,7 +825,7 @@
       },
       {
         "sku": "SKU-PT-0400",
-        "name": "Whiskas Salmon Cat Food 400g",
+        "name": "Purrsy Salmon Cat Food 400g",
         "category": "wet-food",
         "supplier": "S-05",
         "lead_time_days": 10,
@@ -846,7 +846,7 @@
       },
       {
         "sku": "SKU-PT-0096",
-        "name": "Orijen Beef Dog Food 2kg",
+        "name": "Wildmarrow Beef Dog Food 2kg",
         "category": "dry-food",
         "supplier": "S-01",
         "lead_time_days": 7,
@@ -867,7 +867,7 @@
       },
       {
         "sku": "SKU-PT-0150",
-        "name": "Eukanuba Large Breed Chicken Dog Food 400g, classic recipe",
+        "name": "Kestrova Large Breed Chicken Dog Food 400g, classic recipe",
         "category": "wet-food",
         "supplier": "S-07",
         "lead_time_days": 10,
@@ -888,7 +888,7 @@
       },
       {
         "sku": "SKU-PT-0188",
-        "name": "Whimzees Grain Free Puppy Dental Treats 80g",
+        "name": "Chewbrite Twists Grain Free Puppy Dental Treats 80g",
         "category": "dental-treats",
         "supplier": "S-09",
         "lead_time_days": 14,
@@ -909,7 +909,7 @@
       },
       {
         "sku": "SKU-PT-0221",
-        "name": "Kong Squeak Ball",
+        "name": "Fetchaboo Squeak Ball",
         "category": "toys",
         "supplier": "S-06",
         "lead_time_days": 21,
@@ -930,7 +930,7 @@
       },
       {
         "sku": "SKU-PT-0054",
-        "name": "Eukanuba Turkey Dog Food 1kg",
+        "name": "Kestrova Turkey Dog Food 1kg",
         "category": "dry-food",
         "supplier": "S-07",
         "lead_time_days": 7,
@@ -951,7 +951,7 @@
       },
       {
         "sku": "SKU-PT-0300",
-        "name": "Acana Tuna Cat Food 2kg",
+        "name": "Tundrafield Tuna Cat Food 2kg",
         "category": "dry-food",
         "supplier": "S-01",
         "lead_time_days": 7,
@@ -972,7 +972,7 @@
       },
       {
         "sku": "SKU-PT-0128",
-        "name": "Hill's Science Plan Large Breed Chicken Dog Food 400g",
+        "name": "Fernholm Nutrition Plan Large Breed Chicken Dog Food 400g",
         "category": "wet-food",
         "supplier": "S-09",
         "lead_time_days": 10,
@@ -993,7 +993,7 @@
       },
       {
         "sku": "SKU-PT-0371",
-        "name": "Royal Canin Beef Cat Food 400g",
+        "name": "Aurelian Vet Beef Cat Food 400g",
         "category": "wet-food",
         "supplier": "S-12",
         "lead_time_days": 10,
@@ -1014,7 +1014,7 @@
       },
       {
         "sku": "SKU-PT-0225",
-        "name": "Kong Tennis Ball, medium",
+        "name": "Fetchaboo Tennis Ball, medium",
         "category": "toys",
         "supplier": "S-10",
         "lead_time_days": 21,
@@ -1035,7 +1035,7 @@
       },
       {
         "sku": "SKU-PT-0092",
-        "name": "Orijen Weight Control Salmon Dog Food 1kg",
+        "name": "Wildmarrow Weight Control Salmon Dog Food 1kg",
         "category": "dry-food",
         "supplier": "S-09",
         "lead_time_days": 7,
@@ -1056,7 +1056,7 @@
       },
       {
         "sku": "SKU-PT-0138",
-        "name": "Hill's Science Plan Large Breed Beef Dog Food 400g",
+        "name": "Fernholm Nutrition Plan Large Breed Beef Dog Food 400g",
         "category": "wet-food",
         "supplier": "S-07",
         "lead_time_days": 10,
@@ -1077,7 +1077,7 @@
       },
       {
         "sku": "SKU-PT-0072",
-        "name": "Acana Beef Dog Food 1kg, value pack",
+        "name": "Tundrafield Beef Dog Food 1kg, value pack",
         "category": "dry-food",
         "supplier": "S-01",
         "lead_time_days": 7,
@@ -1119,7 +1119,7 @@
       },
       {
         "sku": "SKU-PT-0471",
-        "name": "Felix Grain Free Salmon Drops Treats 500g",
+        "name": "Nyamzo Grain Free Salmon Drops Treats 500g",
         "category": "treats",
         "supplier": "S-04",
         "lead_time_days": 14,
@@ -1140,7 +1140,7 @@
       },
       {
         "sku": "SKU-PT-0461",
-        "name": "Whiskas Salmon Drops Treats 200g",
+        "name": "Purrsy Salmon Drops Treats 200g",
         "category": "treats",
         "supplier": "S-06",
         "lead_time_days": 14,
@@ -1161,7 +1161,7 @@
       },
       {
         "sku": "SKU-PT-0332",
-        "name": "Orijen Turkey Cat Food 1kg",
+        "name": "Wildmarrow Turkey Cat Food 1kg",
         "category": "dry-food",
         "supplier": "S-09",
         "lead_time_days": 7,
@@ -1203,7 +1203,7 @@
       },
       {
         "sku": "SKU-PT-0149",
-        "name": "Eukanuba Chicken Dog Food 150g",
+        "name": "Kestrova Chicken Dog Food 150g",
         "category": "wet-food",
         "supplier": "S-06",
         "lead_time_days": 10,
@@ -1245,7 +1245,7 @@
       },
       {
         "sku": "SKU-PT-0014",
-        "name": "Royal Canin Beef Dog Food 1kg",
+        "name": "Aurelian Vet Beef Dog Food 1kg",
         "category": "dry-food",
         "supplier": "S-03",
         "lead_time_days": 7,
@@ -1266,7 +1266,7 @@
       },
       {
         "sku": "SKU-PT-0516",
-        "name": "Trixie Laser Pointer, medium",
+        "name": "Tassuliini Laser Pointer, medium",
         "category": "toys",
         "supplier": "S-01",
         "lead_time_days": 21,
@@ -1287,7 +1287,7 @@
       },
       {
         "sku": "SKU-PT-0506",
-        "name": "Kong Catnip Mouse",
+        "name": "Fetchaboo Catnip Mouse",
         "category": "toys",
         "supplier": "S-03",
         "lead_time_days": 21,
@@ -1308,7 +1308,7 @@
       },
       {
         "sku": "SKU-PT-0382",
-        "name": "Hill's Science Plan Sensitive Salmon Cat Food 85g",
+        "name": "Fernholm Nutrition Plan Sensitive Salmon Cat Food 85g",
         "category": "wet-food",
         "supplier": "S-11",
         "lead_time_days": 10,
@@ -1329,7 +1329,7 @@
       },
       {
         "sku": "SKU-PT-0408",
-        "name": "Whiskas Beef Cat Food 150g, light recipe",
+        "name": "Purrsy Beef Cat Food 150g, light recipe",
         "category": "wet-food",
         "supplier": "S-01",
         "lead_time_days": 10,
@@ -1350,7 +1350,7 @@
       },
       {
         "sku": "SKU-PT-0375",
-        "name": "Royal Canin Sensitive Liver Cat Food 85g, classic recipe",
+        "name": "Aurelian Vet Sensitive Liver Cat Food 85g, classic recipe",
         "category": "wet-food",
         "supplier": "S-04",
         "lead_time_days": 10,
@@ -1392,7 +1392,7 @@
       },
       {
         "sku": "SKU-PT-0129",
-        "name": "Hill's Science Plan Grain Free Chicken Dog Food 85g, light recipe",
+        "name": "Fernholm Nutrition Plan Grain Free Chicken Dog Food 85g, light recipe",
         "category": "wet-food",
         "supplier": "S-10",
         "lead_time_days": 10,
@@ -1413,7 +1413,7 @@
       },
       {
         "sku": "SKU-PT-0380",
-        "name": "Hill's Science Plan Grain Free Tuna Cat Food 150g",
+        "name": "Fernholm Nutrition Plan Grain Free Tuna Cat Food 150g",
         "category": "wet-food",
         "supplier": "S-09",
         "lead_time_days": 10,
@@ -1455,7 +1455,7 @@
       },
       {
         "sku": "SKU-PT-0421",
-        "name": "Felix Salmon Cat Food 85g, light recipe",
+        "name": "Nyamzo Salmon Cat Food 85g, light recipe",
         "category": "wet-food",
         "supplier": "S-02",
         "lead_time_days": 10,
@@ -1476,7 +1476,7 @@
       },
       {
         "sku": "SKU-PT-0126",
-        "name": "Hill's Science Plan Grain Free Chicken Dog Food 85g, classic recipe",
+        "name": "Fernholm Nutrition Plan Grain Free Chicken Dog Food 85g, classic recipe",
         "category": "wet-food",
         "supplier": "S-07",
         "lead_time_days": 10,
@@ -1497,7 +1497,7 @@
       },
       {
         "sku": "SKU-PT-0447",
-        "name": "Sheba Indoor Liver Cat Food 150g",
+        "name": "Velvetbowl Indoor Liver Cat Food 150g",
         "category": "wet-food",
         "supplier": "S-04",
         "lead_time_days": 10,
@@ -1518,7 +1518,7 @@
       },
       {
         "sku": "SKU-PT-0132",
-        "name": "Hill's Science Plan Large Breed Lamb Dog Food 85g",
+        "name": "Fernholm Nutrition Plan Large Breed Lamb Dog Food 85g",
         "category": "wet-food",
         "supplier": "S-01",
         "lead_time_days": 10,
@@ -1560,7 +1560,7 @@
       },
       {
         "sku": "SKU-PT-0389",
-        "name": "Hill's Science Plan Beef Cat Food 85g",
+        "name": "Fernholm Nutrition Plan Beef Cat Food 85g",
         "category": "wet-food",
         "supplier": "S-06",
         "lead_time_days": 10,
@@ -1581,7 +1581,7 @@
       },
       {
         "sku": "SKU-PT-0436",
-        "name": "Sheba Sensitive Tuna Cat Food 85g",
+        "name": "Velvetbowl Sensitive Tuna Cat Food 85g",
         "category": "wet-food",
         "supplier": "S-05",
         "lead_time_days": 10,
@@ -1623,7 +1623,7 @@
       },
       {
         "sku": "SKU-PT-0015",
-        "name": "Royal Canin Weight Control Beef Dog Food 7kg",
+        "name": "Aurelian Vet Weight Control Beef Dog Food 7kg",
         "category": "dry-food",
         "supplier": "S-04",
         "lead_time_days": 7,
@@ -1644,7 +1644,7 @@
       },
       {
         "sku": "SKU-PT-0052",
-        "name": "Eukanuba Beef Dog Food 2kg",
+        "name": "Kestrova Beef Dog Food 2kg",
         "category": "dry-food",
         "supplier": "S-05",
         "lead_time_days": 7,
@@ -1665,7 +1665,7 @@
       },
       {
         "sku": "SKU-PT-0226",
-        "name": "Kong Tennis Ball, large",
+        "name": "Fetchaboo Tennis Ball, large",
         "category": "toys",
         "supplier": "S-11",
         "lead_time_days": 21,
@@ -1686,7 +1686,7 @@
       },
       {
         "sku": "SKU-PT-0407",
-        "name": "Whiskas Beef Cat Food 150g, classic recipe",
+        "name": "Purrsy Beef Cat Food 150g, classic recipe",
         "category": "wet-food",
         "supplier": "S-12",
         "lead_time_days": 10,
@@ -1749,7 +1749,7 @@
       },
       {
         "sku": "SKU-PT-0612",
-        "name": "JBL Aquatic Plants, single",
+        "name": "Rippleward Aquatic Plants, single",
         "category": "aquarium",
         "supplier": "S-01",
         "lead_time_days": 28,
@@ -1772,7 +1772,7 @@
     "overstock": [
       {
         "sku": "SKU-PT-0061",
-        "name": "Acana Lamb Dog Food 12kg",
+        "name": "Tundrafield Lamb Dog Food 12kg",
         "category": "dry-food",
         "current_stock": 32,
         "reorder_point": 3,
@@ -1832,7 +1832,7 @@
       },
       {
         "sku": "SKU-PT-0012",
-        "name": "Royal Canin Salmon Dog Food 12kg",
+        "name": "Aurelian Vet Salmon Dog Food 12kg",
         "category": "dry-food",
         "current_stock": 35,
         "reorder_point": 3,
@@ -1892,7 +1892,7 @@
       },
       {
         "sku": "SKU-PT-0277",
-        "name": "Hill's Science Plan Grain Free Tuna Cat Food 15kg",
+        "name": "Fernholm Nutrition Plan Grain Free Tuna Cat Food 15kg",
         "category": "dry-food",
         "current_stock": 30,
         "reorder_point": 3,
@@ -1952,7 +1952,7 @@
       },
       {
         "sku": "SKU-PT-0267",
-        "name": "Royal Canin Turkey Cat Food 12kg",
+        "name": "Aurelian Vet Turkey Cat Food 12kg",
         "category": "dry-food",
         "current_stock": 33,
         "reorder_point": 3,
@@ -2012,7 +2012,7 @@
       },
       {
         "sku": "SKU-PT-0039",
-        "name": "Hill's Science Plan Grain Free Turkey Dog Food 12kg",
+        "name": "Fernholm Nutrition Plan Grain Free Turkey Dog Food 12kg",
         "category": "dry-food",
         "current_stock": 28,
         "reorder_point": 3,
@@ -2072,7 +2072,7 @@
       },
       {
         "sku": "SKU-PT-0069",
-        "name": "Acana Sensitive Salmon Dog Food 12kg",
+        "name": "Tundrafield Sensitive Salmon Dog Food 12kg",
         "category": "dry-food",
         "current_stock": 31,
         "reorder_point": 3,
@@ -2132,7 +2132,7 @@
       },
       {
         "sku": "SKU-PT-0501",
-        "name": "Trixie Bowl, large",
+        "name": "Tassuliini Bowl, large",
         "category": "accessories",
         "current_stock": 143,
         "reorder_point": 17,
@@ -2252,7 +2252,7 @@
       },
       {
         "sku": "SKU-PT-0334",
-        "name": "Orijen Indoor Whitefish Cat Food 15kg",
+        "name": "Wildmarrow Indoor Whitefish Cat Food 15kg",
         "category": "dry-food",
         "current_stock": 21,
         "reorder_point": 3,
@@ -2372,7 +2372,7 @@
       },
       {
         "sku": "SKU-PT-0279",
-        "name": "Hill's Science Plan Indoor Chicken Cat Food 15kg, classic recipe",
+        "name": "Fernholm Nutrition Plan Indoor Chicken Cat Food 15kg, classic recipe",
         "category": "dry-food",
         "current_stock": 18,
         "reorder_point": 3,
@@ -2432,7 +2432,7 @@
       },
       {
         "sku": "SKU-PT-0293",
-        "name": "Hill's Science Plan Indoor Whitefish Cat Food 12kg",
+        "name": "Fernholm Nutrition Plan Indoor Whitefish Cat Food 12kg",
         "category": "dry-food",
         "current_stock": 20,
         "reorder_point": 3,
@@ -2492,7 +2492,7 @@
       },
       {
         "sku": "SKU-PT-0307",
-        "name": "Acana Senior Turkey Cat Food 7kg",
+        "name": "Tundrafield Senior Turkey Cat Food 7kg",
         "category": "dry-food",
         "current_stock": 28,
         "reorder_point": 3,
@@ -2552,7 +2552,7 @@
       },
       {
         "sku": "SKU-PT-0043",
-        "name": "Eukanuba Chicken Dog Food 7kg",
+        "name": "Kestrova Chicken Dog Food 7kg",
         "category": "dry-food",
         "current_stock": 30,
         "reorder_point": 3,
@@ -2674,7 +2674,7 @@
     "end_of_line": [
       {
         "sku": "SKU-PT-0061",
-        "name": "Acana Lamb Dog Food 12kg",
+        "name": "Tundrafield Lamb Dog Food 12kg",
         "category": "dry-food",
         "current_stock": 32,
         "excess_units": 26,
@@ -2687,7 +2687,7 @@
       },
       {
         "sku": "SKU-PT-0012",
-        "name": "Royal Canin Salmon Dog Food 12kg",
+        "name": "Aurelian Vet Salmon Dog Food 12kg",
         "category": "dry-food",
         "current_stock": 35,
         "excess_units": 29,
@@ -2700,7 +2700,7 @@
       },
       {
         "sku": "SKU-PT-0277",
-        "name": "Hill's Science Plan Grain Free Tuna Cat Food 15kg",
+        "name": "Fernholm Nutrition Plan Grain Free Tuna Cat Food 15kg",
         "category": "dry-food",
         "current_stock": 30,
         "excess_units": 24,
@@ -2713,7 +2713,7 @@
       },
       {
         "sku": "SKU-PT-0267",
-        "name": "Royal Canin Turkey Cat Food 12kg",
+        "name": "Aurelian Vet Turkey Cat Food 12kg",
         "category": "dry-food",
         "current_stock": 33,
         "excess_units": 27,
@@ -2726,7 +2726,7 @@
       },
       {
         "sku": "SKU-PT-0039",
-        "name": "Hill's Science Plan Grain Free Turkey Dog Food 12kg",
+        "name": "Fernholm Nutrition Plan Grain Free Turkey Dog Food 12kg",
         "category": "dry-food",
         "current_stock": 28,
         "excess_units": 22,
@@ -2739,7 +2739,7 @@
       },
       {
         "sku": "SKU-PT-0069",
-        "name": "Acana Sensitive Salmon Dog Food 12kg",
+        "name": "Tundrafield Sensitive Salmon Dog Food 12kg",
         "category": "dry-food",
         "current_stock": 31,
         "excess_units": 25,
@@ -2752,7 +2752,7 @@
       },
       {
         "sku": "SKU-PT-0501",
-        "name": "Trixie Bowl, large",
+        "name": "Tassuliini Bowl, large",
         "category": "accessories",
         "current_stock": 143,
         "excess_units": 109,
@@ -2778,7 +2778,7 @@
       },
       {
         "sku": "SKU-PT-0334",
-        "name": "Orijen Indoor Whitefish Cat Food 15kg",
+        "name": "Wildmarrow Indoor Whitefish Cat Food 15kg",
         "category": "dry-food",
         "current_stock": 21,
         "excess_units": 15,
@@ -2804,7 +2804,7 @@
       },
       {
         "sku": "SKU-PT-0279",
-        "name": "Hill's Science Plan Indoor Chicken Cat Food 15kg, classic recipe",
+        "name": "Fernholm Nutrition Plan Indoor Chicken Cat Food 15kg, classic recipe",
         "category": "dry-food",
         "current_stock": 18,
         "excess_units": 12,
@@ -2817,7 +2817,7 @@
       },
       {
         "sku": "SKU-PT-0293",
-        "name": "Hill's Science Plan Indoor Whitefish Cat Food 12kg",
+        "name": "Fernholm Nutrition Plan Indoor Whitefish Cat Food 12kg",
         "category": "dry-food",
         "current_stock": 20,
         "excess_units": 14,
@@ -2830,7 +2830,7 @@
       },
       {
         "sku": "SKU-PT-0307",
-        "name": "Acana Senior Turkey Cat Food 7kg",
+        "name": "Tundrafield Senior Turkey Cat Food 7kg",
         "category": "dry-food",
         "current_stock": 28,
         "excess_units": 22,
@@ -2843,7 +2843,7 @@
       },
       {
         "sku": "SKU-PT-0043",
-        "name": "Eukanuba Chicken Dog Food 7kg",
+        "name": "Kestrova Chicken Dog Food 7kg",
         "category": "dry-food",
         "current_stock": 30,
         "excess_units": 24,
@@ -2858,7 +2858,7 @@
     "top_movers": [
       {
         "sku": "SKU-PT-0287",
-        "name": "Hill's Science Plan Turkey Cat Food 4kg",
+        "name": "Fernholm Nutrition Plan Turkey Cat Food 4kg",
         "category": "dry-food",
         "avg_monthly_units": 62,
         "last_month_units": 69,
@@ -2867,7 +2867,7 @@
       },
       {
         "sku": "SKU-PT-0434",
-        "name": "Sheba Senior Tuna Cat Food 400g",
+        "name": "Velvetbowl Senior Tuna Cat Food 400g",
         "category": "wet-food",
         "avg_monthly_units": 39,
         "last_month_units": 35,
@@ -2876,7 +2876,7 @@
       },
       {
         "sku": "SKU-PT-0127",
-        "name": "Hill's Science Plan Grain Free Chicken Dog Food 150g",
+        "name": "Fernholm Nutrition Plan Grain Free Chicken Dog Food 150g",
         "category": "wet-food",
         "avg_monthly_units": 34,
         "last_month_units": 25,
@@ -2885,7 +2885,7 @@
       },
       {
         "sku": "SKU-PT-0100",
-        "name": "Orijen Turkey Dog Food 15kg",
+        "name": "Wildmarrow Turkey Dog Food 15kg",
         "category": "dry-food",
         "avg_monthly_units": 27,
         "last_month_units": 31,
@@ -2903,7 +2903,7 @@
       },
       {
         "sku": "SKU-PT-0213",
-        "name": "Trixie Collar, large",
+        "name": "Tassuliini Collar, large",
         "category": "accessories",
         "avg_monthly_units": 23,
         "last_month_units": 36,
@@ -2912,7 +2912,7 @@
       },
       {
         "sku": "SKU-PT-0211",
-        "name": "Trixie Collar, small",
+        "name": "Tassuliini Collar, small",
         "category": "accessories",
         "avg_monthly_units": 22,
         "last_month_units": 19,
@@ -2939,7 +2939,7 @@
       },
       {
         "sku": "SKU-PT-0212",
-        "name": "Trixie Collar, medium",
+        "name": "Tassuliini Collar, medium",
         "category": "accessories",
         "avg_monthly_units": 21,
         "last_month_units": 22,
@@ -2978,7 +2978,7 @@
       },
       {
         "sku": "SKU-PT-0035",
-        "name": "Hill's Science Plan Beef Dog Food 4kg",
+        "name": "Fernholm Nutrition Plan Beef Dog Food 4kg",
         "category": "dry-food",
         "price": {
           "list_price_eur": 33.26,
@@ -2992,7 +2992,7 @@
       },
       {
         "sku": "SKU-PT-0337",
-        "name": "Orijen Sensitive Whitefish Cat Food 12kg",
+        "name": "Wildmarrow Sensitive Whitefish Cat Food 12kg",
         "category": "dry-food",
         "price": {
           "list_price_eur": 82.79,
@@ -3006,7 +3006,7 @@
       },
       {
         "sku": "SKU-PT-0409",
-        "name": "Whiskas Indoor Beef Cat Food 400g",
+        "name": "Purrsy Indoor Beef Cat Food 400g",
         "category": "wet-food",
         "price": {
           "list_price_eur": 4.5,
@@ -3034,7 +3034,7 @@
       },
       {
         "sku": "SKU-PT-0343",
-        "name": "Whiskas Tuna Cat Food 2kg",
+        "name": "Purrsy Tuna Cat Food 2kg",
         "category": "dry-food",
         "price": {
           "list_price_eur": 14.77,
@@ -3062,7 +3062,7 @@
       },
       {
         "sku": "SKU-PT-0380",
-        "name": "Hill's Science Plan Grain Free Tuna Cat Food 150g",
+        "name": "Fernholm Nutrition Plan Grain Free Tuna Cat Food 150g",
         "category": "wet-food",
         "price": {
           "list_price_eur": 1.93,
@@ -3104,7 +3104,7 @@
       },
       {
         "sku": "SKU-PT-0577",
-        "name": "Beaphar Vitamin Drops, twin pack",
+        "name": "Herbellon Vitamin Drops, twin pack",
         "category": "health",
         "price": {
           "list_price_eur": 18.95,
@@ -3118,7 +3118,7 @@
       },
       {
         "sku": "SKU-PT-0107",
-        "name": "Royal Canin Grain Free Lamb Dog Food 400g",
+        "name": "Aurelian Vet Grain Free Lamb Dog Food 400g",
         "category": "wet-food",
         "price": {
           "list_price_eur": 4.69,
@@ -3146,7 +3146,7 @@
       },
       {
         "sku": "SKU-PT-0431",
-        "name": "Felix Grain Free Liver Cat Food 85g",
+        "name": "Nyamzo Grain Free Liver Cat Food 85g",
         "category": "wet-food",
         "price": {
           "list_price_eur": 1.01,
@@ -3188,7 +3188,7 @@
       },
       {
         "sku": "SKU-PT-0655",
-        "name": "JBL pH Adjuster, single",
+        "name": "Rippleward pH Adjuster, single",
         "category": "health",
         "price": {
           "list_price_eur": 21.73,
@@ -3202,7 +3202,7 @@
       },
       {
         "sku": "SKU-PT-0359",
-        "name": "Whiskas Whitefish Cat Food 1kg",
+        "name": "Purrsy Whitefish Cat Food 1kg",
         "category": "dry-food",
         "price": {
           "list_price_eur": 7.4,
@@ -3216,7 +3216,7 @@
       },
       {
         "sku": "SKU-PT-0020",
-        "name": "Hill's Science Plan Chicken Dog Food 4kg",
+        "name": "Fernholm Nutrition Plan Chicken Dog Food 4kg",
         "category": "dry-food",
         "price": {
           "list_price_eur": 33.45,
@@ -3244,7 +3244,7 @@
       },
       {
         "sku": "SKU-PT-0283",
-        "name": "Hill's Science Plan Senior Chicken Cat Food 1kg",
+        "name": "Fernholm Nutrition Plan Senior Chicken Cat Food 1kg",
         "category": "dry-food",
         "price": {
           "list_price_eur": 7.1,
@@ -3258,7 +3258,7 @@
       },
       {
         "sku": "SKU-PT-0362",
-        "name": "Royal Canin Indoor Tuna Cat Food 400g, light recipe",
+        "name": "Aurelian Vet Indoor Tuna Cat Food 400g, light recipe",
         "category": "wet-food",
         "price": {
           "list_price_eur": 4.73,
@@ -3272,7 +3272,7 @@
       },
       {
         "sku": "SKU-PT-0619",
-        "name": "JBL Cichlid Pellets, triple pack",
+        "name": "Rippleward Cichlid Pellets, triple pack",
         "category": "aquarium",
         "price": {
           "list_price_eur": 29.46,
@@ -3286,7 +3286,7 @@
       },
       {
         "sku": "SKU-PT-0140",
-        "name": "Hill's Science Plan Large Breed Turkey Dog Food 85g",
+        "name": "Fernholm Nutrition Plan Large Breed Turkey Dog Food 85g",
         "category": "wet-food",
         "price": {
           "list_price_eur": 1.09,
@@ -3314,7 +3314,7 @@
       },
       {
         "sku": "SKU-PT-0257",
-        "name": "Royal Canin Tuna Cat Food 15kg",
+        "name": "Aurelian Vet Tuna Cat Food 15kg",
         "category": "dry-food",
         "price": {
           "list_price_eur": 100.28,
@@ -3328,7 +3328,7 @@
       },
       {
         "sku": "SKU-PT-0421",
-        "name": "Felix Salmon Cat Food 85g, light recipe",
+        "name": "Nyamzo Salmon Cat Food 85g, light recipe",
         "category": "wet-food",
         "price": {
           "list_price_eur": 1.13,
@@ -3370,7 +3370,7 @@
       },
       {
         "sku": "SKU-PT-0079",
-        "name": "Acana Sensitive Turkey Dog Food 1kg, light recipe",
+        "name": "Tundrafield Sensitive Turkey Dog Food 1kg, light recipe",
         "category": "dry-food",
         "price": {
           "list_price_eur": 6.95,
@@ -3412,7 +3412,7 @@
       },
       {
         "sku": "SKU-PT-0259",
-        "name": "Royal Canin Tuna Cat Food 4kg",
+        "name": "Aurelian Vet Tuna Cat Food 4kg",
         "category": "dry-food",
         "price": {
           "list_price_eur": 31.75,
@@ -3426,7 +3426,7 @@
       },
       {
         "sku": "SKU-PT-0413",
-        "name": "Whiskas Liver Cat Food 85g",
+        "name": "Purrsy Liver Cat Food 85g",
         "category": "wet-food",
         "price": {
           "list_price_eur": 0.99,
@@ -3482,7 +3482,7 @@
       },
       {
         "sku": "SKU-PT-0289",
-        "name": "Hill's Science Plan Grain Free Whitefish Cat Food 1kg",
+        "name": "Fernholm Nutrition Plan Grain Free Whitefish Cat Food 1kg",
         "category": "dry-food",
         "price": {
           "list_price_eur": 6.78,
@@ -3496,7 +3496,7 @@
       },
       {
         "sku": "SKU-PT-0427",
-        "name": "Felix Sensitive Beef Cat Food 150g",
+        "name": "Nyamzo Sensitive Beef Cat Food 150g",
         "category": "wet-food",
         "price": {
           "list_price_eur": 1.74,
@@ -3510,7 +3510,7 @@
       },
       {
         "sku": "SKU-PT-0513",
-        "name": "Trixie Catnip Mouse, small",
+        "name": "Tassuliini Catnip Mouse, small",
         "category": "toys",
         "price": {
           "list_price_eur": 13.06,
@@ -3552,7 +3552,7 @@
       },
       {
         "sku": "SKU-PT-0293",
-        "name": "Hill's Science Plan Indoor Whitefish Cat Food 12kg",
+        "name": "Fernholm Nutrition Plan Indoor Whitefish Cat Food 12kg",
         "category": "dry-food",
         "price": {
           "list_price_eur": 86.37,
@@ -3566,7 +3566,7 @@
       },
       {
         "sku": "SKU-PT-0307",
-        "name": "Acana Senior Turkey Cat Food 7kg",
+        "name": "Tundrafield Senior Turkey Cat Food 7kg",
         "category": "dry-food",
         "price": {
           "list_price_eur": 51.53,
@@ -3580,7 +3580,7 @@
       },
       {
         "sku": "SKU-PT-0148",
-        "name": "Eukanuba Large Breed Chicken Dog Food 150g, light recipe",
+        "name": "Kestrova Large Breed Chicken Dog Food 150g, light recipe",
         "category": "wet-food",
         "price": {
           "list_price_eur": 1.58,
@@ -3594,7 +3594,7 @@
       },
       {
         "sku": "SKU-PT-0016",
-        "name": "Royal Canin Puppy Turkey Dog Food 4kg",
+        "name": "Aurelian Vet Puppy Turkey Dog Food 4kg",
         "category": "dry-food",
         "price": {
           "list_price_eur": 23.43,

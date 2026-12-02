@@ -1,7 +1,8 @@
-"""Data release 6, C2: fictional brands (docs/verification/release6-prereg.md, checks B1 and B2; data/rebrand.py).
+"""Data release 6, C2: fictional brands (docs/notes/2026-12-02-data-release-6-fictional-brands.md; data/rebrand.py).
 
-B1 fails first: the whole-output scan must FIND the real brands in release 5 as committed, and find none once release 5
-is written through the mapping. The real-data cases skip when data/ is not there (a fresh clone without fixtures).
+B2: the mapping is one to one, and the generator now draws with the NEW names only. B1: the whole-output scan finds a
+real brand in any spelling (proved on release-5-shaped rows written here), and finds none in the release as written.
+The real-data cases skip when data/ is not there (a fresh clone without fixtures).
 """
 from __future__ import annotations
 
@@ -27,15 +28,15 @@ have_data = pytest.mark.skipif(not (DATA / "products.json").exists(), reason="re
 # ── B2: the mapping ───────────────────────────────────────────────
 
 
-def test_the_mapping_covers_every_brand_but_the_house_label_one_to_one():
-    check_mapping(RELEASE6_BRANDS, BRAND_CATEGORIES)
-    assert HOUSE_LABEL in BRAND_CATEGORIES and HOUSE_LABEL not in RELEASE6_BRANDS
+def test_the_mapping_is_one_to_one_and_the_generator_draws_with_the_new_names_only():
+    check_mapping(RELEASE6_BRANDS)
+    assert set(BRAND_CATEGORIES) == set(RELEASE6_BRANDS.values()) | {HOUSE_LABEL}
+    assert not list(scan_for_real_brands(sorted(BRAND_CATEGORIES)))
 
 
-def test_the_tiers_are_kept_because_the_generator_draws_with_the_old_names():
-    # the generator still draws with release 5's names (tiers, categories); only the writing maps them
-    assert set(PREMIUM_BRANDS) - {HOUSE_LABEL} <= set(RELEASE6_BRANDS)
-    assert set(MASS_BRANDS) - {HOUSE_LABEL} <= set(RELEASE6_BRANDS)
+def test_the_tiers_are_the_release_5_tiers_under_the_new_names():
+    assert set(PREMIUM_BRANDS) - {HOUSE_LABEL} <= set(RELEASE6_BRANDS.values())
+    assert set(MASS_BRANDS) - {HOUSE_LABEL} <= set(RELEASE6_BRANDS.values())
 
 
 def test_a_broken_mapping_is_refused():
@@ -102,31 +103,39 @@ def test_the_scan_does_not_flag_words_that_only_contain_the_letters(text):
     assert not list(scan_for_real_brands(text)), text
 
 
-@have_data
-def test_FAIL_FIRST_the_scan_finds_the_real_brands_in_release_5_as_committed():
-    found = {t: sum(1 for _ in scan_for_real_brands(_load(t))) for t in ("products", "reviews", "nps_responses", "monthly_sales")}
+RELEASE_5_ROWS = {  # one row of each kind that carried a real brand in release 5, as it was written then
+    "products": [{"sku": "SKU-PT-0003", "name": "Royal Canin Large Breed Chicken Dog Food 12kg", "brand": "Royal Canin"}],
+    "reviews": [{"review_id": "R1", "text": "The Felix Senior Tuna Cat Food 150g is just what we needed."}],
+    "nps_responses": [{"nps_response_id": "N1", "comment": "Ordered the Kong Ball, arrived crushed."}],
+    "monthly_sales": [{"product_sku": "SKU-PT-0287", "brand": "Hill's Science Plan", "units_sold": 3}],
+}
+
+
+def test_FAIL_FIRST_the_scan_finds_the_real_brands_in_release_5_shaped_rows_and_the_mapping_clears_them():
+    found = {t: sum(1 for _ in scan_for_real_brands(rows)) for t, rows in RELEASE_5_ROWS.items()}
     assert all(n > 0 for n in found.values()), found
+    rebrander = Rebrander(product_name_map(RELEASE_5_ROWS["products"]))
+    assert rebrander.value(RELEASE_5_ROWS["products"])[0]["name"] == "Aurelian Vet Large Breed Chicken Dog Food 12kg"
 
 
 @have_data
-def test_release_5_written_through_the_mapping_scans_clean_in_every_table():
-    """Every JSON file the release holds (data/*.json and data/answer_key/*.json; the git-ignored large ones when present)."""
-    rebrander = Rebrander(product_name_map(_load("products")))
-    files = sorted(DATA.glob("*.json")) + sorted((DATA / "answer_key").glob("*.json"))
+def test_the_release_as_written_scans_clean_in_every_table():
+    """B1 on every JSON file the release holds, derived ones included (the git-ignored large ones when present). The
+    recorded assistant conversations are not part of it until their handling is decided (see the release-6 note)."""
+    files = [f for f in sorted(DATA.rglob("*.json")) if "ask_conversations" not in f.parts]
     assert len(files) > 10
     survivors = {}
     for f in files:
         rows = json.loads(f.read_text(encoding="utf-8"))
-        hits = list(scan_for_real_brands(rebrander.value(rows), f.name))
+        hits = list(scan_for_real_brands(rows, str(f.relative_to(DATA))))
         if hits:
             survivors[f.name] = hits[:3]
     assert survivors == {}
 
 
-@have_data
 def test_the_mapping_changes_no_number_and_no_row_count():
     """S1's half that holds by construction: only strings change, so every number, key and length stays."""
-    rebrander = Rebrander(product_name_map(_load("products")))
+    rebrander = Rebrander(product_name_map(RELEASE_5_ROWS["products"]))
 
     def shape(v):
         if isinstance(v, dict):
@@ -135,6 +144,5 @@ def test_the_mapping_changes_no_number_and_no_row_count():
             return [shape(x) for x in v]
         return "<str>" if isinstance(v, str) else v
 
-    for t in ("products", "order_lines", "reviews", "monthly_sales"):
-        before = _load(t)
+    for t, before in RELEASE_5_ROWS.items():
         assert shape(rebrander.rows(before)) == shape(before), t

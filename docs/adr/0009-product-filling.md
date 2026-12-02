@@ -15,7 +15,7 @@
 
 And the demo moment:
 
-> Pick the incomplete "Acana Large Breed Adult" row, watch five
+> Pick the incomplete "Tundrafield Large Breed Adult" row, watch five
 > fields fill with confidence chips, all in one multi-field
 > `_predict` call.
 
@@ -36,8 +36,8 @@ POST /api/v1/_predict
 {
   "from": "products",
   "where": {
-    "name": "Hill's Science Plan Sensitive Turkey Dog Food 2kg",
-    "brand": "Hill's Science Plan"
+    "name": "Fernholm Nutrition Plan Sensitive Turkey Dog Food 2kg",
+    "brand": "Fernholm Nutrition Plan"
   },
   "predict": "dietary",
   "select": ["$p", "feature", { "$why": { ... } }],
@@ -126,7 +126,7 @@ interface FillingResponse {
 
 `GET /api/product-filling?sku=<SKU-PT-NNNN>` — optional. When
 omitted, the service picks a *good* default — the
-`Hill's Science Plan Sensitive Turkey Dog Food 2kg` row (rich
+`Fernholm Nutrition Plan Sensitive Turkey Dog Food 2kg` row (rich
 in tokens; all 5 fields produce high-confidence predictions).
 The candidate dropdown surfaces ~15 fillable SKUs so a demo
 viewer can rotate through different products.
@@ -156,11 +156,11 @@ fields.
 
 ```
 ┌── Picker ──────────────────────────────────────────────────────┐
-│  Incomplete product: [Hill's Sensitive Turkey Dog Food 2kg ▾]   │
+│  Incomplete product: [Fernholm Sensitive Turkey Dog Food 2kg ▾] │
 └────────────────────────────────────────────────────────────────┘
 
 ┌── Input (incomplete) ────────┐    ┌── Aito fills 5 fields ────────┐
-│  Hill's Sci Plan ...        │    │  Hill's Sci Plan ...           │
+│  Fernholm Plan ...          │    │  Fernholm Plan ...             │
 │                              │ →  │                                │
 │  pet_type:   🔒 stored       │    │  pet_type:   dog         91%   │
 │  category:   🔒 stored       │    │  category:   dry-food    87%   │

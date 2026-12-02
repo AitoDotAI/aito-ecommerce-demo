@@ -104,9 +104,9 @@ def test_skus_that_share_a_name_show_as_one_card_the_highest_ranked():
 def test_in_the_sandbox_the_levered_sku_wins_its_name_and_its_rank_change_counts_cards(monkeypatch):
     # Measured: the twin SKU-0564 is the 2nd card. The owner levered SKU-0563.
     fake = FakeAito([product("SKU-W", 0.40, name="Exercise Wheel"),
-                     product("SKU-0564", 0.30, name="Trixie Hideout"),
+                     product("SKU-0564", 0.30, name="Tassuliini Hideout"),
                      product("SKU-F", 0.29, name="Fruit Drops"),
-                     product("SKU-0563", 0.27, name="Trixie Hideout")], last_order="SKU-X")
+                     product("SKU-0563", 0.27, name="Tassuliini Hideout")], last_order="SKU-X")
 
     def levered(client, items, month):
         offer = ScoreAdjustment(aito_p=0.27, offer_band="20+", offer_factor=1.81, rating_band="4",

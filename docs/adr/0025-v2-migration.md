@@ -267,7 +267,7 @@ data:
 | query | v1 | v2 |
 |:--|:--|:--|
 | `_search` `{product_sku.name: {$match: "dog food"}, …}` | total 3475 | total 3475 ✅ |
-| `_recommend`, same `where` | 5 dog foods | bacon treats, cheese treats, **JBL Cichlid Pellets** ❌ |
+| `_recommend`, same `where` | 5 dog foods | bacon treats, cheese treats, **Rippleward Cichlid Pellets** ❌ |
 
 So `_search` applies the filter correctly on v2 while `_recommend` ignores it.
 It is not limited to linked fields — a plain context column is ignored too, so
@@ -275,8 +275,8 @@ the demo's headline segment flip collapses:
 
 | `where: {customer_segment: …}` | cat_owner | dog_owner |
 |:--|:--|:--|
-| v1 | Whiskas cat food / treats | PetNord bacon treats |
-| v2 | Royal Canin cat, then **PetNord bacon/cheese treats** | PetNord bacon treats, JBL Cichlid Pellets |
+| v1 | Purrsy cat food / treats | PetNord bacon treats |
+| v2 | Aurelian Vet cat, then **PetNord bacon/cheese treats** | PetNord bacon treats, Rippleward Cichlid Pellets |
 
 On v2 both segments converge on essentially the same global ranking. That one
 defect explains every remaining failure: the dropped candidate filter *and*

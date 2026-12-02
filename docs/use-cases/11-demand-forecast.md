@@ -29,7 +29,7 @@ where = {
     "units_last_month": 14,            # sales in the latest month; 0 if none
     "pet_type":         "dog",         # denormalised onto monthly_sales
     "category":         "dry-food",
-    "brand":            "Royal Canin",
+    "brand":            "Aurelian Vet",
     "season":           "spring",      # the forecast month's season
 }
 res = client.estimate("monthly_sales", where=where, estimate_field="units_sold")

@@ -4,7 +4,12 @@ The mapping is applied when the release is WRITTEN, after every draw: the genera
 brands, so no draw can see a different string and the sales stay byte-identical (check S1). Only two kinds of string
 change:
 
-- a value of a brand column (`brand`, `product_brand`, `favorite_brands`) that is exactly a release-5 brand;
+- a value of a brand column (`brand`, `product_brand`, `favorite_brands`, and a derived profile's `brands`) that is
+  exactly a release-5 brand;
+- a brand written as a FIELD VALUE inside a derived label or key: `brand:Acana`, `Brand: Hill's Science Plan`,
+  `product_sku.brand=Sheba` ("brand" then ":" or "=" then exactly a release-5 brand);
+- a pattern's clause on a brand field (`{"field": "product_sku.brand", "value": "Sheba"}`) and, in the same pattern,
+  that brand as one whole " · " part of its label ("Whiskas · treats");
 - a FULL product name inside any string (product names, review and NPS texts, experiment titles ...). A product name
   starts with its brand (`_compose_name`), so the new name is the new brand plus the same rest.
 
@@ -38,7 +43,7 @@ RELEASE6_BRANDS: dict[str, str] = {
     "Beaphar": "Herbellon",
 }
 HOUSE_LABEL = "PetNord"
-BRAND_KEYS = frozenset({"brand", "product_brand", "favorite_brands"})
+BRAND_KEYS = frozenset({"brand", "product_brand", "favorite_brands", "brands"})
 
 
 def _brand_pattern(brand: str) -> str:
@@ -90,16 +95,20 @@ def product_name_map(products: Iterable[dict], mapping: dict[str, str] = RELEASE
 
 
 class Rebrander:
-    """Rewrites rows: brand columns by value, full product names inside any string (longest name first)."""
+    """Rewrites rows: brand values, brand field values inside derived labels, full product names inside any string
+    (longest name first). Dict keys are rewritten the same way as strings."""
 
     def __init__(self, name_map: dict[str, str], mapping: dict[str, str] = RELEASE6_BRANDS):
         self.mapping = mapping
         self.name_map = name_map
         names = sorted(name_map, key=len, reverse=True)
         self._names = re.compile("|".join(re.escape(n) for n in names)) if names else None
+        brands = sorted(mapping, key=len, reverse=True)
+        self._field = re.compile(r"(\bbrand\s*[:=]\s*)(" + "|".join(re.escape(b) for b in brands) + r")(?![A-Za-z0-9])", re.IGNORECASE)
 
     def text(self, s: str) -> str:
-        return self._names.sub(lambda m: self.name_map[m.group(0)], s) if self._names else s
+        s = self._names.sub(lambda m: self.name_map[m.group(0)], s) if self._names else s
+        return self._field.sub(lambda m: m.group(1) + self.mapping[m.group(2)], s)
 
     def value(self, v, key: str | None = None):
         if isinstance(v, str):
@@ -107,9 +116,23 @@ class Rebrander:
                 return self.mapping[v]
             return self.text(v)
         if isinstance(v, list):
-            return [self.value(x, key) for x in v]
+            out = [self.value(x, key) for x in v]
+            # a list its producer kept sorted (a profile's brands) stays sorted under the new names
+            if key in BRAND_KEYS and all(isinstance(x, str) for x in v) and v == sorted(v):
+                out = sorted(out)
+            return out
         if isinstance(v, dict):
-            return {k: self.value(x, k) for k, x in v.items()}
+            if isinstance(v.get("field"), str) and v["field"].rsplit(".", 1)[-1] in BRAND_KEYS and v.get("value") in self.mapping:
+                return {**{k: self.value(x, k) for k, x in v.items() if k != "value"}, "value": self.mapping[v["value"]]}
+            out = {(self.value(k) if isinstance(k, str) else k): self.value(x, k) for k, x in v.items()}
+            keys = list(v)
+            if len(keys) > 1 and all(isinstance(k, str) for k in keys) and keys == sorted(keys):  # keys written sorted stay sorted
+                out = {k: out[k] for k in sorted(out)}
+            clause_brands = {c["value"] for c in v.get("clauses") or [] if isinstance(c, dict) and isinstance(c.get("field"), str)
+                             and c["field"].rsplit(".", 1)[-1] in BRAND_KEYS and c.get("value") in self.mapping}
+            if clause_brands and isinstance(out.get("label"), str):
+                out["label"] = " · ".join(self.mapping[part] if part in clause_brands else part for part in out["label"].split(" · "))
+            return out
         return v
 
     def rows(self, rows: list[dict]) -> list[dict]:

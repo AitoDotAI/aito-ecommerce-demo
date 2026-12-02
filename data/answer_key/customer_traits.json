@@ -13,8 +13,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -48,8 +48,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Orijen"
+      "Fernholm Nutrition Plan",
+      "Wildmarrow"
     ]
   },
   {
@@ -68,8 +68,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Trixie"
+      "Aurelian Vet",
+      "Tassuliini"
     ]
   },
   {
@@ -102,8 +102,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Whiskas"
+      "Fetchaboo",
+      "Purrsy"
     ]
   },
   {
@@ -152,8 +152,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
-      "Kong"
+      "Tassuliini",
+      "Fetchaboo"
     ]
   },
   {
@@ -205,8 +205,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Whiskas"
+      "Fetchaboo",
+      "Purrsy"
     ]
   },
   {
@@ -240,8 +240,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Beaphar"
+      "Tassuliini",
+      "Herbellon"
     ]
   },
   {
@@ -292,7 +292,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Eukanuba",
+      "Kestrova",
       "PetNord"
     ]
   },
@@ -311,8 +311,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Felix",
-      "Orijen"
+      "Nyamzo",
+      "Wildmarrow"
     ]
   },
   {
@@ -330,8 +330,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -428,8 +428,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -526,7 +526,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Beaphar"
+      "Herbellon"
     ]
   },
   {
@@ -676,7 +676,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Beaphar"
+      "Herbellon"
     ]
   },
   {
@@ -711,8 +711,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -730,8 +730,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -765,8 +765,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -833,8 +833,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Eukanuba",
-      "Trixie"
+      "Kestrova",
+      "Tassuliini"
     ]
   },
   {
@@ -882,8 +882,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Eukanuba",
-      "Orijen"
+      "Kestrova",
+      "Wildmarrow"
     ]
   },
   {
@@ -900,8 +900,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -933,8 +933,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Sheba"
+      "Fernholm Nutrition Plan",
+      "Velvetbowl"
     ]
   },
   {
@@ -1002,7 +1002,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Kong"
+      "Fetchaboo"
     ]
   },
   {
@@ -1034,8 +1034,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -1054,8 +1054,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
-      "Acana"
+      "Tassuliini",
+      "Tundrafield"
     ]
   },
   {
@@ -1088,8 +1088,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -1122,8 +1122,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -1140,8 +1140,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Acana",
-      "Orijen"
+      "Tundrafield",
+      "Wildmarrow"
     ]
   },
   {
@@ -1174,8 +1174,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Fetchaboo"
     ]
   },
   {
@@ -1223,8 +1223,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Beaphar",
-      "Trixie"
+      "Herbellon",
+      "Tassuliini"
     ]
   },
   {
@@ -1292,8 +1292,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -1311,8 +1311,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -1378,8 +1378,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "JBL",
-      "PetNord"
+      "PetNord",
+      "Rippleward"
     ]
   },
   {
@@ -1397,8 +1397,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -1495,7 +1495,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Tetra",
+      "Aquadotte",
       "PetNord"
     ]
   },
@@ -1513,7 +1513,7 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -1531,7 +1531,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -1550,7 +1550,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
+      "Fetchaboo",
       "PetNord"
     ]
   },
@@ -1570,8 +1570,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Eukanuba",
-      "Acana"
+      "Kestrova",
+      "Tundrafield"
     ]
   },
   {
@@ -1651,8 +1651,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -1687,7 +1687,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -1721,8 +1721,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Acana"
+      "Wildmarrow",
+      "Tundrafield"
     ]
   },
   {
@@ -1802,8 +1802,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Wildmarrow"
     ]
   },
   {
@@ -1837,8 +1837,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -1950,7 +1950,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Beaphar"
+      "Herbellon"
     ]
   },
   {
@@ -1968,8 +1968,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Orijen"
+      "Fernholm Nutrition Plan",
+      "Wildmarrow"
     ]
   },
   {
@@ -2020,8 +2020,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Orijen"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -2054,8 +2054,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Sheba",
-      "Whiskas"
+      "Purrsy",
+      "Velvetbowl"
     ]
   },
   {
@@ -2073,8 +2073,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Acana"
+      "Wildmarrow",
+      "Tundrafield"
     ]
   },
   {
@@ -2092,8 +2092,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
-      "Eukanuba"
+      "Tassuliini",
+      "Kestrova"
     ]
   },
   {
@@ -2128,7 +2128,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Kong"
+      "Fetchaboo"
     ]
   },
   {
@@ -2146,8 +2146,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "PetNord"
+      "PetNord",
+      "Tundrafield"
     ]
   },
   {
@@ -2165,8 +2165,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -2198,8 +2198,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Whiskas"
+      "Purrsy",
+      "Wildmarrow"
     ]
   },
   {
@@ -2234,8 +2234,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Acana",
-      "PetNord"
+      "PetNord",
+      "Tundrafield"
     ]
   },
   {
@@ -2285,8 +2285,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "JBL",
-      "Tetra"
+      "Aquadotte",
+      "Rippleward"
     ]
   },
   {
@@ -2305,7 +2305,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Kong"
+      "Fetchaboo"
     ]
   },
   {
@@ -2324,7 +2324,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -2374,8 +2374,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whimzees",
-      "Acana"
+      "Chewbrite Twists",
+      "Tundrafield"
     ]
   },
   {
@@ -2411,8 +2411,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Eukanuba"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -2476,8 +2476,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -2528,7 +2528,7 @@
     "labels_sensitivity": "low",
     "favorite_brands": [
       "PetNord",
-      "JBL"
+      "Rippleward"
     ]
   },
   {
@@ -2546,8 +2546,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Eukanuba",
-      "Kong"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -2614,8 +2614,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -2649,8 +2649,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -2717,7 +2717,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Eukanuba"
+      "Kestrova"
     ]
   },
   {
@@ -2735,8 +2735,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
-      "Trixie"
+      "Fetchaboo",
+      "Tassuliini"
     ]
   },
   {
@@ -2819,8 +2819,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whimzees",
-      "Eukanuba"
+      "Chewbrite Twists",
+      "Kestrova"
     ]
   },
   {
@@ -2869,7 +2869,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Tetra",
+      "Aquadotte",
       "PetNord"
     ]
   },
@@ -2888,8 +2888,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Kong",
-      "Orijen"
+      "Fetchaboo",
+      "Wildmarrow"
     ]
   },
   {
@@ -3002,8 +3002,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
-      "Trixie"
+      "Fetchaboo",
+      "Tassuliini"
     ]
   },
   {
@@ -3054,8 +3054,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Eukanuba",
-      "Trixie"
+      "Kestrova",
+      "Tassuliini"
     ]
   },
   {
@@ -3106,8 +3106,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Whiskas",
-      "Trixie"
+      "Purrsy",
+      "Tassuliini"
     ]
   },
   {
@@ -3191,7 +3191,7 @@
     "labels_sensitivity": "low",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -3209,8 +3209,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Orijen"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -3242,7 +3242,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Tetra",
+      "Aquadotte",
       "PetNord"
     ]
   },
@@ -3261,8 +3261,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Acana",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Tundrafield"
     ]
   },
   {
@@ -3360,8 +3360,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Royal Canin",
-      "Acana"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -3379,8 +3379,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "PetNord",
-      "Tetra"
+      "Aquadotte",
+      "PetNord"
     ]
   },
   {
@@ -3429,8 +3429,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Eukanuba",
-      "Trixie"
+      "Kestrova",
+      "Tassuliini"
     ]
   },
   {
@@ -3512,8 +3512,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Whiskas",
-      "Kong"
+      "Purrsy",
+      "Fetchaboo"
     ]
   },
   {
@@ -3531,8 +3531,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Whimzees",
-      "Eukanuba"
+      "Chewbrite Twists",
+      "Kestrova"
     ]
   },
   {
@@ -3550,8 +3550,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -3585,8 +3585,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
-      "Hill's Science Plan"
+      "Fetchaboo",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -3604,8 +3604,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Eukanuba",
-      "Acana"
+      "Kestrova",
+      "Tundrafield"
     ]
   },
   {
@@ -3638,8 +3638,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Whiskas"
+      "Fetchaboo",
+      "Purrsy"
     ]
   },
   {
@@ -3656,8 +3656,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Sheba"
+      "Aurelian Vet",
+      "Velvetbowl"
     ]
   },
   {
@@ -3753,8 +3753,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -3771,7 +3771,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Tetra",
+      "Aquadotte",
       "PetNord"
     ]
   },
@@ -3839,8 +3839,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -4080,7 +4080,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -4114,8 +4114,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Kong",
-      "Eukanuba"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -4133,8 +4133,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Royal Canin",
-      "Acana"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -4184,8 +4184,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "PetNord",
-      "Whimzees"
+      "Chewbrite Twists",
+      "PetNord"
     ]
   },
   {
@@ -4266,8 +4266,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -4368,8 +4368,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Beaphar",
-      "Trixie"
+      "Herbellon",
+      "Tassuliini"
     ]
   },
   {
@@ -4386,8 +4386,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -4406,8 +4406,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Eukanuba",
-      "Kong"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -4441,8 +4441,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Beaphar"
+      "Tassuliini",
+      "Herbellon"
     ]
   },
   {
@@ -4476,8 +4476,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Acana"
+      "Wildmarrow",
+      "Tundrafield"
     ]
   },
   {
@@ -4510,8 +4510,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Whiskas",
-      "Royal Canin"
+      "Purrsy",
+      "Aurelian Vet"
     ]
   },
   {
@@ -4561,8 +4561,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -4674,8 +4674,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
-      "Kong"
+      "Tassuliini",
+      "Fetchaboo"
     ]
   },
   {
@@ -4754,8 +4754,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -4898,7 +4898,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -4964,8 +4964,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Beaphar"
+      "Tassuliini",
+      "Herbellon"
     ]
   },
   {
@@ -5013,8 +5013,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -5031,8 +5031,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Acana",
-      "Felix"
+      "Nyamzo",
+      "Tundrafield"
     ]
   },
   {
@@ -5099,8 +5099,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Kong"
+      "Fetchaboo",
+      "Tundrafield"
     ]
   },
   {
@@ -5117,8 +5117,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -5136,8 +5136,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -5173,8 +5173,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -5253,7 +5253,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Hill's Science Plan",
+      "Fernholm Nutrition Plan",
       "PetNord"
     ]
   },
@@ -5305,7 +5305,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Orijen"
+      "Wildmarrow"
     ]
   },
   {
@@ -5355,7 +5355,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Whiskas"
+      "Purrsy"
     ]
   },
   {
@@ -5468,8 +5468,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Felix"
+      "Nyamzo",
+      "Tundrafield"
     ]
   },
   {
@@ -5714,8 +5714,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Kong"
+      "Aurelian Vet",
+      "Fetchaboo"
     ]
   },
   {
@@ -5732,8 +5732,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Royal Canin",
-      "Orijen"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -5784,8 +5784,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Eukanuba"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -5852,8 +5852,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Beaphar",
-      "Trixie"
+      "Herbellon",
+      "Tassuliini"
     ]
   },
   {
@@ -5885,8 +5885,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -5919,8 +5919,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -5986,8 +5986,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -6067,8 +6067,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Eukanuba",
-      "Acana"
+      "Kestrova",
+      "Tundrafield"
     ]
   },
   {
@@ -6100,8 +6100,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "JBL",
-      "PetNord"
+      "PetNord",
+      "Rippleward"
     ]
   },
   {
@@ -6118,7 +6118,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -6284,8 +6284,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -6379,7 +6379,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -6460,8 +6460,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Orijen"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -6496,8 +6496,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Kong"
+      "Wildmarrow",
+      "Fetchaboo"
     ]
   },
   {
@@ -6515,8 +6515,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Kong"
+      "Fetchaboo",
+      "Tundrafield"
     ]
   },
   {
@@ -6533,7 +6533,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
+      "Fetchaboo",
       "PetNord"
     ]
   },
@@ -6583,7 +6583,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Beaphar",
+      "Herbellon",
       "PetNord"
     ]
   },
@@ -6602,8 +6602,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Eukanuba"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -6621,8 +6621,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -6641,8 +6641,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Orijen"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -6659,8 +6659,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -6694,8 +6694,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -6760,8 +6760,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Eukanuba"
+      "Tassuliini",
+      "Kestrova"
     ]
   },
   {
@@ -6862,7 +6862,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Eukanuba"
+      "Kestrova"
     ]
   },
   {
@@ -6880,7 +6880,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Royal Canin",
+      "Aurelian Vet",
       "PetNord"
     ]
   },
@@ -6978,7 +6978,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -6998,7 +6998,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Kong"
+      "Fetchaboo"
     ]
   },
   {
@@ -7032,7 +7032,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -7065,8 +7065,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Acana"
+      "Wildmarrow",
+      "Tundrafield"
     ]
   },
   {
@@ -7114,8 +7114,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Felix"
+      "Fernholm Nutrition Plan",
+      "Nyamzo"
     ]
   },
   {
@@ -7184,8 +7184,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Whimzees"
+      "Aurelian Vet",
+      "Chewbrite Twists"
     ]
   },
   {
@@ -7204,8 +7204,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
-      "Eukanuba"
+      "Tassuliini",
+      "Kestrova"
     ]
   },
   {
@@ -7355,8 +7355,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "PetNord"
+      "PetNord",
+      "Tundrafield"
     ]
   },
   {
@@ -7389,8 +7389,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Tetra",
-      "JBL"
+      "Aquadotte",
+      "Rippleward"
     ]
   },
   {
@@ -7407,8 +7407,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "PetNord",
-      "Tetra"
+      "Aquadotte",
+      "PetNord"
     ]
   },
   {
@@ -7426,8 +7426,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -7542,8 +7542,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -7561,8 +7561,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -7596,8 +7596,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Sheba",
-      "Whiskas"
+      "Purrsy",
+      "Velvetbowl"
     ]
   },
   {
@@ -7615,7 +7615,7 @@
     "labels_sensitivity": "low",
     "favorite_brands": [
       "PetNord",
-      "Kong"
+      "Fetchaboo"
     ]
   },
   {
@@ -7680,8 +7680,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
-      "Whiskas"
+      "Fetchaboo",
+      "Purrsy"
     ]
   },
   {
@@ -7700,8 +7700,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Eukanuba"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -7785,8 +7785,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Beaphar",
-      "Trixie"
+      "Herbellon",
+      "Tassuliini"
     ]
   },
   {
@@ -7836,8 +7836,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Acana"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -7871,8 +7871,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -7889,7 +7889,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Beaphar",
+      "Herbellon",
       "PetNord"
     ]
   },
@@ -7907,7 +7907,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Beaphar",
+      "Herbellon",
       "PetNord"
     ]
   },
@@ -8003,7 +8003,7 @@
     "labels_sensitivity": "low",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -8055,7 +8055,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Orijen"
+      "Wildmarrow"
     ]
   },
   {
@@ -8073,8 +8073,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Orijen"
+      "Fernholm Nutrition Plan",
+      "Wildmarrow"
     ]
   },
   {
@@ -8267,8 +8267,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whimzees",
-      "Kong"
+      "Chewbrite Twists",
+      "Fetchaboo"
     ]
   },
   {
@@ -8348,8 +8348,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Acana"
+      "Tassuliini",
+      "Tundrafield"
     ]
   },
   {
@@ -8382,7 +8382,7 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -8431,7 +8431,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -8465,7 +8465,7 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -8485,8 +8485,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Wildmarrow"
     ]
   },
   {
@@ -8614,7 +8614,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -8697,8 +8697,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "Eukanuba"
+      "Wildmarrow",
+      "Kestrova"
     ]
   },
   {
@@ -8734,7 +8734,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Kong"
+      "Fetchaboo"
     ]
   },
   {
@@ -8767,8 +8767,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -8787,8 +8787,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whimzees",
-      "Kong"
+      "Chewbrite Twists",
+      "Fetchaboo"
     ]
   },
   {
@@ -8823,8 +8823,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Eukanuba"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -8857,8 +8857,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "PetNord",
-      "Tetra"
+      "Aquadotte",
+      "PetNord"
     ]
   },
   {
@@ -8876,8 +8876,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -8960,7 +8960,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Whiskas"
+      "Purrsy"
     ]
   },
   {
@@ -8994,7 +8994,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Eukanuba",
+      "Kestrova",
       "PetNord"
     ]
   },
@@ -9046,8 +9046,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Orijen"
+      "Tundrafield",
+      "Wildmarrow"
     ]
   },
   {
@@ -9179,8 +9179,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whimzees",
-      "Hill's Science Plan"
+      "Chewbrite Twists",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -9230,8 +9230,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Acana",
-      "Trixie"
+      "Tassuliini",
+      "Tundrafield"
     ]
   },
   {
@@ -9265,8 +9265,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -9301,8 +9301,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Eukanuba"
+      "Aurelian Vet",
+      "Kestrova"
     ]
   },
   {
@@ -9319,8 +9319,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -9339,7 +9339,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Kong",
+      "Fetchaboo",
       "PetNord"
     ]
   },
@@ -9375,8 +9375,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -9394,8 +9394,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fetchaboo"
     ]
   },
   {
@@ -9510,8 +9510,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Kong",
-      "Orijen"
+      "Fetchaboo",
+      "Wildmarrow"
     ]
   },
   {
@@ -9597,8 +9597,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -9807,8 +9807,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Kong",
-      "Orijen"
+      "Fetchaboo",
+      "Wildmarrow"
     ]
   },
   {
@@ -9889,7 +9889,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -9908,8 +9908,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Orijen"
+      "Fetchaboo",
+      "Wildmarrow"
     ]
   },
   {
@@ -9926,8 +9926,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -10093,7 +10093,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Eukanuba",
+      "Kestrova",
       "PetNord"
     ]
   },
@@ -10157,8 +10157,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
-      "Orijen"
+      "Tassuliini",
+      "Wildmarrow"
     ]
   },
   {
@@ -10191,7 +10191,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Tetra",
+      "Aquadotte",
       "PetNord"
     ]
   },
@@ -10211,8 +10211,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -10326,8 +10326,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Tetra",
-      "JBL"
+      "Aquadotte",
+      "Rippleward"
     ]
   },
   {
@@ -10472,8 +10472,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -10525,8 +10525,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Whimzees",
-      "Orijen"
+      "Chewbrite Twists",
+      "Wildmarrow"
     ]
   },
   {
@@ -10623,8 +10623,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Felix"
+      "Aurelian Vet",
+      "Nyamzo"
     ]
   },
   {
@@ -10659,7 +10659,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -10676,8 +10676,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Orijen"
+      "Fernholm Nutrition Plan",
+      "Wildmarrow"
     ]
   },
   {
@@ -10711,8 +10711,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Kong"
+      "Tassuliini",
+      "Fetchaboo"
     ]
   },
   {
@@ -10893,8 +10893,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -10975,8 +10975,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Felix"
+      "Nyamzo",
+      "Tundrafield"
     ]
   },
   {
@@ -10995,7 +10995,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -11043,8 +11043,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Whiskas",
-      "Kong"
+      "Purrsy",
+      "Fetchaboo"
     ]
   },
   {
@@ -11109,8 +11109,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Sheba"
+      "Fetchaboo",
+      "Velvetbowl"
     ]
   },
   {
@@ -11127,8 +11127,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Sheba",
-      "Kong"
+      "Velvetbowl",
+      "Fetchaboo"
     ]
   },
   {
@@ -11195,8 +11195,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Trixie"
+      "Fetchaboo",
+      "Tassuliini"
     ]
   },
   {
@@ -11229,8 +11229,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Orijen"
+      "Tundrafield",
+      "Wildmarrow"
     ]
   },
   {
@@ -11280,7 +11280,7 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Whiskas",
+      "Purrsy",
       "PetNord"
     ]
   },
@@ -11300,8 +11300,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Trixie"
+      "Fernholm Nutrition Plan",
+      "Tassuliini"
     ]
   },
   {
@@ -11446,8 +11446,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -11481,8 +11481,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Sheba",
-      "Kong"
+      "Velvetbowl",
+      "Fetchaboo"
     ]
   },
   {
@@ -11499,8 +11499,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -11532,8 +11532,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Sheba",
-      "Whiskas"
+      "Purrsy",
+      "Velvetbowl"
     ]
   },
   {
@@ -11550,8 +11550,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
-      "Sheba"
+      "Tassuliini",
+      "Velvetbowl"
     ]
   },
   {
@@ -11634,8 +11634,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Orijen"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -11669,8 +11669,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Royal Canin",
-      "Kong"
+      "Aurelian Vet",
+      "Fetchaboo"
     ]
   },
   {
@@ -11784,8 +11784,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Acana",
-      "Trixie"
+      "Tassuliini",
+      "Tundrafield"
     ]
   },
   {
@@ -11803,8 +11803,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Whiskas",
-      "Kong"
+      "Purrsy",
+      "Fetchaboo"
     ]
   },
   {
@@ -11935,8 +11935,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "JBL",
-      "PetNord"
+      "PetNord",
+      "Rippleward"
     ]
   },
   {
@@ -11956,7 +11956,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -11989,8 +11989,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
-      "Trixie"
+      "Fetchaboo",
+      "Tassuliini"
     ]
   },
   {
@@ -12054,8 +12054,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -12104,8 +12104,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Royal Canin",
-      "Orijen"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -12252,8 +12252,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Kong",
-      "Eukanuba"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -12335,8 +12335,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "PetNord"
+      "PetNord",
+      "Wildmarrow"
     ]
   },
   {
@@ -12433,7 +12433,7 @@
     "labels_sensitivity": "low",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -12531,7 +12531,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Kong"
+      "Fetchaboo"
     ]
   },
   {
@@ -12662,8 +12662,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
-      "Sheba"
+      "Tassuliini",
+      "Velvetbowl"
     ]
   },
   {
@@ -12681,8 +12681,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -12717,8 +12717,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Eukanuba",
-      "Trixie"
+      "Kestrova",
+      "Tassuliini"
     ]
   },
   {
@@ -12786,8 +12786,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Sheba",
-      "Felix"
+      "Velvetbowl",
+      "Nyamzo"
     ]
   },
   {
@@ -12804,8 +12804,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Whiskas",
-      "Sheba"
+      "Purrsy",
+      "Velvetbowl"
     ]
   },
   {
@@ -12823,8 +12823,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -12906,7 +12906,7 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -12957,8 +12957,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fetchaboo"
     ]
   },
   {
@@ -13007,8 +13007,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
-      "Sheba"
+      "Fetchaboo",
+      "Velvetbowl"
     ]
   },
   {
@@ -13040,8 +13040,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -13074,8 +13074,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Orijen"
+      "Fernholm Nutrition Plan",
+      "Wildmarrow"
     ]
   },
   {
@@ -13124,8 +13124,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Orijen"
+      "Tundrafield",
+      "Wildmarrow"
     ]
   },
   {
@@ -13320,8 +13320,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Eukanuba"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -13389,8 +13389,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
-      "Eukanuba"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -13523,8 +13523,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Eukanuba",
-      "Trixie"
+      "Kestrova",
+      "Tassuliini"
     ]
   },
   {
@@ -13591,8 +13591,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -13627,8 +13627,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Kong"
+      "Aurelian Vet",
+      "Fetchaboo"
     ]
   },
   {
@@ -13804,8 +13804,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -13853,8 +13853,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Kong"
+      "Wildmarrow",
+      "Fetchaboo"
     ]
   },
   {
@@ -13970,8 +13970,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -14004,8 +14004,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -14054,8 +14054,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -14089,8 +14089,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Tassuliini"
     ]
   },
   {
@@ -14170,7 +14170,7 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -14191,8 +14191,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Tassuliini"
     ]
   },
   {
@@ -14209,8 +14209,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Trixie"
+      "Aurelian Vet",
+      "Tassuliini"
     ]
   },
   {
@@ -14229,7 +14229,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Eukanuba"
+      "Kestrova"
     ]
   },
   {
@@ -14329,7 +14329,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Kong"
+      "Fetchaboo"
     ]
   },
   {
@@ -14442,8 +14442,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -14461,8 +14461,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Eukanuba",
-      "Trixie"
+      "Kestrova",
+      "Tassuliini"
     ]
   },
   {
@@ -14527,8 +14527,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fetchaboo"
     ]
   },
   {
@@ -14546,8 +14546,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -14598,7 +14598,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Eukanuba"
+      "Kestrova"
     ]
   },
   {
@@ -14697,8 +14697,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Kong",
-      "Acana"
+      "Fetchaboo",
+      "Tundrafield"
     ]
   },
   {
@@ -14732,7 +14732,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Beaphar",
+      "Herbellon",
       "PetNord"
     ]
   },
@@ -14799,7 +14799,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -14881,8 +14881,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
-      "Beaphar"
+      "Tassuliini",
+      "Herbellon"
     ]
   },
   {
@@ -14964,8 +14964,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -14983,8 +14983,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Kong"
+      "Fernholm Nutrition Plan",
+      "Fetchaboo"
     ]
   },
   {
@@ -15001,8 +15001,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -15148,8 +15148,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Kong",
-      "Whiskas"
+      "Fetchaboo",
+      "Purrsy"
     ]
   },
   {
@@ -15199,8 +15199,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Whiskas"
+      "Purrsy",
+      "Tassuliini"
     ]
   },
   {
@@ -15314,7 +15314,7 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Eukanuba",
+      "Kestrova",
       "PetNord"
     ]
   },
@@ -15332,8 +15332,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Royal Canin",
-      "Acana"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -15351,8 +15351,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Orijen"
+      "Fernholm Nutrition Plan",
+      "Wildmarrow"
     ]
   },
   {
@@ -15370,8 +15370,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Acana"
+      "Wildmarrow",
+      "Tundrafield"
     ]
   },
   {
@@ -15422,7 +15422,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Sheba"
+      "Velvetbowl"
     ]
   },
   {
@@ -15487,7 +15487,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
+      "Fetchaboo",
       "PetNord"
     ]
   },
@@ -15652,8 +15652,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -15670,8 +15670,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Whiskas"
+      "Fetchaboo",
+      "Purrsy"
     ]
   },
   {
@@ -15721,8 +15721,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Kong",
-      "Trixie"
+      "Fetchaboo",
+      "Tassuliini"
     ]
   },
   {
@@ -15740,7 +15740,7 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
+      "Fetchaboo",
       "PetNord"
     ]
   },
@@ -15759,8 +15759,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whimzees",
-      "Trixie"
+      "Chewbrite Twists",
+      "Tassuliini"
     ]
   },
   {
@@ -15778,8 +15778,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Eukanuba"
+      "Fernholm Nutrition Plan",
+      "Kestrova"
     ]
   },
   {
@@ -15813,8 +15813,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "PetNord"
+      "PetNord",
+      "Tundrafield"
     ]
   },
   {
@@ -15832,8 +15832,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -15851,8 +15851,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -15984,7 +15984,7 @@
     "labels_sensitivity": "low",
     "favorite_brands": [
       "PetNord",
-      "Kong"
+      "Fetchaboo"
     ]
   },
   {
@@ -16078,8 +16078,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Beaphar"
+      "Tassuliini",
+      "Herbellon"
     ]
   },
   {
@@ -16113,8 +16113,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Whiskas",
-      "Kong"
+      "Purrsy",
+      "Fetchaboo"
     ]
   },
   {
@@ -16133,7 +16133,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Whiskas"
+      "Purrsy"
     ]
   },
   {
@@ -16150,8 +16150,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -16184,8 +16184,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
-      "Trixie"
+      "Fetchaboo",
+      "Tassuliini"
     ]
   },
   {
@@ -16219,7 +16219,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Beaphar",
+      "Herbellon",
       "PetNord"
     ]
   },
@@ -16238,8 +16238,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Royal Canin",
-      "Trixie"
+      "Aurelian Vet",
+      "Tassuliini"
     ]
   },
   {
@@ -16273,8 +16273,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -16337,8 +16337,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "PetNord",
-      "Tetra"
+      "Aquadotte",
+      "PetNord"
     ]
   },
   {
@@ -16355,8 +16355,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -16373,8 +16373,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whiskas",
-      "Trixie"
+      "Purrsy",
+      "Tassuliini"
     ]
   },
   {
@@ -16440,7 +16440,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Tetra",
+      "Aquadotte",
       "PetNord"
     ]
   },
@@ -16460,7 +16460,7 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
+      "Fetchaboo",
       "PetNord"
     ]
   },
@@ -16478,8 +16478,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Whiskas"
+      "Fetchaboo",
+      "Purrsy"
     ]
   },
   {
@@ -16530,8 +16530,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Acana"
+      "Wildmarrow",
+      "Tundrafield"
     ]
   },
   {
@@ -16550,8 +16550,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Kong"
+      "Fernholm Nutrition Plan",
+      "Fetchaboo"
     ]
   },
   {
@@ -16648,7 +16648,7 @@
     "labels_sensitivity": "low",
     "favorite_brands": [
       "PetNord",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -16763,7 +16763,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Eukanuba"
+      "Kestrova"
     ]
   },
   {
@@ -16781,8 +16781,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Wildmarrow"
     ]
   },
   {
@@ -16847,7 +16847,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -16927,8 +16927,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Eukanuba",
-      "Acana"
+      "Kestrova",
+      "Tundrafield"
     ]
   },
   {
@@ -16994,7 +16994,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -17012,8 +17012,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Acana"
+      "Wildmarrow",
+      "Tundrafield"
     ]
   },
   {
@@ -17062,8 +17062,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Kong",
-      "Trixie"
+      "Fetchaboo",
+      "Tassuliini"
     ]
   },
   {
@@ -17082,8 +17082,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Orijen"
+      "Fernholm Nutrition Plan",
+      "Wildmarrow"
     ]
   },
   {
@@ -17117,8 +17117,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -17136,8 +17136,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Kong",
-      "Acana"
+      "Fetchaboo",
+      "Tundrafield"
     ]
   },
   {
@@ -17312,8 +17312,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -17331,8 +17331,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Tundrafield"
     ]
   },
   {
@@ -17444,8 +17444,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "PetNord"
+      "PetNord",
+      "Wildmarrow"
     ]
   },
   {
@@ -17511,7 +17511,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -17562,8 +17562,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Beaphar",
-      "Trixie"
+      "Herbellon",
+      "Tassuliini"
     ]
   },
   {
@@ -17662,8 +17662,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Trixie"
+      "Fernholm Nutrition Plan",
+      "Tassuliini"
     ]
   },
   {
@@ -17728,8 +17728,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Acana"
+      "Fetchaboo",
+      "Tundrafield"
     ]
   },
   {
@@ -17762,8 +17762,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -17796,8 +17796,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
-      "Sheba"
+      "Tassuliini",
+      "Velvetbowl"
     ]
   },
   {
@@ -17846,8 +17846,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whiskas",
-      "Trixie"
+      "Purrsy",
+      "Tassuliini"
     ]
   },
   {
@@ -17945,8 +17945,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Sheba"
+      "Aurelian Vet",
+      "Velvetbowl"
     ]
   },
   {
@@ -18041,8 +18041,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "JBL",
-      "PetNord"
+      "PetNord",
+      "Rippleward"
     ]
   },
   {
@@ -18090,8 +18090,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Tetra",
-      "JBL"
+      "Aquadotte",
+      "Rippleward"
     ]
   },
   {
@@ -18109,8 +18109,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Kong",
-      "Trixie"
+      "Fetchaboo",
+      "Tassuliini"
     ]
   },
   {
@@ -18143,8 +18143,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Orijen"
+      "Fernholm Nutrition Plan",
+      "Wildmarrow"
     ]
   },
   {
@@ -18209,8 +18209,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whimzees",
-      "Royal Canin"
+      "Chewbrite Twists",
+      "Aurelian Vet"
     ]
   },
   {
@@ -18244,8 +18244,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Trixie"
+      "Tassuliini",
+      "Wildmarrow"
     ]
   },
   {
@@ -18263,7 +18263,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
+      "Fetchaboo",
       "PetNord"
     ]
   },
@@ -18348,7 +18348,7 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
+      "Aurelian Vet",
       "PetNord"
     ]
   },
@@ -18366,8 +18366,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Kong",
-      "Whiskas"
+      "Fetchaboo",
+      "Purrsy"
     ]
   },
   {
@@ -18466,8 +18466,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Orijen"
+      "Fernholm Nutrition Plan",
+      "Wildmarrow"
     ]
   },
   {
@@ -18549,7 +18549,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Orijen"
+      "Wildmarrow"
     ]
   },
   {
@@ -18567,8 +18567,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Kong",
-      "Eukanuba"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -18585,7 +18585,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Tetra",
+      "Aquadotte",
       "PetNord"
     ]
   },
@@ -18603,8 +18603,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Tetra",
-      "JBL"
+      "Aquadotte",
+      "Rippleward"
     ]
   },
   {
@@ -18639,8 +18639,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -18721,7 +18721,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -18836,8 +18836,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Whiskas",
-      "Kong"
+      "Purrsy",
+      "Fetchaboo"
     ]
   },
   {
@@ -18918,8 +18918,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -18955,8 +18955,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -19006,7 +19006,7 @@
     "labels_sensitivity": "low",
     "favorite_brands": [
       "PetNord",
-      "Sheba"
+      "Velvetbowl"
     ]
   },
   {
@@ -19024,8 +19024,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -19072,8 +19072,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Felix"
+      "Fernholm Nutrition Plan",
+      "Nyamzo"
     ]
   },
   {
@@ -19153,8 +19153,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "JBL",
-      "PetNord"
+      "PetNord",
+      "Rippleward"
     ]
   },
   {
@@ -19186,8 +19186,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -19222,8 +19222,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -19241,8 +19241,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -19277,8 +19277,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Trixie"
+      "Fernholm Nutrition Plan",
+      "Tassuliini"
     ]
   },
   {
@@ -19424,8 +19424,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Sheba",
-      "Royal Canin"
+      "Velvetbowl",
+      "Aurelian Vet"
     ]
   },
   {
@@ -19506,8 +19506,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -19541,8 +19541,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -19686,8 +19686,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -19784,8 +19784,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Whiskas"
+      "Purrsy",
+      "Wildmarrow"
     ]
   },
   {
@@ -19885,8 +19885,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Royal Canin",
-      "Kong"
+      "Aurelian Vet",
+      "Fetchaboo"
     ]
   },
   {
@@ -19905,7 +19905,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Beaphar"
+      "Herbellon"
     ]
   },
   {
@@ -20001,8 +20001,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Tundrafield"
     ]
   },
   {
@@ -20068,8 +20068,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Orijen"
+      "Fernholm Nutrition Plan",
+      "Wildmarrow"
     ]
   },
   {
@@ -20119,8 +20119,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Orijen"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -20251,7 +20251,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -20333,8 +20333,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Eukanuba",
-      "Trixie"
+      "Kestrova",
+      "Tassuliini"
     ]
   },
   {
@@ -20368,8 +20368,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -20433,7 +20433,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Beaphar",
+      "Herbellon",
       "PetNord"
     ]
   },
@@ -20501,8 +20501,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -20627,7 +20627,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Felix",
+      "Nyamzo",
       "PetNord"
     ]
   },
@@ -20662,8 +20662,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -20730,7 +20730,7 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
+      "Fetchaboo",
       "PetNord"
     ]
   },
@@ -20827,8 +20827,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "JBL",
-      "Tetra"
+      "Aquadotte",
+      "Rippleward"
     ]
   },
   {
@@ -20847,8 +20847,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Acana"
+      "Wildmarrow",
+      "Tundrafield"
     ]
   },
   {
@@ -20932,8 +20932,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Trixie"
+      "Fetchaboo",
+      "Tassuliini"
     ]
   },
   {
@@ -21044,7 +21044,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Royal Canin",
+      "Aurelian Vet",
       "PetNord"
     ]
   },
@@ -21112,8 +21112,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Beaphar",
-      "Trixie"
+      "Herbellon",
+      "Tassuliini"
     ]
   },
   {
@@ -21132,8 +21132,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Eukanuba",
-      "Kong"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -21151,8 +21151,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Eukanuba",
-      "Trixie"
+      "Kestrova",
+      "Tassuliini"
     ]
   },
   {
@@ -21284,8 +21284,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Kong"
+      "Wildmarrow",
+      "Fetchaboo"
     ]
   },
   {
@@ -21303,8 +21303,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Acana"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -21321,8 +21321,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Tetra",
-      "JBL"
+      "Aquadotte",
+      "Rippleward"
     ]
   },
   {
@@ -21372,8 +21372,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Orijen"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -21489,8 +21489,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Orijen"
+      "Fernholm Nutrition Plan",
+      "Wildmarrow"
     ]
   },
   {
@@ -21570,8 +21570,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -21668,8 +21668,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
-      "Acana"
+      "Tassuliini",
+      "Tundrafield"
     ]
   },
   {
@@ -21686,8 +21686,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Acana",
-      "Orijen"
+      "Tundrafield",
+      "Wildmarrow"
     ]
   },
   {
@@ -21720,8 +21720,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -21771,7 +21771,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
+      "Fetchaboo",
       "PetNord"
     ]
   },
@@ -21822,8 +21822,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
-      "Trixie"
+      "Fetchaboo",
+      "Tassuliini"
     ]
   },
   {
@@ -21875,7 +21875,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -21909,8 +21909,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
-      "Acana"
+      "Tassuliini",
+      "Tundrafield"
     ]
   },
   {
@@ -21962,8 +21962,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Eukanuba",
-      "Acana"
+      "Kestrova",
+      "Tundrafield"
     ]
   },
   {
@@ -22122,7 +22122,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Eukanuba",
+      "Kestrova",
       "PetNord"
     ]
   },
@@ -22142,8 +22142,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Tundrafield"
     ]
   },
   {
@@ -22177,8 +22177,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "JBL",
-      "Tetra"
+      "Aquadotte",
+      "Rippleward"
     ]
   },
   {
@@ -22197,7 +22197,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Beaphar"
+      "Herbellon"
     ]
   },
   {
@@ -22248,7 +22248,7 @@
     "labels_sensitivity": "low",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -22281,8 +22281,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whiskas",
-      "Hill's Science Plan"
+      "Purrsy",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -22300,8 +22300,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Kong",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fetchaboo"
     ]
   },
   {
@@ -22335,8 +22335,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Beaphar",
-      "Trixie"
+      "Herbellon",
+      "Tassuliini"
     ]
   },
   {
@@ -22400,8 +22400,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -22436,8 +22436,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "PetNord",
-      "Royal Canin"
+      "Aurelian Vet",
+      "PetNord"
     ]
   },
   {
@@ -22455,8 +22455,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -22535,8 +22535,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Sheba",
-      "Felix"
+      "Velvetbowl",
+      "Nyamzo"
     ]
   },
   {
@@ -22569,8 +22569,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Orijen"
+      "Fernholm Nutrition Plan",
+      "Wildmarrow"
     ]
   },
   {
@@ -22588,7 +22588,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Royal Canin",
+      "Aurelian Vet",
       "PetNord"
     ]
   },
@@ -22621,8 +22621,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Acana",
-      "Orijen"
+      "Tundrafield",
+      "Wildmarrow"
     ]
   },
   {
@@ -22671,8 +22671,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Whiskas",
-      "Trixie"
+      "Purrsy",
+      "Tassuliini"
     ]
   },
   {
@@ -22788,7 +22788,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Kong"
+      "Fetchaboo"
     ]
   },
   {
@@ -22852,8 +22852,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -22934,8 +22934,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Kong"
+      "Tassuliini",
+      "Fetchaboo"
     ]
   },
   {
@@ -23098,8 +23098,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -23132,8 +23132,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Whiskas"
+      "Purrsy",
+      "Wildmarrow"
     ]
   },
   {
@@ -23213,8 +23213,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Orijen"
+      "Fernholm Nutrition Plan",
+      "Wildmarrow"
     ]
   },
   {
@@ -23295,8 +23295,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Sheba",
-      "Hill's Science Plan"
+      "Velvetbowl",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -23314,8 +23314,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Eukanuba",
-      "Kong"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -23333,8 +23333,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
-      "Hill's Science Plan"
+      "Fetchaboo",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -23399,8 +23399,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
-      "Kong"
+      "Tassuliini",
+      "Fetchaboo"
     ]
   },
   {
@@ -23418,8 +23418,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Royal Canin",
-      "Kong"
+      "Aurelian Vet",
+      "Fetchaboo"
     ]
   },
   {
@@ -23468,7 +23468,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "JBL"
+      "Rippleward"
     ]
   },
   {
@@ -23485,8 +23485,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -23602,8 +23602,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
-      "Beaphar"
+      "Tassuliini",
+      "Herbellon"
     ]
   },
   {
@@ -23653,8 +23653,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Acana"
+      "Wildmarrow",
+      "Tundrafield"
     ]
   },
   {
@@ -23688,8 +23688,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Eukanuba",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Kestrova"
     ]
   },
   {
@@ -23723,8 +23723,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Royal Canin"
+      "Tassuliini",
+      "Aurelian Vet"
     ]
   },
   {
@@ -23775,8 +23775,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Eukanuba",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Kestrova"
     ]
   },
   {
@@ -23810,8 +23810,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Felix",
-      "Kong"
+      "Fetchaboo",
+      "Nyamzo"
     ]
   },
   {
@@ -23923,7 +23923,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Eukanuba",
+      "Kestrova",
       "PetNord"
     ]
   },
@@ -24089,7 +24089,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -24153,8 +24153,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whimzees",
-      "Kong"
+      "Chewbrite Twists",
+      "Fetchaboo"
     ]
   },
   {
@@ -24172,8 +24172,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Eukanuba"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -24238,8 +24238,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Whiskas",
-      "Acana"
+      "Purrsy",
+      "Tundrafield"
     ]
   },
   {
@@ -24354,8 +24354,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "PetNord",
-      "Royal Canin"
+      "Aurelian Vet",
+      "PetNord"
     ]
   },
   {
@@ -24372,8 +24372,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -24440,8 +24440,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
-      "Eukanuba"
+      "Tassuliini",
+      "Kestrova"
     ]
   },
   {
@@ -24492,8 +24492,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Orijen"
+      "Fernholm Nutrition Plan",
+      "Wildmarrow"
     ]
   },
   {
@@ -24671,7 +24671,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Beaphar"
+      "Herbellon"
     ]
   },
   {
@@ -24688,8 +24688,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -24707,8 +24707,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -24756,8 +24756,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Orijen"
+      "Fernholm Nutrition Plan",
+      "Wildmarrow"
     ]
   },
   {
@@ -24774,8 +24774,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Whiskas"
+      "Purrsy",
+      "Tassuliini"
     ]
   },
   {
@@ -24827,8 +24827,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -24879,8 +24879,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Eukanuba"
+      "Tassuliini",
+      "Kestrova"
     ]
   },
   {
@@ -24914,7 +24914,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Kong"
+      "Fetchaboo"
     ]
   },
   {
@@ -24949,7 +24949,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Acana"
+      "Tundrafield"
     ]
   },
   {
@@ -24982,8 +24982,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whimzees",
-      "Hill's Science Plan"
+      "Chewbrite Twists",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -25018,8 +25018,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Kong",
-      "Trixie"
+      "Fetchaboo",
+      "Tassuliini"
     ]
   },
   {
@@ -25036,8 +25036,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -25072,7 +25072,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -25089,7 +25089,7 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -25124,7 +25124,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whimzees",
+      "Chewbrite Twists",
       "PetNord"
     ]
   },
@@ -25159,8 +25159,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -25193,8 +25193,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "PetNord",
-      "Tetra"
+      "Aquadotte",
+      "PetNord"
     ]
   },
   {
@@ -25243,8 +25243,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Eukanuba",
-      "Kong"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -25468,8 +25468,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Felix",
-      "Whiskas"
+      "Nyamzo",
+      "Purrsy"
     ]
   },
   {
@@ -25486,8 +25486,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Whiskas",
-      "Trixie"
+      "Purrsy",
+      "Tassuliini"
     ]
   },
   {
@@ -25554,7 +25554,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "JBL"
+      "Rippleward"
     ]
   },
   {
@@ -25730,8 +25730,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Orijen"
+      "Fernholm Nutrition Plan",
+      "Wildmarrow"
     ]
   },
   {
@@ -25830,8 +25830,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "PetNord"
+      "PetNord",
+      "Tundrafield"
     ]
   },
   {
@@ -25850,8 +25850,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Eukanuba"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -25915,8 +25915,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Felix",
-      "Trixie"
+      "Nyamzo",
+      "Tassuliini"
     ]
   },
   {
@@ -26175,8 +26175,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Orijen"
+      "Tundrafield",
+      "Wildmarrow"
     ]
   },
   {
@@ -26227,8 +26227,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -26279,8 +26279,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Royal Canin",
-      "Kong"
+      "Aurelian Vet",
+      "Fetchaboo"
     ]
   },
   {
@@ -26298,8 +26298,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Acana"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -26319,7 +26319,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Eukanuba"
+      "Kestrova"
     ]
   },
   {
@@ -26416,8 +26416,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -26434,8 +26434,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -26468,8 +26468,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -26582,7 +26582,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Tetra",
+      "Aquadotte",
       "PetNord"
     ]
   },
@@ -26633,8 +26633,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -26684,8 +26684,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
-      "Trixie"
+      "Fetchaboo",
+      "Tassuliini"
     ]
   },
   {
@@ -26717,7 +26717,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Tetra",
+      "Aquadotte",
       "PetNord"
     ]
   },
@@ -26751,8 +26751,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Eukanuba",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Kestrova"
     ]
   },
   {
@@ -26771,8 +26771,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "PetNord",
-      "Whimzees"
+      "Chewbrite Twists",
+      "PetNord"
     ]
   },
   {
@@ -26790,7 +26790,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Whiskas"
+      "Purrsy"
     ]
   },
   {
@@ -26808,8 +26808,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -26874,8 +26874,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "JBL",
-      "Tetra"
+      "Aquadotte",
+      "Rippleward"
     ]
   },
   {
@@ -26912,8 +26912,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Trixie"
+      "Fernholm Nutrition Plan",
+      "Tassuliini"
     ]
   },
   {
@@ -26947,8 +26947,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Eukanuba"
+      "Kestrova",
+      "Tundrafield"
     ]
   },
   {
@@ -26982,8 +26982,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Kong"
+      "Tassuliini",
+      "Fetchaboo"
     ]
   },
   {
@@ -27017,8 +27017,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Kong"
+      "Wildmarrow",
+      "Fetchaboo"
     ]
   },
   {
@@ -27100,8 +27100,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Whimzees",
-      "Royal Canin"
+      "Chewbrite Twists",
+      "Aurelian Vet"
     ]
   },
   {
@@ -27167,8 +27167,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Whimzees",
-      "Hill's Science Plan"
+      "Chewbrite Twists",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -27185,8 +27185,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -27268,8 +27268,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -27287,8 +27287,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Eukanuba"
+      "Tassuliini",
+      "Kestrova"
     ]
   },
   {
@@ -27323,7 +27323,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Kong"
+      "Fetchaboo"
     ]
   },
   {
@@ -27390,7 +27390,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Whimzees",
+      "Chewbrite Twists",
       "PetNord"
     ]
   },
@@ -27443,7 +27443,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -27491,8 +27491,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -27556,7 +27556,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Eukanuba"
+      "Kestrova"
     ]
   },
   {
@@ -27575,8 +27575,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Eukanuba",
-      "Trixie"
+      "Kestrova",
+      "Tassuliini"
     ]
   },
   {
@@ -27593,8 +27593,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Tetra",
-      "JBL"
+      "Aquadotte",
+      "Rippleward"
     ]
   },
   {
@@ -27642,7 +27642,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -27661,8 +27661,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Orijen"
+      "Fetchaboo",
+      "Wildmarrow"
     ]
   },
   {
@@ -27789,8 +27789,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Royal Canin",
-      "Sheba"
+      "Aurelian Vet",
+      "Velvetbowl"
     ]
   },
   {
@@ -27840,8 +27840,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whimzees",
-      "Acana"
+      "Chewbrite Twists",
+      "Tundrafield"
     ]
   },
   {
@@ -27874,8 +27874,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Sheba"
+      "Velvetbowl",
+      "Wildmarrow"
     ]
   },
   {
@@ -27893,8 +27893,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Eukanuba"
+      "Fernholm Nutrition Plan",
+      "Kestrova"
     ]
   },
   {
@@ -27976,7 +27976,7 @@
     "labels_sensitivity": "low",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -28042,7 +28042,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Acana"
+      "Tundrafield"
     ]
   },
   {
@@ -28128,8 +28128,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Royal Canin",
-      "Orijen"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -28214,7 +28214,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -28233,8 +28233,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -28254,7 +28254,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Acana"
+      "Tundrafield"
     ]
   },
   {
@@ -28288,7 +28288,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -28354,8 +28354,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Orijen"
+      "Fernholm Nutrition Plan",
+      "Wildmarrow"
     ]
   },
   {
@@ -28374,7 +28374,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Kong"
+      "Fetchaboo"
     ]
   },
   {
@@ -28473,8 +28473,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Kong"
+      "Tassuliini",
+      "Fetchaboo"
     ]
   },
   {
@@ -28686,8 +28686,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -28834,8 +28834,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Trixie"
+      "Aurelian Vet",
+      "Tassuliini"
     ]
   },
   {
@@ -28853,7 +28853,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Tetra",
+      "Aquadotte",
       "PetNord"
     ]
   },
@@ -28887,8 +28887,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
-      "Sheba"
+      "Tassuliini",
+      "Velvetbowl"
     ]
   },
   {
@@ -28938,8 +28938,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Eukanuba"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -28956,8 +28956,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "Felix"
+      "Wildmarrow",
+      "Nyamzo"
     ]
   },
   {
@@ -28975,8 +28975,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Acana",
-      "Orijen"
+      "Tundrafield",
+      "Wildmarrow"
     ]
   },
   {
@@ -29009,8 +29009,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "PetNord",
-      "Tetra"
+      "Aquadotte",
+      "PetNord"
     ]
   },
   {
@@ -29029,7 +29029,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Eukanuba"
+      "Kestrova"
     ]
   },
   {
@@ -29192,8 +29192,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Whiskas"
+      "Purrsy",
+      "Tassuliini"
     ]
   },
   {
@@ -29291,7 +29291,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Beaphar"
+      "Herbellon"
     ]
   },
   {
@@ -29308,7 +29308,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Tetra",
+      "Aquadotte",
       "PetNord"
     ]
   },
@@ -29453,8 +29453,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Kong"
+      "Tassuliini",
+      "Fetchaboo"
     ]
   },
   {
@@ -29488,7 +29488,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
+      "Fetchaboo",
       "PetNord"
     ]
   },
@@ -29569,8 +29569,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Eukanuba",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Kestrova"
     ]
   },
   {
@@ -29651,8 +29651,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Royal Canin",
-      "Acana"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -29809,7 +29809,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -30215,8 +30215,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Royal Canin",
-      "Acana"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -30234,7 +30234,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Whiskas"
+      "Purrsy"
     ]
   },
   {
@@ -30252,8 +30252,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
-      "Acana"
+      "Fetchaboo",
+      "Tundrafield"
     ]
   },
   {
@@ -30319,8 +30319,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "PetNord",
-      "Royal Canin"
+      "Aurelian Vet",
+      "PetNord"
     ]
   },
   {
@@ -30387,8 +30387,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Kong"
+      "Fernholm Nutrition Plan",
+      "Fetchaboo"
     ]
   },
   {
@@ -30547,7 +30547,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
+      "Fernholm Nutrition Plan",
       "PetNord"
     ]
   },
@@ -30675,8 +30675,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Sheba",
-      "Hill's Science Plan"
+      "Velvetbowl",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -30694,8 +30694,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Kong",
-      "Trixie"
+      "Fetchaboo",
+      "Tassuliini"
     ]
   },
   {
@@ -30714,8 +30714,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -30734,8 +30734,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Tundrafield"
     ]
   },
   {
@@ -30770,8 +30770,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Eukanuba",
-      "Kong"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -30821,8 +30821,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Kong"
+      "Wildmarrow",
+      "Fetchaboo"
     ]
   },
   {
@@ -30840,8 +30840,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Eukanuba"
+      "Kestrova",
+      "Tundrafield"
     ]
   },
   {
@@ -30859,7 +30859,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Eukanuba",
+      "Kestrova",
       "PetNord"
     ]
   },
@@ -30991,8 +30991,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Eukanuba",
-      "Trixie"
+      "Kestrova",
+      "Tassuliini"
     ]
   },
   {
@@ -31073,8 +31073,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -31092,8 +31092,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Royal Canin",
-      "Acana"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -31143,8 +31143,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Acana",
-      "Orijen"
+      "Tundrafield",
+      "Wildmarrow"
     ]
   },
   {
@@ -31176,7 +31176,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -31306,7 +31306,7 @@
     "labels_sensitivity": "low",
     "favorite_brands": [
       "PetNord",
-      "Acana"
+      "Tundrafield"
     ]
   },
   {
@@ -31407,8 +31407,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
-      "Orijen"
+      "Tassuliini",
+      "Wildmarrow"
     ]
   },
   {
@@ -31425,8 +31425,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Felix",
-      "Whiskas"
+      "Nyamzo",
+      "Purrsy"
     ]
   },
   {
@@ -31490,8 +31490,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Eukanuba"
+      "Kestrova",
+      "Tundrafield"
     ]
   },
   {
@@ -31510,7 +31510,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Royal Canin",
+      "Aurelian Vet",
       "PetNord"
     ]
   },
@@ -31544,8 +31544,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -31594,8 +31594,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Orijen"
+      "Tundrafield",
+      "Wildmarrow"
     ]
   },
   {
@@ -31613,8 +31613,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whimzees",
-      "Hill's Science Plan"
+      "Chewbrite Twists",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -31648,8 +31648,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Whimzees",
-      "Royal Canin"
+      "Chewbrite Twists",
+      "Aurelian Vet"
     ]
   },
   {
@@ -31684,8 +31684,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
-      "Orijen"
+      "Fetchaboo",
+      "Wildmarrow"
     ]
   },
   {
@@ -31733,8 +31733,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Acana"
+      "Wildmarrow",
+      "Tundrafield"
     ]
   },
   {
@@ -31770,7 +31770,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -31788,8 +31788,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
-      "Eukanuba"
+      "Tassuliini",
+      "Kestrova"
     ]
   },
   {
@@ -31824,8 +31824,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Eukanuba",
-      "Kong"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -31890,7 +31890,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Whiskas",
+      "Purrsy",
       "PetNord"
     ]
   },
@@ -31909,8 +31909,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -31927,7 +31927,7 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -31946,8 +31946,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fetchaboo"
     ]
   },
   {
@@ -31979,7 +31979,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -31998,7 +31998,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "JBL"
+      "Rippleward"
     ]
   },
   {
@@ -32016,8 +32016,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Whiskas",
-      "Trixie"
+      "Purrsy",
+      "Tassuliini"
     ]
   },
   {
@@ -32126,8 +32126,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Tetra",
-      "JBL"
+      "Aquadotte",
+      "Rippleward"
     ]
   },
   {
@@ -32208,8 +32208,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "PetNord",
-      "Tetra"
+      "Aquadotte",
+      "PetNord"
     ]
   },
   {
@@ -32257,8 +32257,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Eukanuba",
-      "Trixie"
+      "Kestrova",
+      "Tassuliini"
     ]
   },
   {
@@ -32307,8 +32307,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
-      "Beaphar"
+      "Tassuliini",
+      "Herbellon"
     ]
   },
   {
@@ -32340,8 +32340,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -32376,8 +32376,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "PetNord"
+      "PetNord",
+      "Wildmarrow"
     ]
   },
   {
@@ -32395,7 +32395,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Kong"
+      "Fetchaboo"
     ]
   },
   {
@@ -32413,8 +32413,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -32465,7 +32465,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -32502,7 +32502,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Kong",
+      "Fetchaboo",
       "PetNord"
     ]
   },
@@ -32553,8 +32553,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Acana"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -32573,7 +32573,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Beaphar"
+      "Herbellon"
     ]
   },
   {
@@ -32591,8 +32591,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "PetNord",
-      "Whimzees"
+      "Chewbrite Twists",
+      "PetNord"
     ]
   },
   {
@@ -32723,8 +32723,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Trixie"
+      "Tassuliini",
+      "Wildmarrow"
     ]
   },
   {
@@ -32744,7 +32744,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Acana"
+      "Tundrafield"
     ]
   },
   {
@@ -32795,7 +32795,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -32813,7 +32813,7 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -32864,8 +32864,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Kong",
-      "Trixie"
+      "Fetchaboo",
+      "Tassuliini"
     ]
   },
   {
@@ -32982,7 +32982,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -32999,8 +32999,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Acana"
+      "Wildmarrow",
+      "Tundrafield"
     ]
   },
   {
@@ -33068,8 +33068,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Acana"
+      "Fetchaboo",
+      "Tundrafield"
     ]
   },
   {
@@ -33198,8 +33198,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "PetNord",
-      "Whimzees"
+      "Chewbrite Twists",
+      "PetNord"
     ]
   },
   {
@@ -33328,8 +33328,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -33363,8 +33363,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -33430,8 +33430,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -33512,8 +33512,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Beaphar",
-      "Trixie"
+      "Herbellon",
+      "Tassuliini"
     ]
   },
   {
@@ -33531,8 +33531,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Eukanuba",
-      "Kong"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -33615,8 +33615,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Orijen"
+      "Tassuliini",
+      "Wildmarrow"
     ]
   },
   {
@@ -33651,7 +33651,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -33668,8 +33668,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Royal Canin",
-      "Orijen"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -33688,7 +33688,7 @@
     "labels_sensitivity": "low",
     "favorite_brands": [
       "PetNord",
-      "Eukanuba"
+      "Kestrova"
     ]
   },
   {
@@ -33753,7 +33753,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -33804,8 +33804,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -33854,8 +33854,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -33906,8 +33906,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Orijen"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -33990,8 +33990,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "Trixie"
+      "Tassuliini",
+      "Wildmarrow"
     ]
   },
   {
@@ -34072,8 +34072,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whimzees",
-      "Royal Canin"
+      "Chewbrite Twists",
+      "Aurelian Vet"
     ]
   },
   {
@@ -34204,8 +34204,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Trixie"
+      "Tassuliini",
+      "Wildmarrow"
     ]
   },
   {
@@ -34240,8 +34240,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fetchaboo"
     ]
   },
   {
@@ -34260,7 +34260,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -34280,7 +34280,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Acana"
+      "Tundrafield"
     ]
   },
   {
@@ -34375,8 +34375,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Trixie"
+      "Fetchaboo",
+      "Tassuliini"
     ]
   },
   {
@@ -34394,8 +34394,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Orijen"
+      "Tundrafield",
+      "Wildmarrow"
     ]
   },
   {
@@ -34603,8 +34603,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -34670,7 +34670,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -34814,8 +34814,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Royal Canin",
-      "Trixie"
+      "Aurelian Vet",
+      "Tassuliini"
     ]
   },
   {
@@ -34882,8 +34882,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Fetchaboo"
     ]
   },
   {
@@ -35063,8 +35063,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Acana",
-      "Eukanuba"
+      "Kestrova",
+      "Tundrafield"
     ]
   },
   {
@@ -35081,8 +35081,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Beaphar"
+      "Tassuliini",
+      "Herbellon"
     ]
   },
   {
@@ -35148,8 +35148,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Trixie"
+      "Fetchaboo",
+      "Tassuliini"
     ]
   },
   {
@@ -35344,8 +35344,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -35395,7 +35395,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Kong"
+      "Fetchaboo"
     ]
   },
   {
@@ -35413,8 +35413,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whimzees",
-      "Trixie"
+      "Chewbrite Twists",
+      "Tassuliini"
     ]
   },
   {
@@ -35463,8 +35463,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Whiskas",
-      "Trixie"
+      "Purrsy",
+      "Tassuliini"
     ]
   },
   {
@@ -35529,8 +35529,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whiskas",
-      "Felix"
+      "Purrsy",
+      "Nyamzo"
     ]
   },
   {
@@ -35711,8 +35711,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Eukanuba",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan",
+      "Kestrova"
     ]
   },
   {
@@ -35745,8 +35745,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
-      "Beaphar"
+      "Tassuliini",
+      "Herbellon"
     ]
   },
   {
@@ -35796,8 +35796,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Kong"
+      "Tassuliini",
+      "Fetchaboo"
     ]
   },
   {
@@ -35863,8 +35863,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Eukanuba"
+      "Fernholm Nutrition Plan",
+      "Kestrova"
     ]
   },
   {
@@ -35913,8 +35913,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -35934,7 +35934,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Eukanuba"
+      "Kestrova"
     ]
   },
   {
@@ -36000,8 +36000,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Whiskas",
-      "Trixie"
+      "Purrsy",
+      "Tassuliini"
     ]
   },
   {
@@ -36019,7 +36019,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -36039,8 +36039,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fetchaboo"
     ]
   },
   {
@@ -36074,8 +36074,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Eukanuba"
+      "Tassuliini",
+      "Kestrova"
     ]
   },
   {
@@ -36173,8 +36173,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Tetra",
-      "JBL"
+      "Aquadotte",
+      "Rippleward"
     ]
   },
   {
@@ -36239,8 +36239,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -36259,7 +36259,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whiskas",
+      "Purrsy",
       "PetNord"
     ]
   },
@@ -36370,8 +36370,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
-      "Eukanuba"
+      "Tassuliini",
+      "Kestrova"
     ]
   },
   {
@@ -36405,8 +36405,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Beaphar",
-      "Trixie"
+      "Herbellon",
+      "Tassuliini"
     ]
   },
   {
@@ -36485,8 +36485,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Royal Canin",
-      "Acana"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -36518,8 +36518,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Kong"
+      "Tassuliini",
+      "Fetchaboo"
     ]
   },
   {
@@ -36537,7 +36537,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Beaphar"
+      "Herbellon"
     ]
   },
   {
@@ -36555,8 +36555,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Orijen"
+      "Fernholm Nutrition Plan",
+      "Wildmarrow"
     ]
   },
   {
@@ -36639,7 +36639,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Eukanuba",
+      "Kestrova",
       "PetNord"
     ]
   },
@@ -36691,7 +36691,7 @@
     "labels_sensitivity": "low",
     "favorite_brands": [
       "PetNord",
-      "Beaphar"
+      "Herbellon"
     ]
   },
   {
@@ -36710,8 +36710,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Trixie"
+      "Tassuliini",
+      "Tundrafield"
     ]
   },
   {
@@ -36761,8 +36761,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Sheba",
-      "Felix"
+      "Velvetbowl",
+      "Nyamzo"
     ]
   },
   {
@@ -36811,8 +36811,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "Trixie"
+      "Tassuliini",
+      "Wildmarrow"
     ]
   },
   {
@@ -36829,8 +36829,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Sheba",
-      "Royal Canin"
+      "Velvetbowl",
+      "Aurelian Vet"
     ]
   },
   {
@@ -36878,8 +36878,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Kong"
+      "Wildmarrow",
+      "Fetchaboo"
     ]
   },
   {
@@ -36913,8 +36913,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -36981,8 +36981,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Eukanuba",
-      "Kong"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -37015,8 +37015,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Eukanuba",
-      "Kong"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -37116,7 +37116,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -37134,8 +37134,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -37169,8 +37169,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -37189,8 +37189,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -37207,8 +37207,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
-      "Beaphar"
+      "Tassuliini",
+      "Herbellon"
     ]
   },
   {
@@ -37227,7 +37227,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Acana"
+      "Tundrafield"
     ]
   },
   {
@@ -37245,7 +37245,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -37375,7 +37375,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Kong"
+      "Fetchaboo"
     ]
   },
   {
@@ -37588,8 +37588,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Kong"
+      "Tassuliini",
+      "Fetchaboo"
     ]
   },
   {
@@ -37607,8 +37607,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Wildmarrow"
     ]
   },
   {
@@ -37753,8 +37753,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "PetNord"
+      "PetNord",
+      "Tundrafield"
     ]
   },
   {
@@ -37773,8 +37773,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -37809,7 +37809,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
+      "Fetchaboo",
       "PetNord"
     ]
   },
@@ -37858,8 +37858,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "JBL",
-      "Tetra"
+      "Aquadotte",
+      "Rippleward"
     ]
   },
   {
@@ -38003,8 +38003,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -38135,8 +38135,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Eukanuba",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Kestrova"
     ]
   },
   {
@@ -38153,8 +38153,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Whiskas",
-      "Kong"
+      "Purrsy",
+      "Fetchaboo"
     ]
   },
   {
@@ -38187,8 +38187,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -38206,8 +38206,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
-      "Kong"
+      "Tassuliini",
+      "Fetchaboo"
     ]
   },
   {
@@ -38304,8 +38304,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Kong"
+      "Tassuliini",
+      "Fetchaboo"
     ]
   },
   {
@@ -38371,8 +38371,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
-      "Whiskas"
+      "Purrsy",
+      "Tassuliini"
     ]
   },
   {
@@ -38405,7 +38405,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
+      "Fernholm Nutrition Plan",
       "PetNord"
     ]
   },
@@ -38581,8 +38581,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Orijen"
+      "Fernholm Nutrition Plan",
+      "Wildmarrow"
     ]
   },
   {
@@ -38757,7 +38757,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -38935,8 +38935,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -38954,8 +38954,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -39100,8 +39100,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -39151,8 +39151,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Eukanuba"
+      "Wildmarrow",
+      "Kestrova"
     ]
   },
   {
@@ -39218,8 +39218,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
-      "Kong"
+      "Tassuliini",
+      "Fetchaboo"
     ]
   },
   {
@@ -39434,7 +39434,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
+      "Fetchaboo",
       "PetNord"
     ]
   },
@@ -39468,8 +39468,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Whiskas",
-      "Felix"
+      "Purrsy",
+      "Nyamzo"
     ]
   },
   {
@@ -39501,8 +39501,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Sheba",
-      "Royal Canin"
+      "Velvetbowl",
+      "Aurelian Vet"
     ]
   },
   {
@@ -39536,8 +39536,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "Acana"
+      "Wildmarrow",
+      "Tundrafield"
     ]
   },
   {
@@ -39555,8 +39555,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Royal Canin",
-      "Orijen"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -39589,8 +39589,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -39640,8 +39640,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Trixie"
+      "Fernholm Nutrition Plan",
+      "Tassuliini"
     ]
   },
   {
@@ -39674,7 +39674,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Whiskas"
+      "Purrsy"
     ]
   },
   {
@@ -39755,8 +39755,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Tundrafield"
     ]
   },
   {
@@ -39773,8 +39773,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whiskas",
-      "Orijen"
+      "Purrsy",
+      "Wildmarrow"
     ]
   },
   {
@@ -39934,8 +39934,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -39953,8 +39953,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -39972,8 +39972,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Orijen"
+      "Fernholm Nutrition Plan",
+      "Wildmarrow"
     ]
   },
   {
@@ -40106,8 +40106,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Eukanuba"
+      "Wildmarrow",
+      "Kestrova"
     ]
   },
   {
@@ -40222,8 +40222,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -40369,8 +40369,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Wildmarrow"
     ]
   },
   {
@@ -40389,8 +40389,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Trixie"
+      "Aurelian Vet",
+      "Tassuliini"
     ]
   },
   {
@@ -40409,8 +40409,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Royal Canin",
-      "Acana"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -40459,8 +40459,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Acana"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -40479,8 +40479,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Kong",
-      "Hill's Science Plan"
+      "Fetchaboo",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -40546,8 +40546,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Sheba",
-      "Trixie"
+      "Tassuliini",
+      "Velvetbowl"
     ]
   },
   {
@@ -40582,8 +40582,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Acana"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -40666,8 +40666,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Royal Canin",
-      "Felix"
+      "Aurelian Vet",
+      "Nyamzo"
     ]
   },
   {
@@ -40731,7 +40731,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Tetra",
+      "Aquadotte",
       "PetNord"
     ]
   },
@@ -40797,8 +40797,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Sheba"
+      "Tassuliini",
+      "Velvetbowl"
     ]
   },
   {
@@ -40899,8 +40899,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -40997,7 +40997,7 @@
     "labels_sensitivity": "low",
     "favorite_brands": [
       "PetNord",
-      "JBL"
+      "Rippleward"
     ]
   },
   {
@@ -41063,8 +41063,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -41081,8 +41081,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
-      "Whiskas"
+      "Purrsy",
+      "Tassuliini"
     ]
   },
   {
@@ -41132,8 +41132,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -41183,8 +41183,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Acana"
+      "Wildmarrow",
+      "Tundrafield"
     ]
   },
   {
@@ -41233,8 +41233,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "PetNord",
-      "Whimzees"
+      "Chewbrite Twists",
+      "PetNord"
     ]
   },
   {
@@ -41286,8 +41286,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Royal Canin",
-      "Acana"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -41370,8 +41370,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Eukanuba",
-      "Orijen"
+      "Kestrova",
+      "Wildmarrow"
     ]
   },
   {
@@ -41419,8 +41419,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whiskas",
-      "Trixie"
+      "Purrsy",
+      "Tassuliini"
     ]
   },
   {
@@ -41438,8 +41438,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -41475,8 +41475,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Whimzees",
-      "Royal Canin"
+      "Chewbrite Twists",
+      "Aurelian Vet"
     ]
   },
   {
@@ -41510,8 +41510,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Orijen"
+      "Tundrafield",
+      "Wildmarrow"
     ]
   },
   {
@@ -41543,7 +41543,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Beaphar",
+      "Herbellon",
       "PetNord"
     ]
   },
@@ -41593,8 +41593,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Trixie"
+      "Tassuliini",
+      "Tundrafield"
     ]
   },
   {
@@ -41613,8 +41613,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Eukanuba",
-      "Trixie"
+      "Kestrova",
+      "Tassuliini"
     ]
   },
   {
@@ -41788,8 +41788,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Acana",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -41822,8 +41822,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Felix",
-      "Orijen"
+      "Nyamzo",
+      "Wildmarrow"
     ]
   },
   {
@@ -41858,8 +41858,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -42037,8 +42037,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Hill's Science Plan"
+      "Fetchaboo",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -42102,7 +42102,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -42122,8 +42122,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Orijen"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -42335,8 +42335,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Sheba"
+      "Aurelian Vet",
+      "Velvetbowl"
     ]
   },
   {
@@ -42480,8 +42480,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Orijen"
+      "Tundrafield",
+      "Wildmarrow"
     ]
   },
   {
@@ -42515,8 +42515,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -42549,8 +42549,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -42662,8 +42662,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -42681,8 +42681,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Eukanuba",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Kestrova"
     ]
   },
   {
@@ -42699,8 +42699,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -42733,8 +42733,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -42898,8 +42898,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "JBL",
-      "Tetra"
+      "Aquadotte",
+      "Rippleward"
     ]
   },
   {
@@ -42948,8 +42948,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Whiskas",
-      "Kong"
+      "Purrsy",
+      "Fetchaboo"
     ]
   },
   {
@@ -43190,8 +43190,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Felix",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan",
+      "Nyamzo"
     ]
   },
   {
@@ -43209,8 +43209,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -43258,8 +43258,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Orijen"
+      "Tundrafield",
+      "Wildmarrow"
     ]
   },
   {
@@ -43325,8 +43325,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Eukanuba",
-      "Trixie"
+      "Kestrova",
+      "Tassuliini"
     ]
   },
   {
@@ -43390,8 +43390,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -43556,7 +43556,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Kong"
+      "Fetchaboo"
     ]
   },
   {
@@ -43654,8 +43654,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Royal Canin",
-      "Acana"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -43704,8 +43704,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Sheba"
+      "Fernholm Nutrition Plan",
+      "Velvetbowl"
     ]
   },
   {
@@ -43757,8 +43757,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -43791,8 +43791,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Tetra",
-      "JBL"
+      "Aquadotte",
+      "Rippleward"
     ]
   },
   {
@@ -43856,8 +43856,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "Eukanuba"
+      "Wildmarrow",
+      "Kestrova"
     ]
   },
   {
@@ -43875,7 +43875,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Beaphar"
+      "Herbellon"
     ]
   },
   {
@@ -44003,7 +44003,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -44022,8 +44022,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
-      "Acana"
+      "Fetchaboo",
+      "Tundrafield"
     ]
   },
   {
@@ -44041,8 +44041,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Eukanuba",
-      "Orijen"
+      "Kestrova",
+      "Wildmarrow"
     ]
   },
   {
@@ -44123,8 +44123,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Orijen"
+      "Fernholm Nutrition Plan",
+      "Wildmarrow"
     ]
   },
   {
@@ -44160,8 +44160,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -44212,7 +44212,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Whiskas"
+      "Purrsy"
     ]
   },
   {
@@ -44356,8 +44356,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "JBL",
-      "Tetra"
+      "Aquadotte",
+      "Rippleward"
     ]
   },
   {
@@ -44503,8 +44503,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whiskas",
-      "Hill's Science Plan"
+      "Purrsy",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -44552,8 +44552,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Felix",
-      "Orijen"
+      "Nyamzo",
+      "Wildmarrow"
     ]
   },
   {
@@ -44588,8 +44588,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -44606,8 +44606,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Orijen"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -44625,7 +44625,7 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
+      "Fetchaboo",
       "PetNord"
     ]
   },
@@ -44741,8 +44741,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -44777,8 +44777,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Kong"
+      "Wildmarrow",
+      "Fetchaboo"
     ]
   },
   {
@@ -44826,8 +44826,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Orijen"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -44894,8 +44894,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Acana",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -44995,7 +44995,7 @@
     "labels_sensitivity": "low",
     "favorite_brands": [
       "PetNord",
-      "Orijen"
+      "Wildmarrow"
     ]
   },
   {
@@ -45029,7 +45029,7 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
+      "Fetchaboo",
       "PetNord"
     ]
   },
@@ -45048,8 +45048,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -45066,8 +45066,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Tetra",
-      "JBL"
+      "Aquadotte",
+      "Rippleward"
     ]
   },
   {
@@ -45084,8 +45084,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Royal Canin",
-      "Acana"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -45102,8 +45102,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
-      "Trixie"
+      "Fetchaboo",
+      "Tassuliini"
     ]
   },
   {
@@ -45184,8 +45184,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Hill's Science Plan"
+      "Fetchaboo",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -45235,8 +45235,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
-      "Eukanuba"
+      "Tassuliini",
+      "Kestrova"
     ]
   },
   {
@@ -45253,8 +45253,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Kong"
+      "Tassuliini",
+      "Fetchaboo"
     ]
   },
   {
@@ -45287,8 +45287,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Kong"
+      "Tassuliini",
+      "Fetchaboo"
     ]
   },
   {
@@ -45305,8 +45305,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Acana"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -45340,8 +45340,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Fetchaboo"
     ]
   },
   {
@@ -45358,8 +45358,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Sheba"
+      "Velvetbowl",
+      "Wildmarrow"
     ]
   },
   {
@@ -45441,8 +45441,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Trixie"
+      "Fetchaboo",
+      "Tassuliini"
     ]
   },
   {
@@ -45574,8 +45574,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Acana",
-      "Hill's Science Plan"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -45639,8 +45639,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -45690,8 +45690,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Tetra",
-      "JBL"
+      "Aquadotte",
+      "Rippleward"
     ]
   },
   {
@@ -45806,8 +45806,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -45824,8 +45824,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -45860,8 +45860,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Acana",
-      "Orijen"
+      "Tundrafield",
+      "Wildmarrow"
     ]
   },
   {
@@ -45879,8 +45879,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Felix"
+      "Fernholm Nutrition Plan",
+      "Nyamzo"
     ]
   },
   {
@@ -45914,7 +45914,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Whiskas"
+      "Purrsy"
     ]
   },
   {
@@ -45932,8 +45932,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -45968,7 +45968,7 @@
     "labels_sensitivity": "low",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -46002,8 +46002,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -46036,8 +46036,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Royal Canin",
-      "Orijen"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -46071,7 +46071,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Orijen"
+      "Wildmarrow"
     ]
   },
   {
@@ -46138,7 +46138,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Kong"
+      "Fetchaboo"
     ]
   },
   {
@@ -46171,8 +46171,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Royal Canin",
-      "Acana"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -46330,8 +46330,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "PetNord",
-      "Tetra"
+      "Aquadotte",
+      "PetNord"
     ]
   },
   {
@@ -46380,8 +46380,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
-      "Kong"
+      "Tassuliini",
+      "Fetchaboo"
     ]
   },
   {
@@ -46446,8 +46446,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whimzees",
-      "Trixie"
+      "Chewbrite Twists",
+      "Tassuliini"
     ]
   },
   {
@@ -46464,8 +46464,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
-      "Whiskas"
+      "Purrsy",
+      "Tassuliini"
     ]
   },
   {
@@ -46483,8 +46483,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Acana"
+      "Fetchaboo",
+      "Tundrafield"
     ]
   },
   {
@@ -46569,7 +46569,7 @@
     "labels_sensitivity": "low",
     "favorite_brands": [
       "PetNord",
-      "Eukanuba"
+      "Kestrova"
     ]
   },
   {
@@ -46634,8 +46634,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -46653,8 +46653,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Orijen"
+      "Fetchaboo",
+      "Wildmarrow"
     ]
   },
   {
@@ -46704,8 +46704,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Acana"
+      "Wildmarrow",
+      "Tundrafield"
     ]
   },
   {
@@ -46723,8 +46723,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Kong"
+      "Tassuliini",
+      "Fetchaboo"
     ]
   },
   {
@@ -46742,8 +46742,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Orijen"
+      "Tundrafield",
+      "Wildmarrow"
     ]
   },
   {
@@ -46857,8 +46857,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Whiskas"
+      "Fernholm Nutrition Plan",
+      "Purrsy"
     ]
   },
   {
@@ -46955,7 +46955,7 @@
     "labels_sensitivity": "low",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -46989,8 +46989,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "Acana"
+      "Wildmarrow",
+      "Tundrafield"
     ]
   },
   {
@@ -47070,8 +47070,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "Kong"
+      "Wildmarrow",
+      "Fetchaboo"
     ]
   },
   {
@@ -47088,8 +47088,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Whiskas",
-      "Kong"
+      "Purrsy",
+      "Fetchaboo"
     ]
   },
   {
@@ -47123,8 +47123,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Whimzees"
+      "Chewbrite Twists",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -47176,8 +47176,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Eukanuba"
+      "Fernholm Nutrition Plan",
+      "Kestrova"
     ]
   },
   {
@@ -47227,7 +47227,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Kong"
+      "Fetchaboo"
     ]
   },
   {
@@ -47374,7 +47374,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Kong",
+      "Fetchaboo",
       "PetNord"
     ]
   },
@@ -47534,7 +47534,7 @@
     "labels_sensitivity": "low",
     "favorite_brands": [
       "PetNord",
-      "Beaphar"
+      "Herbellon"
     ]
   },
   {
@@ -47597,7 +47597,7 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -47694,7 +47694,7 @@
     "labels_sensitivity": "low",
     "favorite_brands": [
       "PetNord",
-      "Kong"
+      "Fetchaboo"
     ]
   },
   {
@@ -47828,7 +47828,7 @@
     "labels_sensitivity": "low",
     "favorite_brands": [
       "PetNord",
-      "Eukanuba"
+      "Kestrova"
     ]
   },
   {
@@ -47863,8 +47863,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Felix",
-      "Kong"
+      "Fetchaboo",
+      "Nyamzo"
     ]
   },
   {
@@ -47914,7 +47914,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -47948,8 +47948,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "JBL",
-      "PetNord"
+      "PetNord",
+      "Rippleward"
     ]
   },
   {
@@ -47966,8 +47966,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -47985,8 +47985,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
-      "Kong"
+      "Tassuliini",
+      "Fetchaboo"
     ]
   },
   {
@@ -48004,8 +48004,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "PetNord"
+      "PetNord",
+      "Wildmarrow"
     ]
   },
   {
@@ -48072,8 +48072,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -48139,7 +48139,7 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -48173,8 +48173,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -48209,8 +48209,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -48356,8 +48356,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Acana"
+      "Wildmarrow",
+      "Tundrafield"
     ]
   },
   {
@@ -48374,8 +48374,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Orijen"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -48393,8 +48393,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Beaphar",
-      "Trixie"
+      "Herbellon",
+      "Tassuliini"
     ]
   },
   {
@@ -48412,8 +48412,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Orijen"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -48479,8 +48479,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -48498,8 +48498,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -48533,8 +48533,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Whiskas",
-      "Acana"
+      "Purrsy",
+      "Tundrafield"
     ]
   },
   {
@@ -48552,8 +48552,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -48615,8 +48615,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Trixie",
-      "Kong"
+      "Tassuliini",
+      "Fetchaboo"
     ]
   },
   {
@@ -48633,8 +48633,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Acana"
+      "Aurelian Vet",
+      "Tundrafield"
     ]
   },
   {
@@ -48766,7 +48766,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
+      "Tassuliini",
       "PetNord"
     ]
   },
@@ -48785,8 +48785,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Fetchaboo"
     ]
   },
   {
@@ -48949,8 +48949,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "JBL",
-      "Tetra"
+      "Aquadotte",
+      "Rippleward"
     ]
   },
   {
@@ -49001,8 +49001,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -49036,8 +49036,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Royal Canin",
-      "Hill's Science Plan"
+      "Aurelian Vet",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -49102,8 +49102,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Kong"
+      "Tassuliini",
+      "Fetchaboo"
     ]
   },
   {
@@ -49121,8 +49121,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Trixie",
-      "Eukanuba"
+      "Tassuliini",
+      "Kestrova"
     ]
   },
   {
@@ -49174,7 +49174,7 @@
     "labels_sensitivity": "mid",
     "favorite_brands": [
       "PetNord",
-      "Trixie"
+      "Tassuliini"
     ]
   },
   {
@@ -49208,8 +49208,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "PetNord",
-      "Whimzees"
+      "Chewbrite Twists",
+      "PetNord"
     ]
   },
   {
@@ -49261,8 +49261,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Eukanuba"
+      "Tassuliini",
+      "Kestrova"
     ]
   },
   {
@@ -49378,8 +49378,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Royal Canin",
-      "Whimzees"
+      "Aurelian Vet",
+      "Chewbrite Twists"
     ]
   },
   {
@@ -49463,8 +49463,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Orijen",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -49481,8 +49481,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Acana"
+      "Wildmarrow",
+      "Tundrafield"
     ]
   },
   {
@@ -49517,8 +49517,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Hill's Science Plan"
+      "Wildmarrow",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -49568,8 +49568,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Eukanuba",
-      "Royal Canin"
+      "Aurelian Vet",
+      "Kestrova"
     ]
   },
   {
@@ -49587,8 +49587,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Acana"
+      "Fernholm Nutrition Plan",
+      "Tundrafield"
     ]
   },
   {
@@ -49671,8 +49671,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Sheba",
-      "Acana"
+      "Velvetbowl",
+      "Tundrafield"
     ]
   },
   {
@@ -49739,8 +49739,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Eukanuba",
-      "Kong"
+      "Fetchaboo",
+      "Kestrova"
     ]
   },
   {
@@ -49857,8 +49857,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Whiskas",
-      "Kong"
+      "Purrsy",
+      "Fetchaboo"
     ]
   },
   {
@@ -49878,7 +49878,7 @@
     "labels_sensitivity": "high",
     "favorite_brands": [
       "PetNord",
-      "Kong"
+      "Fetchaboo"
     ]
   },
   {
@@ -49895,8 +49895,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Whiskas",
-      "Kong"
+      "Purrsy",
+      "Fetchaboo"
     ]
   },
   {
@@ -49945,8 +49945,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Royal Canin",
-      "Orijen"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -49964,8 +49964,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Trixie"
+      "Aurelian Vet",
+      "Tassuliini"
     ]
   },
   {
@@ -49983,8 +49983,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Acana",
-      "Orijen"
+      "Tundrafield",
+      "Wildmarrow"
     ]
   },
   {
@@ -50002,8 +50002,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Felix",
-      "Trixie"
+      "Nyamzo",
+      "Tassuliini"
     ]
   },
   {
@@ -50020,8 +50020,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Orijen",
-      "Acana"
+      "Wildmarrow",
+      "Tundrafield"
     ]
   },
   {
@@ -50069,7 +50069,7 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Tetra",
+      "Aquadotte",
       "PetNord"
     ]
   },
@@ -50106,8 +50106,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "high",
     "favorite_brands": [
-      "Hill's Science Plan",
-      "Eukanuba"
+      "Fernholm Nutrition Plan",
+      "Kestrova"
     ]
   },
   {
@@ -50141,8 +50141,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Kong"
+      "Tassuliini",
+      "Fetchaboo"
     ]
   },
   {
@@ -50160,7 +50160,7 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Beaphar",
+      "Herbellon",
       "PetNord"
     ]
   },
@@ -50228,8 +50228,8 @@
     "newness_sensitivity": "low",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Trixie",
-      "Hill's Science Plan"
+      "Tassuliini",
+      "Fernholm Nutrition Plan"
     ]
   },
   {
@@ -50263,8 +50263,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Kong",
-      "Orijen"
+      "Fetchaboo",
+      "Wildmarrow"
     ]
   },
   {
@@ -50313,8 +50313,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Eukanuba",
-      "Trixie"
+      "Kestrova",
+      "Tassuliini"
     ]
   },
   {
@@ -50349,8 +50349,8 @@
     "newness_sensitivity": "mid",
     "labels_sensitivity": "mid",
     "favorite_brands": [
-      "Royal Canin",
-      "Orijen"
+      "Aurelian Vet",
+      "Wildmarrow"
     ]
   },
   {
@@ -50383,8 +50383,8 @@
     "newness_sensitivity": "high",
     "labels_sensitivity": "low",
     "favorite_brands": [
-      "Orijen",
-      "Whiskas"
+      "Purrsy",
+      "Wildmarrow"
     ]
   },
   {

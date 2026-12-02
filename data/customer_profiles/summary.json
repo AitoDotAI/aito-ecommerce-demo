@@ -583,28 +583,28 @@
  "margin_cut": 0.323,
  "ranking_variables": [
   {
-   "id": "brand:Acana",
-   "label": "Brand: Acana"
+   "id": "brand:Tundrafield",
+   "label": "Brand: Tundrafield"
   },
   {
-   "id": "brand:Hill's Science Plan",
-   "label": "Brand: Hill's Science Plan"
+   "id": "brand:Fernholm Nutrition Plan",
+   "label": "Brand: Fernholm Nutrition Plan"
   },
   {
-   "id": "brand:Orijen",
-   "label": "Brand: Orijen"
+   "id": "brand:Wildmarrow",
+   "label": "Brand: Wildmarrow"
   },
   {
    "id": "brand:PetNord",
    "label": "Brand: PetNord"
   },
   {
-   "id": "brand:Royal Canin",
-   "label": "Brand: Royal Canin"
+   "id": "brand:Aurelian Vet",
+   "label": "Brand: Aurelian Vet"
   },
   {
-   "id": "brand:Trixie",
-   "label": "Brand: Trixie"
+   "id": "brand:Tassuliini",
+   "label": "Brand: Tassuliini"
   },
   {
    "id": "category:accessories (cat)",

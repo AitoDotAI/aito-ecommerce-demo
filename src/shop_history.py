@@ -59,7 +59,7 @@ def kit_tokens(owned: dict[str, set[str]]) -> list[str]:
 
 
 def kind_word(name: str, brand: str) -> str:
-    """"Trixie Water Bottle 500ml" → "water_bottle", the word the tokens use."""
+    """"Tassuliini Water Bottle 500ml" → "water_bottle", the word the tokens use."""
     return item_type(name, brand).lower().replace(" ", "_")
 
 

@@ -420,9 +420,9 @@
               "from": "products",
               "where": {
                 "name": {
-                  "$match": "Royal Canin Chicken Dog Food"
+                  "$match": "Aurelian Vet Chicken Dog Food"
                 },
-                "brand": "Royal Canin"
+                "brand": "Aurelian Vet"
               },
               "predict": "category",
               "limit": 3

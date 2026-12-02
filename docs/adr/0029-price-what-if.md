@@ -43,7 +43,7 @@ same evidence the demand curve already uses
     "units_last_month": 23,
     "pet_type": "dog",
     "category": "wet-food",
-    "brand": "Hill's Science Plan",
+    "brand": "Fernholm Nutrition Plan",
     "season": "spring",
     "price_eur": 4.68
   },

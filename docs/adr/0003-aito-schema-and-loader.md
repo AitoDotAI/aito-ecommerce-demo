@@ -30,7 +30,7 @@ specific to PetNord.
 | Column | Aito type | Why |
 |---|---|---|
 | `products.sku` | `String`, non-null | Primary key + link target. |
-| `products.name` | **`Text`** | Drives free-text `_search` and `_match`. Aito tokenises Text values so `_search { "name": "food" }` matches "Royal Canin Salmon Cat Food 2kg" because the tokeniser sees `food` as a distinct token. |
+| `products.name` | **`Text`** | Drives free-text `_search` and `_match`. Aito tokenises Text values so `_search { "name": "food" }` matches "Aurelian Vet Salmon Cat Food 2kg" because the tokeniser sees `food` as a distinct token. |
 | `products.category`, `pet_type`, `brand` | `String` | Categorical — drives `_predict` (multi-field for Filling), `_relate` (Pattern Explorer / Bought Together), and `_search`'s `where`-biasing. `String` keeps a single value as one feature; `Text` would tokenise `"dry-food"` into `dry` + `food`, which is exactly the noise we don't want here. |
 | `products.dietary`, `tax_class` | `String`, nullable | Nullable on purpose — drives the Product Filling demo. Aito can predict `tax_class` even when the row's other categoricals are present, because it learns from the populated 95 %. |
 | `products.weight_kg` | `Decimal`, nullable | Same nullability story. |

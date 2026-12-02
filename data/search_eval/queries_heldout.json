@@ -1,7 +1,8 @@
 {
  "_about": [
   "HELD-OUT judged query set for the semantic/hybrid search comparison (docs/verification/semantic-search-prereg.md). Same spec format and grading as queries.json, written before any vector arm was scored. Not used to choose θ or any other parameter; no query text appears in queries.json.",
-  "The 60 queries in queries.json were used to tune θ (ADR 0026), so they cannot be the held-out set."
+  "The 60 queries in queries.json were used to tune θ (ADR 0026), so they cannot be the held-out set.",
+  "2026-12-02, data release 6: the brand queries (hb01-hb10) and the brand misspelling hm07 were RE-AUTHORED for the fictional brand names that replaced real ones; same strata and intent, misspellings of the new names. This is therefore not the original pre-registered held-out set, and results on it are not comparable to earlier ones."
  ],
  "queries": [
   {
@@ -126,83 +127,83 @@
   {
    "id": "hb01",
    "stratum": "brand",
-   "q": "hills science plan",
+   "q": "fernholm nutrition plan",
    "refine": {
-    "brand": "Hill's Science Plan"
+    "brand": "Fernholm Nutrition Plan"
    }
   },
   {
    "id": "hb02",
    "stratum": "brand",
-   "q": "orijen",
+   "q": "wildmarrow",
    "refine": {
-    "brand": "Orijen"
+    "brand": "Wildmarrow"
    }
   },
   {
    "id": "hb03",
    "stratum": "brand",
-   "q": "acana dog food",
+   "q": "tundrafield dog food",
    "pet": "dog",
    "refine": {
-    "brand": "Acana"
+    "brand": "Tundrafield"
    }
   },
   {
    "id": "hb04",
    "stratum": "brand",
-   "q": "felix",
+   "q": "nyamzo",
    "refine": {
-    "brand": "Felix"
+    "brand": "Nyamzo"
    }
   },
   {
    "id": "hb05",
    "stratum": "brand",
-   "q": "tetra",
+   "q": "aquadotte",
    "refine": {
-    "brand": "Tetra"
+    "brand": "Aquadotte"
    }
   },
   {
    "id": "hb06",
    "stratum": "brand",
-   "q": "trixie",
+   "q": "tassuliini",
    "refine": {
-    "brand": "Trixie"
+    "brand": "Tassuliini"
    }
   },
   {
    "id": "hb07",
    "stratum": "brand",
-   "q": "eukanuba",
+   "q": "kestrova",
    "refine": {
-    "brand": "Eukanuba"
+    "brand": "Kestrova"
    }
   },
   {
    "id": "hb08",
    "stratum": "brand",
-   "q": "sheba cat",
+   "q": "velvetbowl cat",
    "pet": "cat",
    "refine": {
-    "brand": "Sheba"
+    "brand": "Velvetbowl"
    }
   },
   {
    "id": "hb09",
    "stratum": "brand",
-   "q": "beaphar",
+   "q": "herbellon",
    "refine": {
-    "brand": "Beaphar"
+    "brand": "Herbellon"
    }
   },
   {
    "id": "hb10",
    "stratum": "brand",
-   "q": "whimzees",
+   "q": "chewbrite twists",
    "refine": {
-    "brand": "Whimzees"
+    "brand": "Chewbrite Twists"
    }
   },
   {
@@ -492,9 +493,9 @@
   {
    "id": "hm07",
    "stratum": "misspelling",
-   "q": "royal canine",
+   "q": "aurelien vet",
    "refine": {
-    "brand": "Royal Canin"
+    "brand": "Aurelian Vet"
    }
   },
   {

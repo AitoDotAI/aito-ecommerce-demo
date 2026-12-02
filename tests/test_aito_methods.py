@@ -52,12 +52,12 @@ def test_predict_emits_canonical_body(client, httpx_mock: HTTPXMock):
     )
     client.predict(
         table="products",
-        where={"name": "Acana Large Breed Adult"},
+        where={"name": "Tundrafield Large Breed Adult"},
         predict_field="dietary",
     )
     body = _last_body(httpx_mock)
     assert body["from"] == "products"
-    assert body["where"] == {"name": "Acana Large Breed Adult"}
+    assert body["where"] == {"name": "Tundrafield Large Breed Adult"}
     assert body["predict"] == "dietary"
     # $why with sentinel-tagged highlights is part of the demo's
     # explainability story — every predict call asks for it.
