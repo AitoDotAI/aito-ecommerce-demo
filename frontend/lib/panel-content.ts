@@ -229,9 +229,9 @@ export function productFillingPanel(): AitoPanelConfig {
 `${k('"predict"')}: {
   ${n('"from"')}: ${s('"products"')},
   ${n('"where"')}: {
-    ${n('"name"')}: ${s('"Acana Large Breed Adult"')},
+    ${n('"name"')}: ${s('"Tundrafield Large Breed Adult"')},
     ${n('"pet_type"')}: ${s('"dog"')},
-    ${n('"brand"')}: ${s('"Acana"')}
+    ${n('"brand"')}: ${s('"Tundrafield"')}
   },
   ${n('"predict"')}: ${s('"dietary"')}
 }`,

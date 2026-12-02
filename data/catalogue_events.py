@@ -167,7 +167,7 @@ def add_months(yyyymm: str, n: int) -> str:
 
 
 def pack_kg(name: str) -> float | None:
-    """"Eukanuba Lamb Dog Food 15kg" → 15.0; "… 400g" → 0.4."""
+    """"Kestrova Lamb Dog Food 15kg" → 15.0; "… 400g" → 0.4."""
     match = re.search(r"(\d+(?:\.\d+)?)\s*(kg|g)\b", name)
     if match is None:
         return None

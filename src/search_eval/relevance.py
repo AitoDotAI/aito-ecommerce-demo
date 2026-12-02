@@ -7,7 +7,7 @@ name token). Each product in the catalogue is graded against it:
   2  fully relevant — every constraint holds
   1  partially relevant — the pet/category core holds, the refinement
      (e.g. `senior`) does not. Only when the query HAS such a core: a
-     brand-only query like "royal canin" has no partial credit, or every
+     brand-only query like "aurelian vet" has no partial credit, or every
      product in the shop would be half-relevant.
   0  not relevant
 

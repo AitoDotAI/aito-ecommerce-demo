@@ -269,7 +269,7 @@ class AitoClient:
         Example:
             client.predict(
                 table="products",
-                where={"name": "Acana Large Breed Adult", "pet_type": "dog"},
+                where={"name": "Tundrafield Large Breed Adult", "pet_type": "dog"},
                 predict_field="dietary",
             )
 

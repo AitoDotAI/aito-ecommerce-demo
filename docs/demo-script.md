@@ -114,7 +114,7 @@ not from the live shop.
 
 **Click:** go straight to
 `/product/?sku=SKU-PT-0563&month=2026-05&tab=what-if&db=<branch>` (the
-Trixie Hideout). Until a lever writes May, the view shows April.
+Tassuliini Hideout). Until a lever writes May, the view shows April.
 
 | On screen | Number | Basis |
 |---|---|---|
@@ -191,15 +191,15 @@ far. A shop sees what a visit is for, so it shows one view per intent."
 
 | On screen | Number | Basis |
 |---|---|---|
-| Next for their kit | PetNord Hideout 22 %, PetNord Exercise Wheel 18.4 %, Trixie Hideout, medium 18 %, Trixie Hideout, small 12.7 % | `_predict product_sku` on `order_lines` where `owned_before` holds a small-animal cage and water bottle (`src/shop_suggestions.py`); read on master for April; May's list in the sandbox **(Sunday)** |
+| Next for their kit | PetNord Hideout 22 %, PetNord Exercise Wheel 18.4 %, Tassuliini Hideout, medium 18 %, Tassuliini Hideout, small 12.7 % | `_predict product_sku` on `order_lines` where `owned_before` holds a small-animal cage and water bottle (`src/shop_suggestions.py`); read on master for April; May's list in the sandbox **(Sunday)** |
 | Buy again | PetNord Guinea Pig Mix Food 15kg, 67 % | `_predict skus.$feature` over her own orders before the month |
 
 **Say, on the kit:** "Shoppers who owned a cage and a bottle bought a
-hideout next: the PetNord Hideout leads, then PetNord Exercise Wheel and the Trixie hideouts. Aito reads that from
+hideout next: the PetNord Hideout leads, then PetNord Exercise Wheel and the Tassuliini hideouts. Aito reads that from
 their order lines. The app has no kit rules."
 
 **On variants:** in release 2 a product's variants carry their size in the
-name ("Trixie Hideout, small" and "Trixie Hideout, medium"), so each shows as
+name ("Tassuliini Hideout, small" and "Tassuliini Hideout, medium"), so each shows as
 its own card with its own number. Where two SKUs still share a name, a list
 shows it once, as the SKU Aito ranked highest; scores are never added
 (`src/same_name.py`).
@@ -208,8 +208,8 @@ shows it once, as the SKU Aito ranked highest; scores are never added
 
 | On screen | Number | Basis |
 |---|---|---|
-| Before the lever | Trixie Hideout, small is already the 2nd card, "56 % buy it when shown" (April; May's rank **(Sunday)**). The rise after the lever is from 2nd, not from 10th: find the rank in the sandbox before telling it as a story | the Shop's measured `_recommend`, top 40, read on master |
-| After **(Sunday)** | Trixie Hideout, small rises, with "Score … ↑ … since the offer" and the chip "On offer ×…, learned across the shop" | `src/shop_rescore.py`: Aito's probability × the offer band's factor; the rank change counts cards, as the page shows them |
+| Before the lever | Tassuliini Hideout, small is already the 2nd card, "56 % buy it when shown" (April; May's rank **(Sunday)**). The rise after the lever is from 2nd, not from 10th: find the rank in the sandbox before telling it as a story | the Shop's measured `_recommend`, top 40, read on master |
+| After **(Sunday)** | Tassuliini Hideout, small rises, with "Score … ↑ … since the offer" and the chip "On offer ×…, learned across the shop" | `src/shop_rescore.py`: Aito's probability × the offer band's factor; the rank change counts cards, as the page shows them |
 | The card's explanation | "Aito's purchase probability … × offer band lift (shop-wide) × star band lift (shop-wide) = score …" | offer factor = lift(band) / lift(none), each from `$why` of `_predict purchased` (`src/shop_state_lifts.py`) |
 
 **Point at the Aito panel** (open it with the tab on the right edge):
@@ -231,11 +231,11 @@ re-scored Shop exists only in the sandbox.
 
 | On screen | Number | Basis |
 |---|---|---|
-| Read back **(Sunday)** | the star band before and after, with the review count and average | April: Trixie Hideout, small is in the 4-star band with 1 review; `rating_band` uses the generator's rule (`data/shoppers.py`) |
+| Read back **(Sunday)** | the star band before and after, with the review count and average | April: Tassuliini Hideout, small is in the 4-star band with 1 review; `rating_band` uses the generator's rule (`data/shoppers.py`) |
 | Shop card **(Sunday)** | a chip "… stars ×…, learned across the shop" and the new score | lift(new stars) / lift(April's stars), from `$why` (`src/shop_state_lifts.py`) |
 
 **The honest case, to pick on Sunday:** release 3b's products carry few
-reviews (the Trixie Hideout, small has 1), so one review often moves the band. The
+reviews (the Tassuliini Hideout, small has 1), so one review often moves the band. The
 "no change" example (a 5-star review on a product with many 1–2 star ones,
 read back as "No change in its star band") needs a product with many
 reviews; find one in the sandbox and write it here. **Say:** "One good
@@ -248,7 +248,7 @@ If the Shop doesn't move, check that the URL still has `?db=` and
 
 **Without a sandbox:** the public Shop, `/shop/?shopper=paivi`, is April
 2026 and shows the same kit path and Buy again. Its "Picked for you" leads
-with Trixie Hideout, medium, "58 % buy it when shown", ★ 5, no offer
+with Tassuliini Hideout, medium, "58 % buy it when shown", ★ 5, no offer
 (`_recommend impressions` with her pets read from her orders, the month and the cart,
 `src/shop_ranking.py`). Press the **?** on a card for the `$why` chain behind its
 percentage. Her Buy again rests on a single earlier order, so 67 % comes from
@@ -272,7 +272,7 @@ propose."
 
 | Expected | Basis |
 |---|---|
-| It finds the Trixie Hideout's May row: 20 % or more off, €17.27 **(Sunday)** | `search product_states where {month: 2026-05}` |
+| It finds the Tassuliini Hideout's May row: 20 % or more off, €17.27 **(Sunday)** | `search product_states where {month: 2026-05}` |
 | It quotes 12.9 % at no discount and 22.3 % at 20 %+, calls the lift shop-wide, and calls the 7 showings at 20 %+ thin (as April reads on master; the sandbox's May may differ) **(Sunday)** | the same `_predict purchased` per band the Product view sends |
 
 **Caveat:** the agent's judgement varies from run to run on the same data.
@@ -327,7 +327,7 @@ would earn. That is the point to make: a person-specific choice is only as good 
 
 Under the arms, "What if": three sliders (share on the second arm, exploration floor, guardrail) project profit a month for the chosen split against deciding now, and the months a clear answer still needs. Say it is a projection from the counted showings; the Shop does not serve these arms. Move the split to 10 % on a running experiment and the wait grows.
 
-**Check first:** twelve experiments in the list, EXP-02 (Trixie Collar, large) is "Decided" with the benefit-led title ahead, EXP-11 and EXP-12 are drafts.
+**Check first:** twelve experiments in the list, EXP-02 (Tassuliini Collar, large) is "Decided" with the benefit-led title ahead, EXP-11 and EXP-12 are drafts.
 
 **Recovery:** if the page says it couldn't load the experiments, `./do experiments-evidence` rewrites the stored file (needs env `experiments-evidence`).
 

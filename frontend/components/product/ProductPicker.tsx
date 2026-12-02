@@ -28,7 +28,7 @@ export default function ProductPicker({ products, sku, months, month, onSku, onM
   return (
     <div className="search-wrap" style={{ flexWrap: "wrap", gap: 8 }}>
       <input
-        aria-label="Find a product by name" className="search-input" placeholder="Find a product: dental, Acana, litter…"
+        aria-label="Find a product by name" className="search-input" placeholder="Find a product: dental, Tundrafield, litter…"
         value={query} onChange={(e) => setQuery(e.target.value)}
         style={{ paddingLeft: 12, width: 190 }}
       />

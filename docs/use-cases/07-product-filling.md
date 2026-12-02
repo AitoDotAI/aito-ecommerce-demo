@@ -140,7 +140,7 @@ the patterns that most-strongly drove the prediction.
 Each field card shows the confidence as a 0.0–1.0 chip. The
 PredictionBadge component reads the confidence and tones
 accordingly (green ≥ 0.85, yellow 0.5–0.85, red < 0.5).
-Hill's Sensitive Adult lands every field at ≥ 0.87 — a "trust
+Fernholm Sensitive Adult lands every field at ≥ 0.87 — a "trust
 the prediction" case. Other SKUs with thinner data show lower
 confidence; the alternatives dropdown is the user's escape
 hatch.
@@ -159,7 +159,7 @@ Clicking the question mark next to any field opens a tooltip
 showing the top factors that drove the prediction. For
 "dietary = grain-free", the factors might be:
 "name has 'Sensitive': lift 8.2×",
-"brand = Hill's: lift 3.1×".
+"brand = Fernholm: lift 3.1×".
 The tooltip makes the prediction auditable.
 
 ## Data schema
@@ -230,7 +230,7 @@ exact-match conditioning, no analyzer.
 ## Try it live
 
 [**Open Product Filling**](http://localhost:8500/product-filling/) —
-the default SKU (Hill's Sensitive Adult, dog dry-food) hits ≥
+the default SKU (Fernholm Sensitive Adult, dog dry-food) hits ≥
 0.87 confidence on every field. Pick a different SKU from the
 dropdown to see lower-confidence cases.
 

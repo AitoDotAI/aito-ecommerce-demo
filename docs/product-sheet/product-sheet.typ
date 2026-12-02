@@ -202,7 +202,7 @@ time.
       consumables top-to-bottom. \
       *Olli* (multi-pet, small dog) — dog accessories, grooming, health,
       toys. Non-food because his segment is the cross-sell shopper. \
-      *Saara* (large-breed dog) — Acana / Eukanuba / Hill's large-breed
+      *Saara* (large-breed dog) — Tundrafield / Kestrova / Fernholm large-breed
       kibble. Brand mix swings on `customer_pet_size`.
     ]
   ]

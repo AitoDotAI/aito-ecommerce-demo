@@ -85,18 +85,18 @@ def test_juhani_has_orders_and_declared_interests_but_no_visits(history):
     assert not [c for c in _load("contexts.json") if c.get("customer") == juhani]
 
 
-def test_olli_reorders_eukanuba(history):
+def test_olli_reorders_kestrova(history):
     products, customers, orders = history
     olli = shopper("olli").customer_id
     assert customers[olli]["dog_size"] == "small"
     food = [p["name"] for p in _bought(products, orders[olli]) if p["category"] in ("dry-food", "wet-food")]
-    assert max(set(food), key=food.count).startswith("Eukanuba")
+    assert max(set(food), key=food.count).startswith("Kestrova")
 
 
 def test_saara_buys_the_same_large_breed_bag_in_7_of_13_orders(history):
     products, _, orders = history
     saara = orders[shopper("saara").customer_id]
-    bag = "Acana Weight Control Salmon Dog Food 7kg"
+    bag = "Tundrafield Weight Control Salmon Dog Food 7kg"
     assert len(saara) == 13
     assert sum(any(products[s]["name"] == bag for s in o["skus"].split()) for o in saara) == 7
 

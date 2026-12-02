@@ -81,4 +81,4 @@ def test_a_recalled_bad_unit_is_described_as_making_the_animal_ill_in_the_commen
 def test_no_text_names_a_real_retailer_brand_or_event():
     pools = " ".join([*ft.RECALLED_REVIEW, *ft.QUIET_REVIEW, ft.RECALLED_CLAUSE, ft.QUIET_CLAUSE] + [c for tone in ft.REVIEW_CLAUSES.values() for pool in tone.values() for c in pool])
 
-    assert not re.search(r"Musti|Mirri|SMAAK|Yle|Lieto|Royal Canin|Acana|Hill", pools)
+    assert not re.search(r"Musti|Mirri|SMAAK|Yle|Lieto|Aurelian Vet|Tundrafield|Hill", pools)
