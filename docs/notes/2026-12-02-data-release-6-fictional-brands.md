@@ -14,8 +14,11 @@ Do not cut or pin a release with this table before then.
   `data/answer_key/`) and in everything derived from them (precomputed views, evidence, agent runs, customer profiles,
   the trial release). Numbers, row counts and ids do not change: only strings do.
 - The generator draws with the new names (`data/generate_fixtures.py`). A regeneration is to be checked byte for byte
-  against release 5 written through the mapping; a match shows that no draw depends on a name. (Not yet run: this line
-  is updated with the result.)
+  against release 5 written through the mapping; a match shows that no draw depends on a name. Result (2026-12-02):
+  every tracked file byte-identical. A first run differed in the order of `favorite_brands` only (draw order, which the
+  mapping had re-sorted); the mapping now re-sorts only the lists whose producer sorts them.
+- `data/customer_profiles/summary.json` orders its ranking variables by brand name, so it was rewritten by its own
+  offline producer (`scripts/generate_customer_profiles.py`): the same values in the new names' order.
 - Source, tests, frontend and these docs use the new names.
 - The judged search sets (`data/search_eval/queries.json`, `queries_heldout.json`) had brand queries and brand
   misspellings. Those were re-authored by hand for the new names, with the same strata and intent. Each file says so,
