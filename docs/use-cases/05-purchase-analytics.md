@@ -1,7 +1,5 @@
 # Purchase Analytics — the data behind the predictions
 
-![Purchase Analytics](../../screenshots/05-purchase-analytics.png)
-
 *The "show the numbers behind every prediction" view. Monthly
 orders + revenue (24-month window), top 10 SKUs by line count,
 KPIs per household group (by declared pets: customers, orders,
