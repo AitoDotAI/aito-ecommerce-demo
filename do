@@ -201,7 +201,6 @@ Frontend
 
 Assets (require screenshots/inspect/ — see frontend/scripts/inspect-views.cjs)
   product-sheet     Compile docs/product-sheet/product-sheet.typ → PDF (requires typst)
-  teaser            Render assets/teaser.html → assets/teaser.png via headless chromium
 
 Each verb either runs immediately or prints the path of the script it
 will run. New multi-step recipes live here, not in your shell history.
@@ -872,7 +871,7 @@ cmd_lint() {
   npx next lint 2>/dev/null || echo "No linter configured."
 }
 
-# ── Product sheet + teaser (assets for outreach) ─────────────────────
+# ── Product sheet (an asset for outreach) ─────────────────────
 
 _find_chrome() {
   # 1. Playwright-managed browsers
@@ -911,42 +910,6 @@ cmd_product_sheet() {
     docs/product-sheet/product-sheet.typ \
     docs/product-sheet/product-sheet.pdf
   echo "  ✓ docs/product-sheet/product-sheet.pdf"
-}
-
-cmd_teaser() {
-  # Render assets/teaser.html → assets/teaser.png via headless chromium.
-  # A transient python http.server lets the HTML's relative
-  # ../screenshots/... paths resolve as http URLs (chromium denies
-  # cross-dir subresources from file://).
-  local chrome
-  chrome=$(_find_chrome)
-  if [[ -z "$chrome" ]]; then
-    echo "Error: chromium not found. Install chromium or set PLAYWRIGHT_BROWSERS_PATH." >&2
-    exit 1
-  fi
-  if [[ ! -f screenshots/inspect/01-dashboard.png ]]; then
-    echo "  screenshots/inspect/ missing — regenerate via" >&2
-    echo "  'node frontend/scripts/inspect-views.cjs'" >&2
-    exit 2
-  fi
-  cd "$SCRIPT_DIR"
-
-  python3 -m http.server 8765 --bind 127.0.0.1 --directory "$SCRIPT_DIR" \
-    > /tmp/ecom_teaser_http.log 2>&1 &
-  local http_pid=$!
-  trap "kill $http_pid 2>/dev/null" EXIT
-  sleep 1
-
-  "$chrome" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage \
-    --hide-scrollbars \
-    --window-size=1500,1900 \
-    --force-device-scale-factor=2 \
-    --screenshot="$SCRIPT_DIR/assets/teaser.png" \
-    "http://127.0.0.1:8765/assets/teaser.html" 2>&1 | tail -2
-
-  kill $http_pid 2>/dev/null
-  trap - EXIT
-  echo "  ✓ assets/teaser.png"
 }
 
 case "${1:-help}" in
@@ -1008,7 +971,6 @@ case "${1:-help}" in
   typecheck)         cmd_typecheck ;;
   lint)              cmd_lint ;;
   product-sheet)     cmd_product_sheet ;;
-  teaser)            cmd_teaser ;;
   *)
     echo "Unknown command: $1" >&2
     cmd_help
