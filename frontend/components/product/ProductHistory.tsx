@@ -2,7 +2,7 @@
 
 import type { ProductHistory as History } from "@/lib/types";
 import ProductMonths from "./ProductMonths";
-import { words } from "./labels";
+import { surfaceLabel } from "@/lib/surface-label";
 
 const STEP_LABELS: Record<string, string> = {
   impressions: "Shown", clicked: "Clicked", added_to_cart: "Added to cart", purchased: "Purchased",
@@ -31,7 +31,7 @@ export default function ProductHistory({ history, month }: { history: History; m
         </Card>
         <Card title="By surface" sub="Where it was shown, and how often that ended in a purchase">
           {history.surfaces.map((s) => (
-            <Bar key={s.surface} label={words(s.surface)} value={s.impressions} share={s.impressions / topSurface}
+            <Bar key={s.surface} label={surfaceLabel(s.surface)} value={s.impressions} share={s.impressions / topSurface}
                  note={`${s.purchased} purchased (${rate(s.purchased, s.impressions)})`} />
           ))}
         </Card>
