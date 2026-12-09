@@ -150,7 +150,10 @@ def _flatten_proposition(prop: Any) -> list[dict]:
                 out.extend(_flatten_proposition(sub))
             return out
     if "$not" in prop:
-        inner = _flatten_proposition(prop["$not"])
+        negated = prop["$not"]
+        # "None of these words" is `$not` over `$or` (engine v2.13.2): not (a or b) is not a and
+        # not b, so the members flatten like a conjunction. A bare `$or` is not read this way.
+        inner = _flatten_proposition({"$and": negated["$or"]} if isinstance(negated, dict) and "$or" in negated else negated)
         for item in inner:
             item["negate"] = True
         return inner

@@ -223,3 +223,18 @@ def test_an_absence_is_a_member_only_of_a_group_that_also_holds_the_absence():
     out = process_why(tree, predicted_value="x", actual_p=0.5)
     assert len(out["lifts"]) == 2
     assert all("members" not in r for r in out["lifts"])
+
+
+def test_a_single_word_absence_is_one_negated_condition():
+    out = _flatten_proposition({"$not": {"text": {"$match": "still"}}})
+
+    assert out == [{"field": "text", "value": "still", "negate": True}]
+
+
+def test_a_multi_word_absence_is_one_negated_condition_per_word():
+    # Engine v2.13.2 renders "neither word is in the text" as $not over $or. It returned [] before, and the
+    # popover's grouping then indexed an empty list (HTTP 500 on /api/product-filling and /api/review-triage).
+    out = _flatten_proposition({"$not": {"$or": [{"text": {"$match": "link"}}, {"text": {"$match": "i"}}]}})
+
+    assert out == [{"field": "text", "value": "link", "negate": True},
+                   {"field": "text", "value": "i", "negate": True}]
