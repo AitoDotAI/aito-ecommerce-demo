@@ -14,6 +14,7 @@ from src.aito_client import AitoClient
 from src.same_name import one_per_name
 from src.shop_context import pets_filter
 from src.shop_ranking import PRODUCT_FIELDS, ShopItem, ranked_items, shop_scope
+from src.shop_reasons import YOURS
 from src.shop_rescore import RESCORED, rescore, state_rescore
 
 GRID_SIZE = 12
@@ -56,12 +57,25 @@ def get_shop_grid(client: AitoClient, shopper_key: str, month: str, cart_skus: l
              _state_ranked(client, items, month, state) if state else one_per_name(items))
     return ShopGrid(
         shopper=scope.shopper.to_dict(), month=month, rule=scope.rule, cart=scope.cart,
-        items=items[:GRID_SIZE], last_order_skus=scope.last_order_skus,
+        items=without_shared_own_history(items[:GRID_SIZE]), last_order_skus=scope.last_order_skus,
         last_query={"endpoint": "_recommend", "body": {
             "from": "impressions", "where": where, "recommend": "product_sku",
             "goal": {"purchased": True}, "select": PRODUCT_FIELDS + ["$p", "$why"], "limit": candidates}},
         rescored=rescored, identity=identity, trust=identity and trust, recent=recent, state=state,
     )
+
+
+def without_shared_own_history(items: list[ShopItem]) -> list[ShopItem]:
+    """Drop the "Your own history" chip when every card shows the same lift.
+
+    `context.customer` lifts a product's odds by the customer; when the engine reports one
+    value on every card, the chip describes the shopper and not the product (a fish card and
+    four dog treats all read x3.3), so it explains nothing about why a card is here.
+    """
+    lifts = {next((r.lift for r in item.reasons if r.label == YOURS), None) for item in items}
+    if len(items) < 2 or len(lifts) != 1 or None in lifts:
+        return items
+    return [replace(item, reasons=[r for r in item.reasons if r.label != YOURS]) for item in items]
 
 
 def _rescored(client: AitoClient, items: list[ShopItem], month: str) -> list[ShopItem]:
