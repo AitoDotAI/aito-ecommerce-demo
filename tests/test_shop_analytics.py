@@ -13,6 +13,7 @@ is asserted in `test_aito_check.py`.
 
 from __future__ import annotations
 
+import time
 import json
 
 import pytest
@@ -133,13 +134,24 @@ def test_the_clicked_kpi_relates_the_same_fields_to_clicks():
     assert section.selected == "clicked"
 
 
+class SlowWindowClient(FakeClient):
+    """Answers the all-months question last, as a busy CI runner can."""
+
+    def relate(self, *, table, where, relate_field, limit):
+        if relate_field == "context.customer" and "context.month" in where:
+            time.sleep(0.2)
+        return super().relate(table=table, where=where, relate_field=relate_field, limit=limit)
+
+
 def test_the_design_effect_is_measured_on_the_customer_column():
-    client = FakeClient()
+    client = SlowWindowClient()
 
     get_funnel_section(client)
 
+    # The section asks in a thread pool, so the two questions arrive in either order.
     customer_wheres = [r["where"] for r in client.relates if r["relate"] == "context.customer"]
-    assert customer_wheres == [{"context.month": {"$or": WINDOW_MONTHS}, **IDENTIFIED}, PURCHASED]
+    expected = [{"context.month": {"$or": WINDOW_MONTHS}, **IDENTIFIED}, PURCHASED]
+    assert sorted(customer_wheres, key=repr) == sorted(expected, key=repr)
 
 
 def test_a_lift_whose_interval_excludes_1_is_shown_with_its_counts():
