@@ -123,7 +123,8 @@ def process_why(
 
 def _flatten_proposition(prop: Any) -> list[dict]:
     """`{field: {$has: value}}` → [{field, value}].
-    A conjunction → recursively flattened list.
+    A conjunction → recursively flattened list; so is the `$or` of a multi-word absence
+    (`{$not: {$or: [word, word]}}`, engine v2.13.2).
     `{$not: {...}}` → propagates with a `negate` flag (rendered as 'is not').
 
     Handles both API encodings, because the same `$why` tree comes back
@@ -143,7 +144,9 @@ def _flatten_proposition(prop: Any) -> list[dict]:
     """
     if not isinstance(prop, dict):
         return []
-    for conjunction in ("$and", "$group"):
+    # `$or` appears under `$not` ("none of these words"): not (a or b) is not a and not b, so its
+    # members flatten like a conjunction and `$not` below marks each as absent.
+    for conjunction in ("$and", "$group", "$or"):
         if conjunction in prop:
             out: list[dict] = []
             for sub in prop[conjunction] or []:
