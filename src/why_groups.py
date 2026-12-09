@@ -34,8 +34,8 @@ def arrange_lifts(lifts: list[dict]) -> list[dict]:
         if len(lift["propositions"]) > 1:
             continue
         if not lift["propositions"]:
-            # Engine v2.13.2 can report a lift without conditions: it has none to match a group
-            # on, so it stays its own row and its value stays in the product.
+            # A defensive guard: a lift with no conditions has none to match a group on, so it
+            # stays its own row and its value stays in the product.
             rows.append(lift)
             continue
         owner = _largest_group_holding(groups, _condition(lift["propositions"][0]))

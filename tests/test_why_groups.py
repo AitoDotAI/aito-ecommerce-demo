@@ -14,7 +14,7 @@ def condition(field: str, value: str) -> dict:
 
 
 def test_a_lift_without_propositions_stays_a_row_so_the_rows_still_multiply_to_the_total():
-    # Engine v2.13.2 reports `"propositions": []` for some reviews predicts (found by the nightly smoke).
+    # A defensive guard: the 500s came from the parser missing `$or` (tests/test_why_processor.py), which left no conditions.
     plain = lift(1.8, condition("rating", "5"))
     bare = lift(0.6)
 
