@@ -12,7 +12,8 @@ So a group becomes one row:
 - the joint lift and each member stay in the row (`joint_lift`, `members`), so nothing
   is dropped;
 - a single-condition lift belongs to the largest group that holds the same condition
-  (same field, value and absence flag); one that no group holds stays its own row.
+  (same field, value and absence flag); one that no group holds stays its own row, and so does a lift
+  with no condition at all.
 
 Rows, and members within a row, are ordered by how far their lift is from 1 either way
 (|log lift|): a protective 0.5 outranks a 1.8. Ties keep Aito's order.
@@ -31,6 +32,11 @@ def arrange_lifts(lifts: list[dict]) -> list[dict]:
 
     for lift in lifts:
         if len(lift["propositions"]) > 1:
+            continue
+        if not lift["propositions"]:
+            # Engine v2.13.2 can report a lift without conditions: it has none to match a group
+            # on, so it stays its own row and its value stays in the product.
+            rows.append(lift)
             continue
         owner = _largest_group_holding(groups, _condition(lift["propositions"][0]))
         if owner is None:
