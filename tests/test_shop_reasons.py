@@ -8,7 +8,9 @@ factors used, with the `where` fields renamed to ADR 0033's context form.
 import pytest
 
 from src.aito_client import AitoError
-from src.shop_reasons import Reason, reasons_for
+from src.shop_ranking import ShopItem
+from src.shop_grid import without_shared_own_history
+from src.shop_reasons import PETS, YOURS, Reason, reasons_for
 
 SKU = "SKU-PT-0553"
 
@@ -108,3 +110,35 @@ def test_the_chained_basket_paths_are_reasons_with_their_own_names():
     reasons = reasons_for(why((path, 1.6), (before, 1.3)), SKU)
 
     assert reasons == [Reason("Goes with your last order", 1.6), Reason("Goes with the order before", 1.3)]
+
+
+def _card(sku: str, *reasons: Reason) -> ShopItem:
+    return ShopItem(sku=sku, name=sku, brand="b", pet_type="dog", category="c", price_eur=1.0, p=0.4,
+                    reasons=list(reasons), avg_rating=None, offer_pct=None, keeps_rule=True)
+
+
+def test_own_history_is_hidden_when_every_card_carries_the_same_lift():
+    # One lift on every card describes the shopper, not the product: a fish card and four dog treats all read x3.3.
+    cards = [_card(f"sku{i}", Reason(YOURS, 3.3), Reason(PETS, 1.4)) for i in range(5)]
+
+    shown = without_shared_own_history(cards)
+
+    assert [[r.label for r in c.reasons] for c in shown] == [[PETS]] * 5
+
+
+def test_own_history_stays_when_the_lift_differs_between_cards():
+    cards = [_card("a", Reason(YOURS, 3.3)), _card("b", Reason(YOURS, 1.9))]
+
+    assert without_shared_own_history(cards) == cards
+
+
+def test_own_history_stays_when_a_card_lacks_it():
+    cards = [_card("a", Reason(YOURS, 3.3)), _card("b")]
+
+    assert without_shared_own_history(cards) == cards
+
+
+def test_a_single_card_keeps_its_own_history_since_nothing_is_compared():
+    cards = [_card("a", Reason(YOURS, 3.3))]
+
+    assert without_shared_own_history(cards) == cards

@@ -1,11 +1,12 @@
 "use client";
 
 /** How "Picked for you" is personalised: two choices behind a ⚙ next to its title. The defaults are the
- *  shop's own history without a pets filter, starting from the last order. Both are experiments the held-out
+ *  shop's own history with the pets filter kept, starting from the last order. Both are experiments the held-out
  *  sweeps did not favour (ADR 0033, last-basket-prereg.md), so the measurement is stated beside them. */
 export type LastOrder = "" | "cart" | "path" | "path2";
 export type StateRank = "" | "offer" | "change";
-export type Personalisation = "history" | "history-pets" | "pets";
+import type { Personalisation } from "@/lib/shop-personalisation";
+export type { Personalisation };
 
 export default function ShopSettings({ personalisation, lastOrder, season, month, months, stateRank, onPersonalisation, onLastOrder, onSeason, onMonth, onStateRank }: {
   personalisation: Personalisation;
@@ -71,8 +72,8 @@ export default function ShopSettings({ personalisation, lastOrder, season, month
         Season is off by default: it is the same shop-wide lift for every product, and it lifted other pets&apos;
         products over a dog household&apos;s own. What the held-out sweeps measured, on release 2 data in October 2026 and not re-run on release 3b: ranking by the customer&apos;s own history ties on ranking and overconfides the
         percentages on average (ADR 0033); a long history personalises well and a thin one (Anna has two orders) does
-        not. The last order as cart words lost on both hit@12 and Brier (<code>last-basket-prereg.md</code>). They are
-        the demo&apos;s defaults because they show the personalisation; &quot;Their pets only&quot; is what measured best.
+        not. The last order as cart words lost on both hit@12 and Brier (<code>last-basket-prereg.md</code>). The own history
+        and the last order are the demo&apos;s defaults because they show the personalisation; the pets filter stays on so a thin history does not show other pets&apos; products; &quot;Their pets only&quot; is what measured best.
       </div>
     </div>
   );
