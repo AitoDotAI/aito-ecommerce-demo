@@ -3,9 +3,9 @@
 from data import lifecycle
 from src.shop_context import DURABLE_TYPES, basket_words, rule_filter, shopper_where
 
-CAGE = {"sku": "SKU-PT-0530", "name": "Trixie Cage", "brand": "Trixie",
+CAGE = {"sku": "SKU-PT-0530", "name": "Tassuliini Cage", "brand": "Tassuliini",
         "pet_type": "small_animal", "category": "accessories"}
-FOOD = {"sku": "SKU-PT-0012", "name": "Acana Grain Free Lamb Dog Food 2kg", "brand": "Acana",
+FOOD = {"sku": "SKU-PT-0012", "name": "Tundrafield Grain Free Lamb Dog Food 2kg", "brand": "Tundrafield",
         "pet_type": "dog", "category": "dry-food"}
 
 
@@ -48,8 +48,8 @@ def test_a_rule_keeps_non_food_other_pets_food_and_food_that_names_it():
     assert rule_filter(None) is None
 
 def test_a_variant_after_the_comma_is_not_part_of_the_item_type():
-    # ADR 0044: products that shared a name carry a variant ("Trixie Cage, small").
+    # ADR 0044: products that shared a name carry a variant ("Tassuliini Cage, small").
     from src.shop_context import item_type
 
-    assert item_type("Trixie Cage, small", "Trixie") == "Cage"
+    assert item_type("Tassuliini Cage, small", "Tassuliini") == "Cage"
     assert item_type("PetNord Water Bottle 500ml, large", "PetNord") == "Water Bottle"

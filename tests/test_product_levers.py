@@ -19,7 +19,7 @@ from src.lookup_errors import UnknownProductError
 from src.product_levers import LeverInputError, add_review, set_offer
 from tests.fake_sandbox_aito import BRANCH, BRANCH_API, SANDBOX_URL, FakeBranch, april_state, review
 
-SKU = "SKU-PT-0563"     # Trixie Hideout: the next item for Päivi's guinea-pig kit
+SKU = "SKU-PT-0563"     # Tassuliini Hideout: the next item for Päivi's guinea-pig kit
 
 
 @pytest.fixture

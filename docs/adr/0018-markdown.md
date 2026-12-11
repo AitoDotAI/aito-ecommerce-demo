@@ -40,7 +40,7 @@ POST /api/v1/_estimate
     "product_sku": "SKU-PT-0042",
     "month":       "2026-05",
     "category":    "dry-food",
-    "brand":       "Royal Canin",
+    "brand":       "Aurelian Vet",
     "season":      "spring",
     "price_eur":   72.20
   },

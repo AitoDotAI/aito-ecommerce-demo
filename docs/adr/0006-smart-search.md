@@ -20,9 +20,9 @@ Two things from the live probe forced an honest adaptation of that
 literal framing:
 
 1. **Catalog skew dictates baseline.** PetNord's catalog has more
-   dog-food SKUs than cat-food SKUs (Acana / Orijen / Eukanuba make
-   dog food, not cat; Royal Canin / Hill's split). So token-only
-   `_search` for "food" ranks Royal Canin **dog** food at the top
+   dog-food SKUs than cat-food SKUs (Tundrafield / Wildmarrow / Kestrova make
+   dog food, not cat; Aurelian Vet / Fernholm split). So token-only
+   `_search` for "food" ranks Aurelian Vet **dog** food at the top
    by default — *not* cat food. The "cat food drops from rank 1 to
    rank 6" framing doesn't fit the data.
 
@@ -82,9 +82,9 @@ collapses to `{customer_segment: ...}`.
 
 | Persona              | Top-3 categories | Sample product |
 |---|---|---|
-| Maija — cat_owner    | cat × dry-food, cat × dry-food, cat × dry-food | "Acana Turkey Cat Food 12kg"  (p ≈ 0.91) |
+| Maija — cat_owner    | cat × dry-food, cat × dry-food, cat × dry-food | "Tundrafield Turkey Cat Food 12kg"  (p ≈ 0.91) |
 | Olli — multi_pet     | dog × dry-food, cat × dry-food, dog × wet-food | (mixed) |
-| Saara — dog_owner / large | dog × dry-food, dog × dry-food, dog × dry-food | "Acana Beef Dog Food 1kg" (p ≈ 0.51) |
+| Saara — dog_owner / large | dog × dry-food, dog × dry-food, dog × dry-food | "Tundrafield Beef Dog Food 1kg" (p ≈ 0.51) |
 
 ### Schema migration this ADR requires
 
@@ -127,9 +127,9 @@ queries need cross-table attributes.
 
 ┌── Standard ─────────────┐  ┌── Predictive ───────────────────┐
 │  10 results              │  │  10 results · Saara             │
-│  1. Royal Canin Dog Food │  │  1. Acana Large Breed Lamb …    │
-│  2. Royal Canin Dog Food │  │  2. Hill's Sci Plan Puppy …     │
-│  3. Royal Canin Dog Food │  │  3. Eukanuba Large Breed Beef … │
+│  1. Aurelian Vet Dog Fo… │  │  1. Tundrafield Large Breed La… │
+│  2. Aurelian Vet Dog Fo… │  │  2. Fernholm Plan Puppy …       │
+│  3. Aurelian Vet Dog Fo… │  │  3. Kestrova Large Breed Beef … │
 │  …                       │  │  …                              │
 └──────────────────────────┘  └─────────────────────────────────┘
 ```

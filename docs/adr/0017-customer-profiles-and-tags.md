@@ -59,9 +59,9 @@ loyal vs 55 % flexible — measured on customers with ≥5 orders).
 Space-separated lifestyle markers synthesised from existing
 attributes:
 
-- Brand-tier: `"premium"` (Royal Canin / Hill's / Acana / Orijen)
-  or `"mass"` (PetNord / Eukanuba / Whiskas / Kong / Trixie /
-  JBL / Tetra / Beaphar). Tier-neutral brands contribute neither.
+- Brand-tier: `"premium"` (Aurelian Vet / Fernholm / Tundrafield / Wildmarrow)
+  or `"mass"` (PetNord / Kestrova / Purrsy / Fetchaboo / Tassuliini /
+  Rippleward / Aquadotte / Herbellon). Tier-neutral brands contribute neither.
 - Dietary translated to consumer wording: `grain-free → "natural"`,
   `senior → "senior-care"`, `puppy → "puppy-stage"`, etc.
 - Category lifestyle markers: dry-food → `"complete kibble"`,

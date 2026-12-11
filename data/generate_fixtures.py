@@ -32,6 +32,7 @@ from data import experiments as experiments_module
 from data import (acquisition, catalogue_events, demand_dynamics, feedback_text, incidents, lifecycle, listing, merchandising, observable, person_data, planted_switches,
                   review_chain, sensitivities, shop_levers, shoppers)
 from data.planted_switches import stream
+from data.rebrand import Rebrander, product_name_map
 
 RNG_SEED = 42
 DATA_DIR = Path(__file__).resolve().parent
@@ -47,25 +48,25 @@ CATEGORIES: list[str] = [
 
 # Brand × (pet_type, category) compatibility table. Each brand only
 # sells into the categories listed here. Keeps the generator from
-# emitting nonsense like "Whiskas Aquarium Filter Pads", and cuts the
+# emitting nonsense like "Purrsy Aquarium Filter Pads", and cuts the
 # raw SKU count without losing any pet_type × category coverage.
 BRAND_CATEGORIES: dict[str, dict[str, list[str]]] = {
-    "Royal Canin":         {"dog": ["dry-food", "wet-food"],
+    "Aurelian Vet":         {"dog": ["dry-food", "wet-food"],
                             "cat": ["dry-food", "wet-food"]},
-    "Hill's Science Plan": {"dog": ["dry-food", "wet-food"],
+    "Fernholm Nutrition Plan": {"dog": ["dry-food", "wet-food"],
                             "cat": ["dry-food", "wet-food"]},
-    "Eukanuba":            {"dog": ["dry-food", "wet-food"]},
-    "Acana":               {"dog": ["dry-food"],
+    "Kestrova":            {"dog": ["dry-food", "wet-food"]},
+    "Tundrafield":               {"dog": ["dry-food"],
                             "cat": ["dry-food"]},
-    "Orijen":              {"dog": ["dry-food"],
+    "Wildmarrow":              {"dog": ["dry-food"],
                             "cat": ["dry-food"]},
-    "Whiskas":             {"cat": ["dry-food", "wet-food", "treats"]},
-    "Felix":               {"cat": ["wet-food", "treats"]},
-    "Sheba":               {"cat": ["wet-food"]},
-    "Whimzees":            {"dog": ["dental-treats"]},
-    "Kong":                {"dog": ["toys"], "cat": ["toys"]},
-    "JBL":                 {"aquarium": ["aquarium", "health"]},
-    "Tetra":               {"aquarium": ["aquarium"]},
+    "Purrsy":             {"cat": ["dry-food", "wet-food", "treats"]},
+    "Nyamzo":               {"cat": ["wet-food", "treats"]},
+    "Velvetbowl":               {"cat": ["wet-food"]},
+    "Chewbrite Twists":            {"dog": ["dental-treats"]},
+    "Fetchaboo":                {"dog": ["toys"], "cat": ["toys"]},
+    "Rippleward":                 {"aquarium": ["aquarium", "health"]},
+    "Aquadotte":               {"aquarium": ["aquarium"]},
     "PetNord":             {"dog": ["treats", "dental-treats", "accessories",
                                     "toys", "health", "grooming"],
                             "cat": ["treats", "litter", "accessories",
@@ -74,9 +75,9 @@ BRAND_CATEGORIES: dict[str, dict[str, list[str]]] = {
                                              "toys", "health"],
                             "bird": ["dry-food", "treats", "accessories", "toys"],
                             "aquarium": ["aquarium", "health"]},
-    "Beaphar":             {"small_animal": ["health"],
+    "Herbellon":             {"small_animal": ["health"],
                             "bird":         ["health"]},
-    "Trixie":              {"dog": ["accessories", "toys"],
+    "Tassuliini":              {"dog": ["accessories", "toys"],
                             "cat": ["accessories", "toys"],
                             "small_animal": ["accessories", "toys"]},
 }
@@ -108,13 +109,13 @@ DIETARIES: list[str] = [
 # Drives the lifestyle ↔ brand correlation. Premium customers
 # over-index on premium brands (~70 % of brand picks); budget
 # customers on mass brands (~70 %). Brands not in either tier are
-# tier-neutral (Sheba, Felix, Whimzees) and contribute mid.
+# tier-neutral (Velvetbowl, Nyamzo, Chewbrite Twists) and contribute mid.
 PREMIUM_BRANDS: set[str] = {
-    "Royal Canin", "Hill's Science Plan", "Acana", "Orijen",
+    "Aurelian Vet", "Fernholm Nutrition Plan", "Tundrafield", "Wildmarrow",
 }
 MASS_BRANDS: set[str] = {
-    "PetNord", "Eukanuba", "Whiskas", "Kong", "Trixie",
-    "JBL", "Tetra", "Beaphar",
+    "PetNord", "Kestrova", "Purrsy", "Fetchaboo", "Tassuliini",
+    "Rippleward", "Aquadotte", "Herbellon",
 }
 
 
@@ -788,7 +789,7 @@ def gen_products(rng: random.Random) -> list[Product]:
 
     # ── Signal #4: Product Filling input pile ──────────────────────
     #
-    # The Filling demo shows products like "Acana Large Breed Adult"
+    # The Filling demo shows products like "Tundrafield Large Breed Adult"
     # — a dry-food item that *should* carry weight + dietary +
     # tax_class but doesn't. Only foody categories naturally carry
     # all three; for accessories/toys/grooming/health/aquarium,
@@ -872,7 +873,7 @@ PACK_VARIANTS = ("single", "twin pack", "triple pack", "value pack", "refill", "
 
 def name_variants(products: list[Product]) -> None:
     """Products sharing a name get a distinguishing variant, in SKU order:
-    "Trixie Hideout, small", "Trixie Hideout, medium". No RNG draw, so
+    "Tassuliini Hideout, small", "Tassuliini Hideout, medium". No RNG draw, so
     nothing else in the data moves. The variant follows a comma, which
     `lifecycle.item_type` drops."""
     by_name: dict[str, list[Product]] = {}
@@ -902,7 +903,7 @@ def _compose_name(brand: str, flavour: str, dietary: str | None,
     parts.append(flavour)
     # Append an explicit word that matches how a shopper searches.
     if category in ("dry-food", "wet-food"):
-        # "dog/cat food" plus the kind. "Whiskas Salmon Cat Food 2kg".
+        # "dog/cat food" plus the kind. "Purrsy Salmon Cat Food 2kg".
         if pet_type == "dog":
             parts.append("Dog Food")
         elif pet_type == "cat":
@@ -1133,7 +1134,7 @@ def _synthesize_tags(
     columns:
 
       - Brand-tier marker: `"premium"` or `"mass"` (or neither for
-        tier-neutral brands like Sheba / Felix / Whimzees).
+        tier-neutral brands like Velvetbowl / Nyamzo / Chewbrite Twists).
       - Dietary translated to consumer-facing wording via
         `DIETARY_TAG` (grain-free → `"natural"`, senior →
         `"senior-care"`, ...). Skipped when `dietary is None`.
@@ -3425,8 +3426,10 @@ def _to_json_dict(obj) -> dict:
     return {k: v for k, v in raw.items() if v is not None}
 
 
-def write_json(path: Path, items: Iterable) -> None:
-    payload = [_to_json_dict(o) for o in items]
+def write_json(path: Path, items: Iterable, rebrander: Rebrander) -> None:
+    """Write one table of the release. Every row goes through the release-6 brand mapping (data/rebrand.py) here, at
+    write time, so the draws above never see a different name and the numbers stay those of release 5."""
+    payload = rebrander.rows([_to_json_dict(o) for o in items])
     with path.open("w", encoding="utf-8") as fh:
         json.dump(payload, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
@@ -3545,40 +3548,43 @@ def main() -> None:
     contexts, impressions = gen_impressions(customers, products, history, events, promotions)
     backfill_showings(monthly_sales, contexts, impressions)
 
-    write_json(DATA_DIR / "products.json", products)
+    # Release 6: real brand names are replaced when the release is written (data/rebrand.py); the generator keeps
+    # drawing with release 5's names, so every number is unchanged. The scan afterwards fails the release on any survivor.
+    rebrander = Rebrander(product_name_map([_to_json_dict(p) for p in products]))
+    write_json(DATA_DIR / "products.json", products, rebrander)
     # ADR 0033: what a shop has; the hidden traits stay in the generator.
-    write_json(DATA_DIR / "customers.json", [observable.public_customer(c) for c in customers])
-    write_json(DATA_DIR / "orders.json", orders)
-    write_json(DATA_DIR / "order_lines.json", lines)
-    write_json(DATA_DIR / "reviews.json", reviews)
-    write_json(DATA_DIR / "nps_responses.json", history.nps)
-    write_json(DATA_DIR / "customer_months.json", customer_months)
-    write_json(DATA_DIR / "monthly_sales.json", monthly_sales)
-    write_json(DATA_DIR / "inventory.json", inventory)
-    write_json(DATA_DIR / "product_states.json", product_states)
-    write_json(DATA_DIR / "winback_campaigns.json", winback_campaigns)
-    write_json(DATA_DIR / "customer_actions.json", customer_actions)
-    write_json(DATA_DIR / "action_contexts.json", action_contexts)
+    write_json(DATA_DIR / "customers.json", [observable.public_customer(c) for c in customers], rebrander)
+    write_json(DATA_DIR / "orders.json", orders, rebrander)
+    write_json(DATA_DIR / "order_lines.json", lines, rebrander)
+    write_json(DATA_DIR / "reviews.json", reviews, rebrander)
+    write_json(DATA_DIR / "nps_responses.json", history.nps, rebrander)
+    write_json(DATA_DIR / "customer_months.json", customer_months, rebrander)
+    write_json(DATA_DIR / "monthly_sales.json", monthly_sales, rebrander)
+    write_json(DATA_DIR / "inventory.json", inventory, rebrander)
+    write_json(DATA_DIR / "product_states.json", product_states, rebrander)
+    write_json(DATA_DIR / "winback_campaigns.json", winback_campaigns, rebrander)
+    write_json(DATA_DIR / "customer_actions.json", customer_actions, rebrander)
+    write_json(DATA_DIR / "action_contexts.json", action_contexts, rebrander)
     for table in ("experiments", "experiment_variants"):
-        write_json(DATA_DIR / f"{table}.json", experiment_tables[table])
+        write_json(DATA_DIR / f"{table}.json", experiment_tables[table], rebrander)
     # About 140 k rows: one line each, so the file stays small enough to commit.
     with (DATA_DIR / "experiment_showings.json").open("w", encoding="utf-8") as fh:
-        fh.write("[\n" + ",\n".join(json.dumps(row, ensure_ascii=False) for row in experiment_tables["experiment_showings"]) + "\n]\n")
-    write_json(DATA_DIR / "contexts.json", contexts)
+        fh.write("[\n" + ",\n".join(json.dumps(row, ensure_ascii=False) for row in rebrander.rows(experiment_tables["experiment_showings"])) + "\n]\n")
+    write_json(DATA_DIR / "contexts.json", contexts, rebrander)
     # The generator's answer key, for the data checks; Aito never sees it.
     answer_key = DATA_DIR / "answer_key"
     answer_key.mkdir(exist_ok=True)
-    write_json(answer_key / "customer_traits.json", [observable.answer_key_row(c) for c in customers])
-    (answer_key / "experiment_chances.json").write_text(json.dumps(experiment_tables["chances"], separators=(",", ":")) + "\n")
+    write_json(answer_key / "customer_traits.json", [observable.answer_key_row(c) for c in customers], rebrander)
+    (answer_key / "experiment_chances.json").write_text(json.dumps(rebrander.value(experiment_tables["chances"]), separators=(",", ":")) + "\n")
     write_json(answer_key / "product_quality.json",
-               [{"sku": p.sku, "quality": review_chain.quality(p.sku)} for p in products])
+               [{"sku": p.sku, "quality": review_chain.quality(p.sku)} for p in products], rebrander)
     write_json(answer_key / "line_experiences.json",
-               [{"line_id": line_id, "experience": e} for line_id, e in history.experience_of.items()])
+               [{"line_id": line_id, "experience": e} for line_id, e in history.experience_of.items()], rebrander)
     if planted_switches.ON["T1"]:
-        write_json(answer_key / "nps_comments.json", [{"nps_response_id": rid, **truth} for rid, truth in sorted(history.comment_truth.items())])
+        write_json(answer_key / "nps_comments.json", [{"nps_response_id": rid, **truth} for rid, truth in sorted(history.comment_truth.items())], rebrander)
     if any(planted_switches.ON[i] for i in ("E1", "E2", "E3", "E4")):
-        write_json(answer_key / "incidents.json", incidents.answer_key_rows(events.incidents, history.incident_hits))
-    write_json(DATA_DIR / "impressions.json", impressions)
+        write_json(answer_key / "incidents.json", incidents.answer_key_rows(events.incidents, history.incident_hits), rebrander)
+    write_json(DATA_DIR / "impressions.json", impressions, rebrander)
 
     # ── Summary print ───────────────────────────────────────────────
     print(f"  products        {len(products):>6}")
