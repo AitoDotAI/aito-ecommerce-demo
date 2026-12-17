@@ -26,8 +26,11 @@ test("FAIL FIRST: the chain's normaliser factor is named in merchant words", () 
   assert.equal(normaliserLabel(0.995), "0.995 (overall adjustment)");
 });
 
-test("a count that is not a whole non-negative number is refused, never shown", () => {
-  assert.throws(() => inTheData({ shown: -1, purchased: 0 }));
-  assert.throws(() => inTheData({ shown: 3, purchased: 4 }));
-  assert.throws(() => inTheData({ shown: 1.5, purchased: 0 }));
+test("impossible counts are logged and said, never shown as data, and do not throw (the Product view stays up)", (t) => {
+  const logged = t.mock.method(console, "error", () => {});
+  for (const row of [{ shown: -1, purchased: 0 }, { shown: 3, purchased: 4 }, { shown: 1.5, purchased: 0 }]) {
+    assert.equal(inTheData(row), "counts unavailable");
+    assert.equal(isUnobserved(row), false);
+  }
+  assert.equal(logged.mock.callCount(), 3);
 });

@@ -11,22 +11,24 @@ export interface BandCounts {
   purchased: number;
 }
 
-function assertCounts({ shown, purchased }: BandCounts): void {
+/** Whole, non-negative counts with no more purchases than showings. */
+function countsAreValid({ shown, purchased }: BandCounts): boolean {
   const whole = (n: number) => Number.isInteger(n) && n >= 0;
-  if (!whole(shown) || !whole(purchased) || purchased > shown) {
-    throw new Error(`discount what-if: impossible counts, ${purchased} bought of ${shown} shown`);
-  }
+  return whole(shown) && whole(purchased) && purchased <= shown;
 }
 
-/** True when the product has no showings at this band: the number is an estimate with no observed data behind it here. */
+/** True when the product has no showings at this band: the number is an estimate with no observed data behind it here. Invalid counts are not "unobserved". */
 export function isUnobserved(row: BandCounts): boolean {
-  assertCounts(row);
-  return row.shown === 0;
+  return countsAreValid(row) && row.shown === 0;
 }
 
-/** The "In the data" cell. */
+/** The "In the data" cell. Impossible counts are logged and said, never shown as data, and do not take the Product view down. */
 export function inTheData(row: BandCounts): string {
-  return isUnobserved(row) ? "estimate only: never shown at this band" : `${row.purchased} bought of ${row.shown} shown`;
+  if (!countsAreValid(row)) {
+    console.error(`discount what-if: impossible counts, ${row.purchased} bought of ${row.shown} shown`);
+    return "counts unavailable";
+  }
+  return row.shown === 0 ? "estimate only: never shown at this band" : `${row.purchased} bought of ${row.shown} shown`;
 }
 
 /** The normaliser factor in the worked-out chain. */

@@ -83,7 +83,7 @@ export default function DiscountWhatIf({
         product&apos;s lift out of <code>$why</code>, the estimate is the
         band&apos;s, not this product&apos;s. &ldquo;In the data&rdquo; is this
         product&apos;s own impressions at the band; a greyed row has none, so its
-        number is an estimate only, with no observed data at that band.
+        number is an estimate only, with no observed data for this product at that band.
       </div>
       </FinePrint>
     </div>
@@ -97,7 +97,7 @@ function BandRow({ b, maxP, month, margin, onClick }: {
   return (
     <tr onClick={onClick} title={unobserved ? "An estimate only: this product was never shown at this band, so no observed data backs it" : undefined} style={{
       cursor: "pointer",
-      opacity: unobserved ? 0.55 : undefined,
+      color: unobserved ? "var(--text-2)" : undefined, // --text-muted is 2.8:1 on white, below WCAG AA; --text-2 is 7.5:1
       fontStyle: unobserved ? "italic" : undefined,
       background: b.current ? "rgba(245,166,35,0.12)" : undefined,
       borderLeft: b.current ? "3px solid var(--cta)" : "3px solid transparent",
