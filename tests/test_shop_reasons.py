@@ -142,3 +142,29 @@ def test_a_single_card_keeps_its_own_history_since_nothing_is_compared():
     cards = [_card("a", Reason(YOURS, 3.3))]
 
     assert without_shared_own_history(cards) == cards
+
+
+def test_a_field_of_the_named_customer_is_never_a_reason():
+    # P1 2026-12-18: ecommerce.aito.ai's grid (identity on, shopper paivi) answered 502 with
+    # "Unexpected $why proposition: {"context.customer.sex": "female"}". The engine broke the
+    # `context.customer` condition down into the customer's own fields. A person's attribute
+    # (ADR 0044: no ranking conditions on `sex`) is never a reason on a card.
+    reasons = reasons_for(why(({"context.customer.sex": "female"}, 1.4), ({"context.month": "2026-04"}, 1.3)), SKU)
+
+    assert reasons == [Reason("Sells in April", 1.3)]
+
+
+def test_one_card_with_an_unreadable_why_does_not_fail_the_grid(caplog):
+    # A $why the reasons cannot read costs that card its chips, loudly logged; never the whole Shop.
+    from src.shop_ranking import _item
+
+    hit = {"sku": SKU, "name": "Fruit treat", "brand": "b", "pet_type": "small_animal", "category": "treats",
+           "price_eur": 3.5, "avg_rating": 4.2, "tags": "fruit", "$p": 0.2,
+           "$why": why(({"context.owned": "small_animal_cage"}, 2.0), ({"context.month": "2026-04"}, 1.3))}
+
+    with caplog.at_level("ERROR"):
+        item = _item(hit, {"context.month": "2026-04"}, None, None, False, ["small_animal"])
+
+    assert item.reasons == []
+    assert item.sku == SKU
+    assert any("Unexpected $why proposition" in r.getMessage() and SKU in r.getMessage() for r in caplog.records)

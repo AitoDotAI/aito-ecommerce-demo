@@ -90,6 +90,11 @@ def _label(proposition: dict) -> str | None:
         return PETS
     if proposition.keys() == {"context.customer"}:
         return YOURS
+    if len(proposition) == 1 and next(iter(proposition)).startswith("context.customer."):
+        # The engine may break the `context.customer` condition down into the named customer's
+        # own fields (seen 2026-12-18: `{"context.customer.sex": "female"}`). A person's attribute
+        # is never a reason on a card (ADR 0044); the declared pets are matched above.
+        return None
     if "context.pets_from_orders" in text:
         return PETS_FROM_ORDERS
     if len(proposition) != 1:

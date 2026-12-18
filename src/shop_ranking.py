@@ -13,6 +13,7 @@ grid, search and a product's alternatives.
 
 from __future__ import annotations
 
+import logging
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field, replace
 from functools import partial
@@ -28,6 +29,8 @@ from src.shop_reasons import CART, LAST_ORDER, PETS, Reason, reasons_for
 from src.shop_rescore import ScoreAdjustment
 from src.shop_why import shop_why
 from src.timing import submit_in_request
+
+logger = logging.getLogger("shop.ranking")
 
 PRODUCT_FIELDS = ["sku", "name", "brand", "pet_type", "category", "price_eur", "avg_rating", "tags"]
 
@@ -229,7 +232,12 @@ def _p_true(answer: dict, sku: str) -> float:
 def _item(hit: dict, context: dict, state: dict | None, offer_pct: float | None, has_rule: bool, pets: list[str],
           cart_label: str = CART) -> ShopItem:
     rating = hit.get("avg_rating")
-    reasons = reasons_for(hit["$why"], hit["sku"], cart_label)
+    try:
+        reasons = reasons_for(hit["$why"], hit["sku"], cart_label)
+    except AitoError as e:
+        # One card's explanation must not fail the whole Shop: the card goes without chips, loudly logged.
+        logger.error("Shop card %s shown without reasons: %s", hit["sku"], e)
+        reasons = []
     if hit["pet_type"] not in pets:
         # Search shows other pets' products too (a gift). The declared pets can
         # still lift one, on a handful of impressions, but "fits your pets" it doesn't.
