@@ -114,7 +114,8 @@ def _names_the_customers_own_fields(proposition: object) -> bool:
     """Whether any condition in `proposition` (through `$and`, `$or`, `$not`) is on the named customer's own fields.
 
     aito-core #2038 (v2.13.3): on a `_recommend`, a `context.customer: <id>` term can be rewritten into the
-    customer row's own fields, so `$why` shows `{"context.customer.sex": "female"}` (seen 2026-12-18). A person's
+    customer row's own fields, so `$why` shows `context.customer.<field>` terms such as the customer's sex (seen
+    2026-12-18; the exact proposition is in tests/test_shop_reasons.py). A person's
     attribute is never a reason on a card (ADR 0044), alone or inside a composite, and never folds into the cart
     or the month. The declared pets the query sends (`context.customer.pets` as `$match`es, a dict) stay a
     reason; the same field as a plain value is the decomposition and would count the pets twice."""
