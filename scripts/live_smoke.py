@@ -98,6 +98,16 @@ def shape_only(*keys: str, what: str) -> Callable[[dict], str]:
     return check
 
 
+def check_shop_grid(body: dict) -> str:
+    """The Shop grid has cards and at least one card has a reason: a grid served chip-less on every card
+    (its `$why` unreadable, P1 2026-12-18) is broken even though it answers 200."""
+    items = body.get("items")
+    assert isinstance(items, list) and items, f"no shop grid: {str(body)[:200]}"
+    with_reasons = sum(1 for i in items if i.get("reasons"))
+    assert with_reasons, f"shop grid: no card has a reason ({len(items)} cards)"
+    return f"{len(items)} cards, {with_reasons} card{'s' if with_reasons != 1 else ''} with reasons"
+
+
 def check_version(body: dict) -> str:
     # informational: an unpinned build can't say what is live, but that is not a broken view
     sha = (body.get("build") or {}).get("sha")
@@ -119,6 +129,12 @@ STEPS = [
     Step("smart-search", "/api/smart-search", nonempty("baseline", "predictive", what="smart search"),
          {"q": "food", "customer": "saara"}),
     Step("for-you", "/api/for-you", nonempty("tiles", what="for you"), {"customer": "maija"}),
+    # The Shop as the demo opens it, and with the customer in the query (identity): the second answered 502 for days
+    # while this smoke, which never asked it, stayed green (P1 2026-12-18).
+    Step("shop", "/api/shop/grid", check_shop_grid,
+         {"shopper": "paivi", "month": "2026-04", "cart": "", "identity": "0", "recent": "cart", "season": "0"}),
+    Step("shop identity", "/api/shop/grid", check_shop_grid,
+         {"shopper": "paivi", "month": "2026-04", "cart": "", "identity": "1", "recent": "cart", "season": "0"}),
 ]
 
 

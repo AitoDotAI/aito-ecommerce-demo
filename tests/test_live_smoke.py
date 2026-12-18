@@ -90,3 +90,20 @@ def test_every_step_is_a_get(monkeypatch):
     for step in smoke.STEPS:
         smoke.fetch("http://x", step, 1)
     assert set(methods) == {"GET"} and len(methods) == len(smoke.STEPS)
+
+
+def test_the_shop_grid_is_smoked_with_the_customer_in_the_query_too():
+    # P1 2026-12-18: identity mode answered 502 for days while the daily smoke, which never asked it, stayed green.
+    shop = [s for s in smoke.STEPS if s.path == "/api/shop/grid"]
+    assert {(s.params or {}).get("identity") for s in shop} == {"0", "1"}
+
+
+def test_a_shop_grid_with_no_cards_or_no_reasons_on_any_card_fails():
+    check = next(s.check for s in smoke.STEPS if s.name == "shop identity")
+    card = {"sku": "SKU-A", "reasons": [{"label": "Sells in April", "lift": 1.3}]}
+
+    assert "1 card" in check({"items": [card, {"sku": "SKU-B", "reasons": []}]})
+    with pytest.raises(AssertionError, match="no shop grid"):
+        check({"items": []})
+    with pytest.raises(AssertionError, match="no card has a reason"):
+        check({"items": [{"sku": "SKU-A", "reasons": []}]})

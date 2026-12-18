@@ -79,6 +79,8 @@ def _label(proposition: dict) -> str | None:
     (td-20261020210945585150), a card shows only single-condition lifts."""
     if "$group" in proposition:
         return None
+    if _names_the_customers_own_fields(proposition):
+        return None
     text = json.dumps(proposition)
     if "context.last_order.previous_order" in text:      # ADR 0047: the order before the last
         return BEFORE_LAST_ORDER
@@ -100,3 +102,32 @@ def _label(proposition: dict) -> str | None:
     if field == "context.month":
         return f"Sells in {calendar.month_name[int(value[5:7])]}"
     raise AitoError(f"Unexpected $why proposition: {text[:200]}")
+
+
+def has_own_lift(why: dict, sku: str) -> bool:
+    """Whether `sku`'s `$why` holds a lift of the product itself: only such a card can have reasons."""
+    return any(f["type"] == "hitPropositionLift" and f["proposition"] == {"product_sku": {"$has": sku}}
+               for f in why["factors"])
+
+
+def _names_the_customers_own_fields(proposition: object) -> bool:
+    """Whether any condition in `proposition` (through `$and`, `$or`, `$not`) is on the named customer's own fields.
+
+    aito-core #2038 (v2.13.3): on a `_recommend`, a `context.customer: <id>` term can be rewritten into the
+    customer row's own fields, so `$why` shows `context.customer.<field>` terms such as the customer's sex (seen
+    2026-12-18; the exact proposition is in tests/test_shop_reasons.py). A person's
+    attribute is never a reason on a card (ADR 0044), alone or inside a composite, and never folds into the cart
+    or the month. The declared pets the query sends (`context.customer.pets` as `$match`es, a dict) stay a
+    reason; the same field as a plain value is the decomposition and would count the pets twice."""
+    if isinstance(proposition, list):
+        return any(_names_the_customers_own_fields(p) for p in proposition)
+    if not isinstance(proposition, dict):
+        return False
+    for field, value in proposition.items():
+        if field.startswith("$"):
+            if _names_the_customers_own_fields(value):
+                return True
+        elif field.startswith("context.customer."):
+            if field != "context.customer.pets" or not isinstance(value, dict):
+                return True
+    return False
