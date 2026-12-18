@@ -25,7 +25,7 @@ from src.shop_history import orders_before
 from src.shop_features import ProductFeature, product_features
 from src.shop_offers import offers_of, states_this_month
 from src.shop_personas import Shopper, shopper
-from src.shop_reasons import CART, LAST_ORDER, PETS, Reason, reasons_for
+from src.shop_reasons import CART, LAST_ORDER, PETS, Reason, has_own_lift, reasons_for
 from src.shop_rescore import ScoreAdjustment
 from src.shop_why import shop_why
 from src.timing import submit_in_request
@@ -194,9 +194,19 @@ def ranked_items(client: AitoClient, scope: ShopScope, where: dict, limit: int) 
         states = states_this_month(client, [h["sku"] for h in hits], scope.month)
         p_now = reask.result() if reask else {}
     offers = offers_of(states)
+    unreadable: list[str] = []
     items = [_item(h, scope.context, states.get(h["sku"]), offers.get(h["sku"]), scope.rule is not None, scope.pets.split(),
-                   LAST_ORDER if scope.recent_basket == "cart" and not scope.cart else CART)
+                   LAST_ORDER if scope.recent_basket == "cart" and not scope.cart else CART, unreadable)
              for h in hits]
+    if unreadable:
+        explainable = sum(1 for h in hits if has_own_lift(h["$why"], h["sku"]))
+        detail = "; ".join(unreadable)[:2000]
+        if len(unreadable) == explainable:
+            # Every card that could have reasons lost them: the reader no longer matches the engine, and a
+            # chip-less grid would look healthy (CPO review of #214).
+            raise AitoError(f"Shop grid: every card's reasons were unreadable ({len(unreadable)} cards): {detail}")
+        # One ERROR per grid.
+        logger.error("Shop grid: %d/%d cards without reasons: %s", len(unreadable), explainable, detail)
     items = [replace(i, p=p_now[i.sku], p_if_new=i.p, why_explanation=None) if i.sku in p_now else i for i in items]
     return sorted(items, key=lambda i: -i.p)
 
@@ -230,13 +240,18 @@ def _p_true(answer: dict, sku: str) -> float:
 
 
 def _item(hit: dict, context: dict, state: dict | None, offer_pct: float | None, has_rule: bool, pets: list[str],
-          cart_label: str = CART) -> ShopItem:
+          cart_label: str = CART, unreadable: list[str] | None = None) -> ShopItem:
+    """`unreadable`: the caller's list of cards whose reasons could not be read (it logs them, once per grid);
+    without it, such a card is logged here."""
     rating = hit.get("avg_rating")
     try:
         reasons = reasons_for(hit["$why"], hit["sku"], cart_label)
     except AitoError as e:
         # One card's explanation must not fail the whole Shop: the card goes without chips, loudly logged.
-        logger.error("Shop card %s shown without reasons: %s", hit["sku"], e)
+        if unreadable is None:
+            logger.error("Shop card %s shown without reasons: %s", hit["sku"], e)
+        else:
+            unreadable.append(f"{hit['sku']}: {e}")
         reasons = []
     if hit["pet_type"] not in pets:
         # Search shows other pets' products too (a gift). The declared pets can

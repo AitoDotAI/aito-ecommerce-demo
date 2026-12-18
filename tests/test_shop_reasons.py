@@ -168,3 +168,22 @@ def test_one_card_with_an_unreadable_why_does_not_fail_the_grid(caplog):
     assert item.reasons == []
     assert item.sku == SKU
     assert any("Unexpected $why proposition" in r.getMessage() and SKU in r.getMessage() for r in caplog.records)
+
+
+def test_the_customers_own_pets_field_does_not_count_the_declared_pets_twice():
+    # The engine can decompose the customer into `{"context.customer.pets": "small_animal"}` beside the declared
+    # pets the query sends as `$match`es; "Fits your pets" is the declared lift, counted once.
+    declared = {"$and": [{"context.customer.pets": {"$match": "small_animal"}}]}
+    reasons = reasons_for(why((declared, 1.8), ({"context.customer.pets": "small_animal"}, 1.5)), SKU)
+
+    assert reasons == [Reason(PETS, 1.8)]
+
+
+@pytest.mark.parametrize("composite", [
+    {"$and": [{"context.customer.sex": "female"}, {"context.month": "2026-04"}]},
+    {"$or": [{"context.customer.loyalty_member": True}, {"context.basket_categories": {"$match": "cat_litter"}}]},
+    {"$not": {"context.customer.sex": "male"}},
+])
+def test_a_condition_on_the_customers_own_fields_is_never_a_reason_even_inside_a_composite(composite):
+    # Handled by the label rule itself, not by the grid's catch, and never folded into the cart or the month.
+    assert reasons_for(why((composite, 2.0), ({"context.month": "2026-04"}, 1.3)), SKU) == [Reason("Sells in April", 1.3)]

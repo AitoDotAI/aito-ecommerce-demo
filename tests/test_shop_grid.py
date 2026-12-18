@@ -238,3 +238,24 @@ def test_the_grid_asks_aito_for_sixteen_candidates_to_fill_twelve_cards():
     grid = get_shop_grid(fake, "helena", "2026-04", [])
 
     assert seen == [16] and len(grid.items) == 12
+
+
+def test_a_grid_whose_every_card_lost_its_reasons_fails_loudly():
+    # P1 2026-12-18 (CPO review): when every card with a lift of its own lost its reasons, the reader no longer
+    # matches the engine; serving a chip-less grid would look healthy, so it fails.
+    unknown = ("context.owned", "small_animal_cage", 2.0)
+    fake = FakeAito([product("SKU-A", 0.5, reason=unknown), product("SKU-D", 0.4, reason=unknown)])
+
+    with pytest.raises(AitoError, match="every card"):
+        get_shop_grid(fake, "janne", "2026-04", [])
+
+
+def test_a_grid_with_one_unreadable_card_logs_one_error_naming_it(caplog):
+    fake = FakeAito([product("SKU-A", 0.5, reason=("context.owned", "small_animal_cage", 2.0)), product("SKU-D", 0.4)])
+
+    with caplog.at_level("ERROR"):
+        grid = get_shop_grid(fake, "janne", "2026-04", [])
+
+    assert {i.sku: [r.label for r in i.reasons] for i in grid.items} == {"SKU-A": [], "SKU-D": ["Sells in April"]}
+    errors = [r.getMessage() for r in caplog.records if r.levelname == "ERROR"]
+    assert len(errors) == 1 and "1/2 cards without reasons" in errors[0] and "SKU-A" in errors[0] and "every card" not in errors[0]
