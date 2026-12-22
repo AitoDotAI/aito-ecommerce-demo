@@ -204,8 +204,8 @@ def test_a_failing_cache_persist_is_logged_once_per_streak_and_counted(caplog, _
         aito.down = False
         cache._persist(aito, "k3", {"v": 3}, 60)
     msgs = [r.getMessage() for r in caplog.records]
-    assert sum("cache write to Aito failed" in m for m in msgs) == 1
-    assert sum("cache write to Aito works again" in m for m in msgs) == 1
+    assert sum("cache persist to Aito failed" in m for m in msgs) == 1
+    assert sum("cache persist to Aito works again" in m for m in msgs) == 1
     assert cache.aito_failure_stats()["persist_failures"] == 2
 
 
@@ -216,3 +216,29 @@ def test_health_reports_the_cache_failures(app_module, monkeypatch, _fresh_stats
     monkeypatch.setattr(app_module.aito, "check_connectivity", lambda: False)
     body = TestClient(app_module.app).get("/api/health").json()
     assert body["cache_aito_failures"]["read_failures"] >= 1
+
+
+class CorruptRowAito:
+    """Aito is UP, but the cache row it holds does not decode."""
+
+    def _request(self, method, path, json=None):
+        return {"hits": [{"expires_at": "not a date", "response_json": "{"}]} if path == "/_search" else {}
+
+
+def test_a_corrupt_row_is_one_failure_streak_not_a_recovery_per_request(caplog, _fresh_stats):
+    # CPO review of #222: the read must count as working only after the row decodes, or a corrupt row would reset the streak on every request
+    import logging
+    cache._aito_client = CorruptRowAito()
+    with caplog.at_level(logging.INFO, logger="src.cache"):
+        assert cache.get("k1") is None and cache.get("k2") is None
+    msgs = [r.getMessage() for r in caplog.records]
+    assert sum("cache read from Aito failed" in m for m in msgs) == 1
+    assert not any("read from Aito works again" in m for m in msgs)   # the recovery line, not the warning's "until it works again"
+
+
+def test_the_health_check_own_cache_read_is_not_counted(_fresh_stats):
+    # a pinger hits /api/health, whose own cache.get("health") would add a failure per ping during an outage
+    cache._aito_client = FailingAito()
+    assert cache.get("health") is None
+    assert cache.aito_failure_stats()["read_failures"] == 0
+
