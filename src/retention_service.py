@@ -84,6 +84,16 @@ def spend_last_12_months(client: AitoClient, customer_ids: list[str]) -> dict[st
     return spend
 
 
+def risk_summary(ps: list[float]) -> dict:
+    """From ONE list of churn scores: the count the card shows (more likely than not: p ≥ LIKELY), the number EXPECTED to leave (Σp, which on a mostly
+    healthy base can be several times the count; dev3's E6 question, 22.12) and the deciles of p ([0, 0.1), …, [0.9, 1.0]; 1.0 in the top one).
+    Recorded in the snapshot only: showing the expectation on the card is Antti's call."""
+    deciles = [0] * 10
+    for p in ps:
+        deciles[min(int(p * 10), 9)] += 1
+    return {"likely_to_leave": sum(p >= LIKELY for p in ps), "expected_to_leave": round(sum(ps), 1), "risk_deciles": deciles}
+
+
 def get_retention(client: AitoClient) -> RetentionResponse:
     started = time.perf_counter()
     scored = score_active_customers(client)
@@ -112,7 +122,7 @@ def get_retention(client: AitoClient) -> RetentionResponse:
             "best_actions": dict(Counter(r.actions.best for r in rows)),
             "best_actions_net_eur": round(sum(r.actions.options[0].net_vs_none_eur for r in rows), 2),
         },
-        counts={"active": len(scored), "likely_to_leave": len(likely), "churned": churned},
+        counts={"active": len(scored), **risk_summary([c.risk_p for c in scored]), "churned": churned},
         at_risk=rows,
         drivers=drivers.drivers,
         tells=tells.rows,
