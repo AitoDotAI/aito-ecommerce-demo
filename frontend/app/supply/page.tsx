@@ -8,6 +8,7 @@ import { supplyPanel } from "@/lib/panel-content";
 import { useUrlState } from "@/lib/use-url-state";
 import { usePagePanel, useShell } from "@/components/shell/ShellState";
 import ErrorState from "@/components/shell/ErrorState";
+import SnapshotNotice from "@/components/shell/SnapshotNotice";
 import DecisionCard, { monthName } from "@/components/owner/DecisionCard";
 import ReorderTable from "@/components/supply/ReorderTable";
 import OverstockTable from "@/components/supply/OverstockTable";
@@ -60,6 +61,7 @@ function SupplyView() {
       </div>
 
       {error && <ErrorState title="Couldn't load Supply" message={`Aito returned an error. ${error}`} command="./do load-data" />}
+      <SnapshotNotice notice={data?.snapshot_notice} />
       {!data && !error && <div className="card" style={{ height: 160, background: "var(--border-light)" }} />}
 
       {data && (data.planning_month === undefined || data.end_of_line === undefined) && (

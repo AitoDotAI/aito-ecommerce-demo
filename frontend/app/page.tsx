@@ -7,6 +7,7 @@ import { highlightQuery } from "@/lib/highlight-query";
 import { overviewPanel } from "@/lib/panel-content";
 import { usePagePanel, useShell } from "@/components/shell/ShellState";
 import ErrorState from "@/components/shell/ErrorState";
+import SnapshotNotice from "@/components/shell/SnapshotNotice";
 import { BestSellers, HeadlineCard, HouseholdCards, KpiCard, MonthlyBars, changeOnBefore } from "@/components/overview/OverviewParts";
 import type { OverviewResponse } from "@/lib/types";
 
@@ -46,6 +47,7 @@ export default function OverviewPage() {
       </div>
 
       {error && <ErrorState title="Couldn't load the Overview" message={`Aito returned an error. ${error}`} command="./do load-data" />}
+      <SnapshotNotice notice={data?.snapshot_notice} />
 
       <div className="kpi-grid">
         <KpiCard label={`Orders · ${window12}`} accent="kpi-accent"

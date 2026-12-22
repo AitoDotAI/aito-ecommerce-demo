@@ -10,6 +10,7 @@ the rate limit.
 from __future__ import annotations
 
 from src.aito_client import AitoClient
+from src.hits_of import hits_of
 
 
 def read_all(client: AitoClient, table: str, *, where: dict | None = None, page: int = 5000) -> list[dict]:
@@ -17,7 +18,7 @@ def read_all(client: AitoClient, table: str, *, where: dict | None = None, page:
     rows: list[dict] = []
     offset = 0
     while True:
-        hits = client.search(table, where=where, limit=page, offset=offset).get("hits", [])
+        hits = hits_of(client.search(table, where=where, limit=page, offset=offset), f"{table} (rows from {offset})")
         rows.extend(hits)
         if len(hits) < page:
             return rows

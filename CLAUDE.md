@@ -127,7 +127,7 @@ Run `./do verify <feature>`. This invokes the adversary agent — a
 separate CC instance with Playwright whose job is to **find failures**,
 not confirm success. See the adversary section below.
 
-Review the verification report before merging.
+Review the verification report before merging. Antti 22.12.2026: the report is waived for code-only and security PRs that change no UI flow (see the adversary section below).
 
 ### 5. Documentation pass
 
@@ -162,7 +162,11 @@ It produces `docs/verification/<feature>.md`:
 - Failure paths found, OR explicit: "No failures found after trying:
   [list of scenarios attempted]"
 
-Merge is blocked until the verification report exists. The adversary is
+Merge is blocked until the verification report exists, for any PR that
+changes a UI flow. **Waived (Antti, 22.12.2026)** for code-only and
+security PRs with no UI-flow change: those merge on a green CI and a
+review, like the other repositories. When unsure whether a change is a
+UI-flow change, it is one: write the report. The adversary is
 not authoritative — Antti is — but the report makes async review
 possible.
 
