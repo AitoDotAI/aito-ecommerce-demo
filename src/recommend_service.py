@@ -15,6 +15,7 @@ from dataclasses import dataclass, asdict
 
 from src.aito_client import AitoClient
 from src.lookup_errors import UnknownPersonaError
+from src.hits_of import hits_of
 from src import cache
 
 
@@ -117,7 +118,7 @@ def get_for_you(
     elapsed = int((time.perf_counter() - started) * 1000)
 
     tiles: list[Tile] = []
-    for idx, hit in enumerate(res.get("hits", []), 1):
+    for idx, hit in enumerate(hits_of(res, f"for you ({persona.persona_id})"), 1):
         tiles.append(Tile(
             sku=hit.get("sku", ""),
             name=hit.get("name", ""),

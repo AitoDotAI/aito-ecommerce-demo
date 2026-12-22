@@ -20,6 +20,7 @@ from src.aito_client import AitoClient
 from src.lookup_errors import UnknownProductError
 from src import cache
 from src.why_processor import process_why
+from src.hits_of import hits_of
 
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -182,7 +183,7 @@ def _predict_field(
     hidden_for_demo: bool,
 ) -> FillingField:
     res = client.predict("products", where=where, predict_field=predict_field, limit=5)
-    hits = res.get("hits", [])
+    hits = hits_of(res, f"_predict products.{predict_field}")
     if not hits:
         return FillingField(
             field=predict_field,
