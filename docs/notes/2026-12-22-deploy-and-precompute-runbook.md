@@ -10,20 +10,19 @@
 - [ ] Antti's OK for this deploy. Not 08–10 Helsinki; night preferred (the same window as td-20261222142927478883 step 4).
 - [ ] The release env is `experiments-data` (`data/release-env.json`). Confirm that the deployed demo's `AITO_ENV` in aito-demo-server's `demos.config.yaml` matches it. If not, stop: the snapshots would be computed on other data than the demo serves.
 - [ ] Decide on #229 and #230 (merge or close) and on #225 (the 3.17× sheet number). Then note the main sha to deploy: `git -C aito-ecommerce-demo rev-parse origin/main` (6c93e64 at the time of writing, before any of those).
-- [ ] The ecommerce credentials with a **read-write** key. With a read-only key the Aito write is skipped: the committed JSON is still written, but the Aito rows are not.
+- [ ] The ecommerce credentials: the key is read from the **`AITO_API_KEY`** environment variable, as for any `./do` verb (set in the shell, or in the project's dotenv file). **Never paste the key** into a command line, this runbook, a PR or a log. Step A1 needs only a read key. Step D needs a **read-write** key; with a read-only one, D's Aito write is skipped and says so.
 
-## A. Refresh the snapshots (before the deploy; no live impact)
-ADR 0035: compute on the release env, and file the result under master's namespace.
+## A1. Refresh the committed snapshots only (before the deploy; no live impact, nothing written to Aito)
+ADR 0035: compute on the release env, and file the result under master's namespace. **Files only**: the Aito rows the live demo reads stay as they are until step D, so a rollback before D has the old snapshots intact.
 
 ```
 cd aito-ecommerce-demo && git checkout <main sha> && git pull --ff-only
-AITO_ENV=experiments-data ./do precompute --as master
+AITO_ENV=experiments-data ./do precompute --as master --files-only
 ```
 
 **Expected output:**
 - the target line, then `computed on env: experiments-data; written as env: master`;
-- four lines, one per view (demand, retention, supply, overview): `snapshot: <view> (<ms> ms, <n> timed calls)`;
-- **no** `[Aito write skipped: …]` suffix. That suffix means the key is read-only or Aito refused the write. The committed JSON is then still current, but the Aito rows are not; fix the key and run it again.
+- four lines, one per view (demand, retention, supply, overview): `snapshot: <view> (<ms> ms, <n> timed calls)  [files only]`.
 - Retention scores every active customer, so expect minutes, not seconds.
 
 **Check the result:**
@@ -52,7 +51,15 @@ uv run python -m pytest -q tests/test_precompute_store.py tests/test_snapshot_fa
 | The browser console on any page | no 404 (the tab icon, #226) |
 | The product sheet PDF and the teaser | no "€1,354 / 45× ROI", "~30 ms" or 98 % confidences (#224) |
 
+## D. Only after C passes: write the refreshed snapshots to Aito
+```
+AITO_ENV=experiments-data ./do precompute --as master
+```
+- Same expected output as A1, but **without** `[files only]`, and with **no** `[Aito write skipped: …]`. That suffix means the key in `AITO_API_KEY` is read-only, or Aito refused the write; fix the key and run it again.
+- This overwrites the `v2@master|<view>` rows in `experiments-data`'s `precompute_entries`, which the live demo reads first.
+- The committed JSON it rewrites should equal A1's apart from timings. Don't commit it unless the numbers changed, which they would only if the data did.
+
 ## Rollback
-- Redeploy the previous aito-demo-server sha, which pins ecommerce back to 1c192ec.
-- The snapshot refresh needs no rollback. The new JSON only adds `saved_at`, which the old code ignores (it reads `data` and `timings`). The Aito rows (`v2@master|<view>` in `experiments-data`'s `precompute_entries`) are overwritten by any later run.
+- **Before D** (C failed): redeploy the previous aito-demo-server sha, which pins ecommerce back to 1c192ec. The Aito snapshot rows were never touched, so the old demo serves exactly what it served before. The refreshed committed JSON on main only adds `saved_at`, which the old code ignores (it reads `data` and `timings`).
+- **After D:** the old code reads the new rows without trouble (the same wrapper, one extra key). To go back to the old numbers too, run `./do precompute --as master` on the old commit.
 - If a page misbehaves after the deploy but `/api/health` shows `snapshot_fallbacks.serving_saved` non-empty, Aito is failing, not the deploy. The saved snapshot is being served, and labelled, as designed.
