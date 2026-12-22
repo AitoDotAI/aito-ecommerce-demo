@@ -2,7 +2,11 @@
 
 import pytest
 
-from src.acquisition_service import SOURCES, get_acquisition, source_row, wilson
+import collections
+import json
+from pathlib import Path
+
+from src.acquisition_service import SOURCES, conversion_population, get_acquisition, source_queries, source_row, wilson
 from src.aito_client import AitoError
 
 
@@ -23,7 +27,8 @@ def answers(*, regular_lift=1.37, true_hit=True, source="organic_search"):
     hit = {"feature": True, "$p": 0.7,
            "$why": {"factors": [{"type": "relatedPropositionLift", "proposition": {"first_source": source},
                                  "value": regular_lift}]}}
-    return [{"total": 970}, {"total": 30}, {"total": 100}, {"total": 70},
+    # the conversion population (a new visitor's sessions: landing or first order) counted once, then its first orders
+    return [{"total": 1000}, {"total": 30}, {"total": 100}, {"total": 70},
             {"hits": [hit] if true_hit else [{"feature": False, "$p": 0.3}]}]
 
 
@@ -75,3 +80,38 @@ def test_the_first_basket_threshold_counts_the_categories_tested_not_the_rows_sh
     assert shown == 2                       # only two clear the bar ...
     assert significance.tested == 6         # ... of the six that were tested,
     assert significance.z == pytest.approx(2.64, abs=0.01)   # at the Bonferroni z for six tests, not 1.96
+
+
+# ── Conversion as ONE population carrying a 0/1 field (ready for E2's $mean; docs/notes/2026-12-22-engine-gaps-for-ambientia.md) ──
+
+def test_conversion_is_counted_over_one_population_and_its_first_orders_within_it():
+    population = conversion_population("email")
+    assert population == {"$and": [{"source": "email"}, {"$or": [{"surface": "landing"}, {"first_order": True}]}]}
+    sessions, first_orders = source_queries("email")[:2]
+    assert sessions == {"from": "contexts", "where": population, "limit": 0}
+    assert first_orders == {"from": "contexts", "where": {"$and": [population, {"first_order": True}]}, "limit": 0}
+
+
+def test_the_conversion_number_is_unchanged_from_the_two_count_version():
+    # before: sessions = landing (970) + first orders (30), then wilson(first orders, sessions); now the population answers 1000 itself
+    row = source_row("organic_search", answers(), landing())
+    assert row.sessions == 1000 and row.conversion == wilson(30, 970 + 30)
+
+
+def test_the_release_data_makes_the_population_the_old_sum():
+    # what the restructure relies on, checked on the generated release (data/contexts.json; the deployed env holds the same rows):
+    # `first_order` is a boolean on every row, and the landing and first-order sets do not overlap, so the union's count IS the old sum
+    rows = json.loads((Path(__file__).resolve().parents[1] / "data" / "contexts.json").read_text())
+    assert all(isinstance(r.get("first_order"), bool) for r in rows)
+    per = collections.defaultdict(collections.Counter)
+    for r in rows:
+        landing_row, first = r.get("surface") == "landing", r["first_order"] is True
+        if landing_row or first:
+            c = per[r["source"]]
+            c["union"] += 1
+            c["landing"] += landing_row
+            c["first"] += first
+    assert set(per) == set(SOURCES)
+    for source, c in per.items():
+        assert c["union"] == c["landing"] + c["first"], source
+

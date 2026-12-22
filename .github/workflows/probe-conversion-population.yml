@@ -1,0 +1,53 @@
+name: Probe the conversion population form
+
+# aito-ecommerce-demo #234: the Acquisition conversion now counts ONE population ($and/$or where); this job proves the engine answers it the
+# same as the two counts it replaces. The engine is the public image as a SERVICE CONTAINER on the runner's own loopback, auth off; the rows are
+# a sample of the generated release; no repository secret is used; the probe refuses any non-loopback URL. Pattern from aito-accounting-demo's
+# probe-relate-month.yml. v2.12.0 is what the shared instance runs (the demo env); v2.13.3 is the newest tag.
+on:
+  pull_request:
+    paths:
+      - src/acquisition_service.py
+      - scripts/probe_conversion_population.py
+      - .github/workflows/probe-conversion-population.yml
+  workflow_dispatch:
+
+jobs:
+  probe:
+    name: conversion population (${{ matrix.image }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["ghcr.io/aitohq/aito:v2.12.0", "ghcr.io/aitohq/aito:v2.13.3"]
+    services:
+      aito:
+        image: ${{ matrix.image }}
+        env:
+          AITO_DISABLE_AUTH: 'true'
+        ports:
+          - 19851:9005
+        options: --memory 1500m
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - name: Generate the release fixtures (contexts.json is generated, not committed)
+        run: uv run python -m data.generate_fixtures
+      - name: Wait for the engine (bounded)
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:19851/api/v2/schema >/dev/null 2>&1; then echo "engine up after $i tries"; exit 0; fi
+            sleep 2
+          done
+          echo "engine did not come up in 120 s" >&2; docker ps -a >&2 || true; exit 1
+      - name: Run the probe
+        env:
+          AITO_PROBE_URL: http://127.0.0.1:19851
+          ENGINE_IMAGE: ${{ matrix.image }}
+          AITO_API_URL: https://example.invalid
+          AITO_API_KEY: not-a-real-key
+        run: uv run python scripts/probe_conversion_population.py

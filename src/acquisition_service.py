@@ -84,13 +84,24 @@ class Acquisition:
         return asdict(self)
 
 
+def conversion_population(source: str) -> dict:
+    """A new visitor's sessions from `source`: its landing sessions and its first-order sessions, as ONE population carrying the 0/1 field
+    `first_order`, so conversion is that field's share of it (ready for E2's `$mean` with a Wilson interval; docs/notes/2026-12-22-engine-gaps-
+    for-ambientia.md). On the release the two sets are disjoint and `first_order` is a boolean on every row (tests/test_acquisition_service.py),
+    so the population's count is the old sum of the two counts."""
+    # only documented forms (aito-core api-docs query-reference-v2 "Logical combinators"): combinators nesting where-objects, never a combinator key
+    # beside a plain key in one object
+    return {"$and": [{"source": source}, {"$or": [{"surface": "landing"}, {"first_order": True}]}]}
+
+
 def source_queries(source: str) -> list[dict]:
     def count(table: str, where: dict) -> dict:
         return {"from": table, "where": where, "limit": 0}
 
+    population = conversion_population(source)
     return [
-        count("contexts", {"source": source, "surface": "landing"}),
-        count("contexts", {"source": source, "first_order": True}),
+        count("contexts", population),
+        count("contexts", {"$and": [population, {"first_order": True}]}),
         count("customers", {"first_source": source, "became_regular": {"$exists": True}}),
         count("customers", {"first_source": source, "became_regular": True}),
         {"from": "customers", "where": {"first_source": source}, "predict": "became_regular",
@@ -103,8 +114,8 @@ def landing_body(source: str) -> dict:
 
 
 def source_row(source: str, answers: list, landing_hits: list[dict]) -> SourceRow:
-    landing_sessions, first_orders, labelled, regular, predicted = answers
-    sessions = landing_sessions["total"] + first_orders["total"]
+    population, first_orders, labelled, regular, predicted = answers
+    sessions = population["total"]
     true_hit = next((h for h in predicted["hits"] if h.get("feature") is True), None)
     if true_hit is None:
         raise AitoError(f"_predict became_regular for {source} had no `true` hit: {str(predicted)[:300]}")
