@@ -27,7 +27,8 @@ export const NAV: NavHeading[] = [
     label: "360° intelligent ecommerce",
     groups: [
       {
-        label: "Shop",
+        // the shopper's side: its decisions are the shopper's, not the owner's
+        label: "The storefront",
         items: [
           { href: "/shop", label: "Shop", icon: "🛍️" },
         ],
@@ -42,6 +43,12 @@ export const NAV: NavHeading[] = [
           { href: "/acquisition",      label: "Acquisition", icon: "🧲" },
           { href: "/supply",           label: "Supply",    icon: "📦" },
           { href: "/retention",        label: "Retention", icon: "🔁" },
+        ],
+      },
+      {
+        // a segment builder: for exploring, not a view that ends in a decision (acting on a segment is Retention's)
+        label: "Explore",
+        items: [
           { href: "/customers",        label: "Analytics", icon: "📈" },
         ],
       },
@@ -57,19 +64,20 @@ export const NAV: NavHeading[] = [
     ],
   },
   {
-    label: "Evidence",
+    label: "How we know",
     groups: [
       {
         items: [
           { href: "/evidence",                      label: "Index",               icon: "📋" },
           { href: "/evidence/business-reorders",    label: "Business reorders",   icon: "🧾", data: "Real" },
-          { href: "/evidence/personalised-search",  label: "Personalised search", icon: "🔍", data: "Synthetic" },
+          // it measures the earlier Smart Search query, not the search the Shop ships (docs/notes/2026-10-24-site-review.md)
+          { href: "/evidence/personalised-search",  label: "Search (earlier query)", icon: "🔍", data: "Synthetic" },
           { href: "/evidence/search-relevance",     label: "Search relevance",    icon: "🎯", data: "Synthetic" },
           { href: "/evidence/model-checks",         label: "Model checks",        icon: "🧪", data: "Synthetic" },
         ],
       },
       {
-        label: "For developers",
+        label: "How it works",
         items: [
           { href: "/query-patterns", label: "Query patterns", icon: "⌨️" },
         ],
