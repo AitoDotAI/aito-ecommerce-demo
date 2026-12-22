@@ -88,6 +88,7 @@ def test_the_fallback_is_not_pinned_the_next_request_asks_aito_again_and_recover
     aito = FlakyAito(hits=[{"computed_at": 2, "payload": json.dumps({"data": {"rows": [2]}, "timings": []})}])
     store._aito = aito
     assert "snapshot_notice" in store.serve("demand", lambda: None)
+    store._saved_until.clear()                            # the short reuse (SAVED_RETRY_SECONDS) has passed
     aito.down = False
     out = store.serve("demand", lambda: None)
     assert out == {"rows": [2]}                      # live snapshot, no notice
@@ -119,3 +120,42 @@ def test_health_reports_the_snapshot_fallbacks(app_module, monkeypatch, tmp_path
     monkeypatch.setattr(app_module.cache, "get", lambda key: None)
     body = TestClient(app_module.app).get("/api/health").json()
     assert body["snapshot_fallbacks"] == {"served": 1, "serving_saved": ["demand"]}
+
+
+# ── CPO review of #220 ─────────────────────────────────────────────
+
+def test_while_aito_hangs_the_saved_snapshot_is_reused_for_a_short_while_not_asked_for_on_every_request(tmp_path):
+    # a hanging Aito costs a request the client timeout (90 s, three reads on /api/overview): the flagged fallback is kept for SAVED_RETRY_SECONDS
+    _bootstrap(tmp_path, "demand", {"data": {"rows": [1]}, "timings": []})
+    aito = FlakyAito()
+    store._aito = aito
+    first = store.serve("demand", lambda: None)
+    second = store.serve("demand", lambda: None)
+    assert first == second and "snapshot_notice" in second      # still flagged: the notice stays while it is reused
+    assert aito.searches == 1
+    assert 30 <= store.SAVED_RETRY_SECONDS <= 60
+
+
+def test_a_corrupt_row_with_aito_up_is_one_streak_not_a_recovery_per_request(tmp_path, caplog):
+    import logging
+    _bootstrap(tmp_path, "demand", {"data": {"rows": [1]}, "timings": []})
+    aito = FlakyAito(hits=[{"computed_at": 2, "payload": "{ not json"}])
+    aito.down = False
+    store._aito = aito
+    with caplog.at_level(logging.INFO, logger="src.precompute_store"):
+        store.serve("demand", lambda: None)
+        store._saved_until.clear()                            # past the short reuse: the next request asks Aito again
+        store.serve("demand", lambda: None)
+    msgs = [r.getMessage() for r in caplog.records]
+    assert sum("Serving the saved snapshot" in m for m in msgs) == 1
+    assert not any("answers for snapshot" in m for m in msgs)  # Aito answered, but the row did not parse: not a recovery
+
+
+def test_the_overview_headlines_reading_a_view_do_not_count_as_serving_it(tmp_path):
+    _bootstrap(tmp_path, "supply", {"data": {"rows": [1]}, "timings": []})
+    store._aito = FlakyAito()
+    store.get("supply"); store.get("supply"); store.get("supply")   # what owner_headlines does through _view_data
+    assert store.fallback_stats()["served"] == 0
+    store.serve("supply", lambda: None)
+    assert store.fallback_stats()["served"] == 1
+
