@@ -79,7 +79,6 @@ export default function SegmentFeedbackPatterns({ section, conditions, selected,
           </tbody>
         </table>
       </div>
-      <div className="card-sub" style={{ marginTop: 8 }}><a href="/feedback-patterns/">All candidates, with Aito&apos;s own numbers</a></div>
     </div>
   );
 }
