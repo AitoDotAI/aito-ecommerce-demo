@@ -23,6 +23,7 @@ we'd rather not write to Aito at all.
 import datetime
 import hashlib
 import json
+import logging
 import os
 import time
 import threading
@@ -30,6 +31,45 @@ from typing import Any
 
 from src.aito_client import AitoClient, AitoError
 from src.config import current_api_namespace
+
+logger = logging.getLogger(__name__)
+
+# A failing Aito layer (td-20261222142227862764): a read is still a miss and a persist is still dropped (the value is recomputed), but each kind is
+# logged ONCE per streak of failures (INFO when it works again) and counted for /api/health, so a flapping or unreachable Aito leaves a trace.
+_failure_mutex = threading.Lock()
+_failures = {"read_failures": 0, "persist_failures": 0}
+_failing: set[str] = set()
+
+
+def aito_failure_stats() -> dict:
+    with _failure_mutex:
+        return {**_failures, "failing_now": sorted(_failing)}
+
+
+def reset_aito_failure_stats() -> None:
+    with _failure_mutex:
+        _failures.update(read_failures=0, persist_failures=0)
+        _failing.clear()
+
+
+def _aito_failed(kind: str, exc: Exception) -> None:
+    """`kind` is 'read' or 'persist'."""
+    with _failure_mutex:
+        _failures["read_failures" if kind == "read" else "persist_failures"] += 1
+        first = kind not in _failing
+        _failing.add(kind)
+    if first:
+        logger.warning("Persistent cache %s %s Aito failed (%s); %s. Logged once until it works again.", kind,
+                       "from" if kind == "read" else "to", type(exc).__name__,
+                       "treating it as a miss" if kind == "read" else "the value stays in this process only")
+
+
+def _aito_works(kind: str) -> None:
+    with _failure_mutex:
+        was = kind in _failing
+        _failing.discard(kind)
+    if was:
+        logger.info("Persistent cache %s %s Aito works again.", kind, "from" if kind == "read" else "to")
 
 PUBLIC_DEMO = os.environ.get("PUBLIC_DEMO", "").lower() in ("1", "true", "yes")
 
@@ -173,8 +213,13 @@ def _key_hash(key: str) -> str:
     return hashlib.sha256(key.encode()).hexdigest()[:16]
 
 
+# Read by /api/health itself: a pinger during an outage would count one failure per ping, so this key is neither counted nor logged
+_UNCOUNTED_KEYS = frozenset({"health"})
+
+
 def get(key: str) -> Any | None:
     """Check memory first, then Aito."""
+    counted = key not in _UNCOUNTED_KEYS
     key = _scoped(key)
     entry = _cache.get(key)
     if entry is not None:
@@ -193,7 +238,13 @@ def get(key: str) -> Any | None:
                     "limit": 1,
                 },
             )
-            hits = result.get("hits", [])
+            hits = result.get("hits") if isinstance(result, dict) else None
+            if not isinstance(hits, list):
+                raise AitoError(f"the {CACHE_TABLE} read has no hits list")
+            if not hits:
+                if counted:
+                    _aito_works("read")       # a real miss: Aito answered
+                return None
             if hits:
                 row = hits[0]
                 expires_at = datetime.datetime.fromisoformat(row["expires_at"])
@@ -202,15 +253,20 @@ def get(key: str) -> Any | None:
                 # miss, not a hit. Without this, entries written under a
                 # short TTL (or before a data reload) live forever.
                 if expires_at <= now:
+                    if counted:
+                        _aito_works("read")   # the row decoded: an expired entry is a real miss
                     return None
                 value = json.loads(row["response_json"])
+                if counted:
+                    _aito_works("read")       # only now: a row that does not decode is a failure, not a recovery
                 # Re-seed L1 with the *remaining* lifetime, not a fresh
                 # DEFAULT_TTL, so both layers agree on when this expires.
                 remaining = (expires_at - now).total_seconds()
                 _cache[key] = (time.monotonic() + remaining, value)
                 return value
-        except (AitoError, json.JSONDecodeError, KeyError, ValueError):
-            pass
+        except (AitoError, json.JSONDecodeError, KeyError, ValueError) as exc:
+            if counted:
+                _aito_failed("read", exc)
 
     return None
 
@@ -240,8 +296,9 @@ def _persist(client: AitoClient, key: str, value: Any, ttl: int) -> None:
             json={"from": CACHE_TABLE, "where": {"cache_key": record["cache_key"]}},
         )
         client._request("POST", f"/data/{CACHE_TABLE}", json=record)
-    except AitoError:
-        pass
+        _aito_works("persist")
+    except AitoError as exc:
+        _aito_failed("persist", exc)
 
 
 def set(key: str, value: Any, ttl: int = DEFAULT_TTL) -> None:
