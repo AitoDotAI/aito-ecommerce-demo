@@ -60,7 +60,8 @@ def retention(monkeypatch):
 
 def test_only_customers_more_likely_to_leave_than_not_are_listed(retention):
     assert {r.customer_id for r in retention.at_risk} == {"RISKY_SMALL", "RISKY_BIG"}
-    assert retention.counts == {"active": 3, "likely_to_leave": 2, "churned": 7}
+    # the count the card shows is unchanged; the expectation and the deciles are recorded beside it (td: E6 / dev3, CPO 22.12), not displayed
+    assert {k: retention.counts[k] for k in ("active", "likely_to_leave", "churned")} == {"active": 3, "likely_to_leave": 2, "churned": 7}
 
 
 def test_the_list_starts_where_the_most_spend_is_at_risk(retention):
@@ -84,3 +85,28 @@ def test_the_decision_counts_which_action_is_best_and_what_the_best_actions_add(
 def test_each_listed_customer_carries_their_tells_and_the_view_the_tells_table(retention):
     assert {r.customer_id: r.tells for r in retention.at_risk} == {"RISKY_BIG": ["NPS detractor"], "RISKY_SMALL": []}
     assert [t.tell for t in retention.tells] == ["detractor"] and retention.tells[0].at_risk_listed == 2
+
+
+# ── Σp beside the count (dev3's E6 question, CPO 22.12): the card counts p ≥ 0.5; how many are EXPECTED to leave is Σp, which can be far apart ──
+
+def test_the_expectation_and_the_deciles_come_from_the_same_scores_as_the_count(retention):
+    ps = [c.risk_p for c in SCORED]                                  # 0.1, 0.9, 0.6
+    assert retention.counts["expected_to_leave"] == round(sum(ps), 1) == 1.6
+    assert retention.counts["risk_deciles"] == [0, 1, 0, 0, 0, 0, 1, 0, 0, 1]
+    assert sum(retention.counts["risk_deciles"]) == retention.counts["active"]
+    assert retention.counts["likely_to_leave"] == sum(p >= retention_service.LIKELY for p in ps)
+
+
+def test_risk_summary_edges():
+    from src.retention_service import risk_summary
+    assert risk_summary([]) == {"likely_to_leave": 0, "expected_to_leave": 0.0, "risk_deciles": [0] * 10}
+    s = risk_summary([0.0, 0.5, 0.999, 1.0])
+    assert s["risk_deciles"] == [1, 0, 0, 0, 0, 1, 0, 0, 0, 2]      # 1.0 belongs to the top decile, 0.5 to [0.5, 0.6)
+    assert s["likely_to_leave"] == 3 and s["expected_to_leave"] == 2.5
+
+
+def test_a_snapshot_without_the_new_fields_is_still_served():
+    # today's committed snapshot predates expected_to_leave: it must stay servable until the next precompute writes it
+    from src import precompute_store
+    assert "expected_to_leave" not in str(precompute_store.REQUIRED_KEYS.get("retention", ()))
+
