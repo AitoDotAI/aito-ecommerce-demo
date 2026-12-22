@@ -207,7 +207,9 @@ def ranked_items(client: AitoClient, scope: ShopScope, where: dict, limit: int) 
             raise AitoError(f"Shop grid: every card's reasons were unreadable ({len(unreadable)} cards): {detail}")
         # One ERROR per grid.
         logger.error("Shop grid: %d/%d cards without reasons: %s", len(unreadable), explainable, detail)
-    items = [replace(i, p=p_now[i.sku], p_if_new=i.p, why_explanation=None) if i.sku in p_now else i for i in items]
+    # A re-asked card shows the re-ask's P, so neither the popover nor the reasons of the first query's $why explain it any more:
+    # never carry a $why across an override (td-20261218210613151145)
+    items = [replace(i, p=p_now[i.sku], p_if_new=i.p, why_explanation=None, reasons=[]) if i.sku in p_now else i for i in items]
     return sorted(items, key=lambda i: -i.p)
 
 
