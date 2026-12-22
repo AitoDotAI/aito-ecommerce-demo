@@ -717,6 +717,8 @@ cmd_test() {
   # Live checks read the shared demo DB with the read-write key; they must never
   # write its cache (aito-azure saw 14 cache writes on master on 2026-10-24).
   export PUBLIC_DEMO="${PUBLIC_DEMO:-1}"
+  # `./do test` keeps running the live checks (tests/conftest.py LIVE_FILES); a plain `pytest` leaves them out
+  export AITO_LIVE_TESTS=1
   # The backtest group adds numpy, which the EASE baseline's tests need (ADR 0036).
   uv run pytest "${@:-tests/}" -v
 }

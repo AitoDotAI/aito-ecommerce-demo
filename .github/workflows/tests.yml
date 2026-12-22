@@ -1,7 +1,7 @@
 name: Tests
 
 # The offline unit tests: every test that needs no reachable Aito. The live checks (`./do aito-check`,
-# tests/test_live_smoke.py, tests/test_claims_live.py) skip or stay out, so a green run here does not
+# tests/test_claims_live.py) stay out (tests/conftest.py LIVE_FILES); scripts/live_smoke.py runs in the live-smoke workflow, so a green run here does not
 # prove the live checks ran; they run where Aito is reachable (the live-smoke workflow, `./do check`).
 
 on:
@@ -40,4 +40,5 @@ jobs:
         working-directory: frontend
       - run: node --test tests/*.test.mts
         working-directory: frontend
-      - run: uv run pytest tests -q --ignore=tests/test_aito_check.py --ignore=tests/test_live_smoke.py --ignore=tests/test_claims_live.py
+      # The live checks (tests/test_aito_check.py, tests/test_claims_live.py) are left out by tests/conftest.py; nothing else is.
+      - run: uv run pytest tests -q
