@@ -51,6 +51,7 @@ Mirrors `aito-accounting-demo/src/precompute_store.py`.
 
 from __future__ import annotations
 
+import datetime
 import json
 import logging
 import threading
@@ -80,6 +81,55 @@ _FALLBACK_DIR = _PROJECT_ROOT / "data" / "precomputed"
 _aito: AitoClient | None = None
 _l1: dict[str, Any] = {}
 _l1_mutex = threading.Lock()
+
+# The committed JSON served because live Aito FAILED (td-20261222142227862764): visible on the view (`serve` adds a `snapshot_notice`), logged once
+# per streak (a name enters `_serving_saved` with one WARNING and leaves it when Aito answers again) and counted for /api/health. A fresh Aito that
+# merely holds no snapshot yet is the intended bootstrap case and is none of these.
+_fallback_mutex = threading.Lock()
+_fallback_served = 0
+_serving_saved: set[str] = set()
+
+
+def fallback_stats() -> dict:
+    """For /api/health: how many saved snapshots were served because Aito failed, and which views are serving one now."""
+    with _fallback_mutex:
+        return {"served": _fallback_served, "serving_saved": sorted(_serving_saved)}
+
+
+def reset_fallback_stats() -> None:
+    global _fallback_served
+    with _fallback_mutex:
+        _fallback_served = 0
+        _serving_saved.clear()
+
+
+def _served_saved(name: str, value: Any, failure: Exception) -> Any:
+    """The committed snapshot, marked as served while Aito failed; NOT put in L1, so the next request asks Aito again."""
+    global _fallback_served
+    with _fallback_mutex:
+        _fallback_served += 1
+        first = name not in _serving_saved
+        _serving_saved.add(name)
+    if first:
+        logger.warning("Serving the saved snapshot of %r: live Aito failed (%s). Logged once until Aito answers again.",
+                       name, type(failure).__name__)
+    if not isinstance(value, dict):
+        return value
+    return {**value, "fallback": {"saved_at": value.get("saved_at")}}
+
+
+def _live_again(name: str) -> None:
+    with _fallback_mutex:
+        was = name in _serving_saved
+        _serving_saved.discard(name)
+    if was:
+        logger.info("Live Aito answers for snapshot %r again: no longer serving the saved one.", name)
+
+
+def snapshot_notice(saved_at: str | None) -> dict:
+    """What a view says when it shows a saved snapshot because live Aito is unavailable."""
+    when = f"from {saved_at}" if saved_at else "(its date was not recorded)"
+    return {"saved_at": saved_at, "text": f"Showing a saved snapshot {when}; live Aito is unavailable."}
 
 
 # ── Wrapper format ────────────────────────────────────────────────
@@ -212,10 +262,14 @@ def _get_in(namespace: str, name: str) -> Any | None:
     if cached is not None:
         return cached
 
+    failure: Exception | None = None
     if _aito is not None:
         try:
             r = _aito.search(PRECOMPUTE_TABLE, where={"name": key}, limit=10)
-            hits = r.get("hits", [])
+            hits = r.get("hits") if isinstance(r, dict) else None
+            if not isinstance(hits, list):
+                raise AitoError(f"the {PRECOMPUTE_TABLE} read of {key!r} has no hits list")
+            _live_again(name)
             if hits:
                 # `put`'s delete can fail and leave older snapshots of the
                 # same name behind, so take the newest rather than the
@@ -228,19 +282,22 @@ def _get_in(namespace: str, name: str) -> Any | None:
                     return value
                 logger.warning("Snapshot %r in Aito lacks %s: serving the committed JSON. Run ./do precompute to refresh it.",
                                key, [k for k in REQUIRED_KEYS[name] if k not in ((value.get("data") if isinstance(value, dict) else None) or {})])
-        except (AitoError, KeyError, json.JSONDecodeError):
-            pass  # fall through to the bootstrap file
+        except (AitoError, KeyError, json.JSONDecodeError) as exc:
+            failure = exc  # fall through to the bootstrap file, visibly (_served_saved)
 
     path = _fallback_path(name, namespace)
     if path.is_file():
         try:
             with open(path) as f:
                 value = json.load(f)
+        except (OSError, json.JSONDecodeError):
+            value = None
+        if value is not None:
+            if failure is not None:
+                return _served_saved(name, value, failure)
             with _l1_mutex:
                 _l1[key] = value
             return value
-        except (OSError, json.JSONDecodeError):
-            pass
 
     return None
 
@@ -288,9 +345,11 @@ def prime(name: str, value: Any) -> None:
 
 
 def write_bootstrap(name: str, value: Any) -> None:
-    """Write the git-committed JSON fallback for `name`."""
+    """Write the git-committed JSON fallback for `name`, with the date it was saved (a view served from it while Aito fails says so)."""
     path = _fallback_path(name)
     path.parent.mkdir(parents=True, exist_ok=True)
+    if isinstance(value, dict) and "saved_at" not in value:
+        value = {**value, "saved_at": datetime.date.today().isoformat()}
     with open(path, "w") as f:
         json.dump(value, f, ensure_ascii=False, indent=2, default=str)
 
@@ -327,6 +386,10 @@ def serve(name: str, compute_fn: Callable[[], Any]) -> Any:
         timing.replace_calls(before)
         for ep, ms in entry.get("timings", []):
             timing.record_call(ep, ms)
+        if "fallback" in entry:
+            if isinstance(entry["data"], dict):
+                return {**entry["data"], "snapshot_notice": snapshot_notice(entry["fallback"].get("saved_at"))}
+            logger.error("Snapshot %r served while Aito failed is not a dict: its view cannot carry the notice", name)
         return entry["data"]
     return compute_fn()
 

@@ -8,6 +8,7 @@ import { highlightQuery } from "@/lib/highlight-query";
 import { retentionPanel } from "@/lib/panel-content";
 import { usePagePanel, useShell } from "@/components/shell/ShellState";
 import ErrorState from "@/components/shell/ErrorState";
+import SnapshotNotice from "@/components/shell/SnapshotNotice";
 import DecisionCard, { monthName } from "@/components/owner/DecisionCard";
 import AtRiskTable from "@/components/retention/AtRiskTable";
 import ChurnTells from "@/components/retention/ChurnTells";
@@ -50,6 +51,7 @@ export default function RetentionPage() {
       </div>
 
       {error && <ErrorState title="Couldn't load Retention" message={`Aito returned an error. ${error}`} command="./do load-data" />}
+      <SnapshotNotice notice={data?.snapshot_notice} />
       {!data && !error && <div className="card" style={{ height: 160, background: "var(--border-light)" }} />}
 
       {data && (
