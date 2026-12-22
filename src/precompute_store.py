@@ -88,6 +88,10 @@ _l1_mutex = threading.Lock()
 _fallback_mutex = threading.Lock()
 _fallback_served = 0
 _serving_saved: set[str] = set()
+# A flagged fallback is reused for this long before Aito is asked again (CPO review of #220): a HANGING Aito costs each request the client's
+# timeout (90 s, and /api/overview reads three snapshots), which would turn a correct page into a frontend timeout. The flag, and so the notice, is kept.
+SAVED_RETRY_SECONDS = 30
+_saved_until: dict[str, tuple[float, Any]] = {}
 
 
 def fallback_stats() -> dict:
@@ -101,13 +105,19 @@ def reset_fallback_stats() -> None:
     with _fallback_mutex:
         _fallback_served = 0
         _serving_saved.clear()
+        _saved_until.clear()
+
+
+def _count_served() -> None:
+    """One view served from the saved snapshot (counted in `serve`, not `get`: the Overview's headlines read the views through `get`)."""
+    global _fallback_served
+    with _fallback_mutex:
+        _fallback_served += 1
 
 
 def _served_saved(name: str, value: Any, failure: Exception) -> Any:
     """The committed snapshot, marked as served while Aito failed; NOT put in L1, so the next request asks Aito again."""
-    global _fallback_served
     with _fallback_mutex:
-        _fallback_served += 1
         first = name not in _serving_saved
         _serving_saved.add(name)
     if first:
@@ -116,6 +126,12 @@ def _served_saved(name: str, value: Any, failure: Exception) -> Any:
     if not isinstance(value, dict):
         return value
     return {**value, "fallback": {"saved_at": value.get("saved_at")}}
+
+
+def _remember_saved(key: str, flagged: Any) -> Any:
+    with _fallback_mutex:
+        _saved_until[key] = (time.monotonic() + SAVED_RETRY_SECONDS, flagged)
+    return flagged
 
 
 def _live_again(name: str) -> None:
@@ -261,6 +277,13 @@ def _get_in(namespace: str, name: str) -> Any | None:
     cached = _l1.get(key)
     if cached is not None:
         return cached
+    with _fallback_mutex:
+        held = _saved_until.get(key)
+    if held is not None:
+        if time.monotonic() < held[0]:
+            return held[1]                  # still the flagged fallback: Aito failed a moment ago, do not wait on it again yet
+        with _fallback_mutex:
+            _saved_until.pop(key, None)
 
     failure: Exception | None = None
     if _aito is not None:
@@ -269,13 +292,15 @@ def _get_in(namespace: str, name: str) -> Any | None:
             hits = r.get("hits") if isinstance(r, dict) else None
             if not isinstance(hits, list):
                 raise AitoError(f"the {PRECOMPUTE_TABLE} read of {key!r} has no hits list")
-            _live_again(name)
+            if not hits:
+                _live_again(name)           # Aito answered: it simply holds no snapshot of this view
             if hits:
                 # `put`'s delete can fail and leave older snapshots of the
                 # same name behind, so take the newest rather than the
                 # first hit.
                 newest = max(hits, key=lambda hit: hit["computed_at"])
                 value = json.loads(newest["payload"])
+                _live_again(name)           # only once the row parsed: a corrupt row is a failure, not a recovery
                 if _has_required_keys(name, value):
                     with _l1_mutex:
                         _l1[key] = value
@@ -294,7 +319,7 @@ def _get_in(namespace: str, name: str) -> Any | None:
             value = None
         if value is not None:
             if failure is not None:
-                return _served_saved(name, value, failure)
+                return _remember_saved(key, _served_saved(name, value, failure))
             with _l1_mutex:
                 _l1[key] = value
             return value
@@ -387,6 +412,7 @@ def serve(name: str, compute_fn: Callable[[], Any]) -> Any:
         for ep, ms in entry.get("timings", []):
             timing.record_call(ep, ms)
         if "fallback" in entry:
+            _count_served()
             if isinstance(entry["data"], dict):
                 return {**entry["data"], "snapshot_notice": snapshot_notice(entry["fallback"].get("saved_at"))}
             logger.error("Snapshot %r served while Aito failed is not a dict: its view cannot carry the notice", name)
