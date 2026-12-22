@@ -17,9 +17,10 @@ import threading
 
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from src.aito_client import AitoError
+from src.aito_error_response import aito_error_response
 from src.lookup_errors import UnknownProductError
 from src.product_levers import LeverInputError, add_review, read_states, set_offer
 from src.demo_mode import requested_sandbox
@@ -38,10 +39,14 @@ class OfferLever(BaseModel):
     band: str           # "none" | "10-15" | "15-20" | "20+"
 
 
+# A review is a few sentences; the cap keeps a pasted novel out of the sandbox's reviews table.
+REVIEW_TEXT_MAX = 1000
+
+
 class ReviewLever(BaseModel):
     sku: str
     stars: int
-    text: str
+    text: str = Field(max_length=REVIEW_TEXT_MAX)
 
 
 @router.get("/api/sandbox")
@@ -88,7 +93,7 @@ def new_sandbox(request: Request):
     except SandboxFullError as exc:
         return JSONResponse(status_code=429, content={"error": str(exc)})
     except AitoError as exc:
-        return JSONResponse(status_code=502, content={"error": str(exc), "status_code": exc.status_code})
+        return aito_error_response(exc)
     # The branch's first queries are the slow ones; take them before the room does.
     branch = branches.client(name)
     threading.Thread(target=warm_up, args=(branch,), name=f"warm-{name}", daemon=True).start()
@@ -125,7 +130,7 @@ def _lever(request: Request, run):
     except LeverInputError as exc:
         return JSONResponse(status_code=400, content={"error": str(exc)})
     except AitoError as exc:
-        return JSONResponse(status_code=502, content={"error": str(exc), "status_code": exc.status_code})
+        return aito_error_response(exc)
 
 
 def _described(name: str) -> dict:

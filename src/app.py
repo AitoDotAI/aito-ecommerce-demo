@@ -27,6 +27,7 @@ from fastapi.staticfiles import StaticFiles
 
 from src.aito_client import AitoClient, AitoError
 from src.aito_client import WRITES_ANY, WRITES_ENVS, WRITES_NONE
+from src.aito_error_response import aito_error_response
 from src.demo_mode import ENV_HEADER, DemoClients, requested_sandbox
 from src.ask_routes import router as ask_router
 from src.shopkeeper_routes import router as shopkeeper_router
@@ -190,15 +191,12 @@ app = FastAPI(
     version="0.1.0",
 )
 
-# CORS: locked to specific origins in PUBLIC_DEMO mode (set via
-# CORS_ORIGINS, comma-separated). Permissive default locally so dev
-# tooling and curl-from-the-shell still work.
+# CORS: same-origin only unless CORS_ORIGINS (comma-separated) names the
+# other sites that may read the API, in any mode. The page is served from
+# the API's own origin, and `./do dev`'s Next server proxies /api/ to the
+# backend, so neither needs CORS; curl ignores it.
 _PUBLIC = os.environ.get("PUBLIC_DEMO", "").lower() in ("1", "true", "yes")
-_cors_origins_env = os.environ.get("CORS_ORIGINS", "").strip()
-if _PUBLIC and _cors_origins_env:
-    _allow_origins = [o.strip() for o in _cors_origins_env.split(",") if o.strip()]
-else:
-    _allow_origins = ["*"]
+_allow_origins = [o.strip() for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()]
 
 app.add_middleware(
     CORSMiddleware,
@@ -247,7 +245,7 @@ async def sandbox_env_error(request: Request, exc: SandboxEnvError):
 async def uncaught_aito_error(request: Request, exc: AitoError):
     """An Aito failure no route mapped itself, e.g. reading the sandbox's
     env list to check a `?db=` name: 502, as the routes answer it."""
-    return JSONResponse(status_code=502, content={"error": str(exc), "status_code": exc.status_code})
+    return aito_error_response(exc)
 
 
 app.state.sandbox_gate = sandbox_gate
@@ -400,10 +398,7 @@ def overview_endpoint():
         overview = precompute_store.serve("overview", lambda: get_overview(aito))
         return {**overview, "headlines": owner_headlines(overview, _view_data)}
     except AitoError as exc:
-        return JSONResponse(
-            status_code=502,
-            content={"error": str(exc), "status_code": exc.status_code},
-        )
+        return aito_error_response(exc)
 
 
 @app.get("/api/smart-search")
@@ -418,10 +413,7 @@ def smart_search_endpoint(q: str = "food", customer: str = "saara"):
     except UnknownPersonaError as exc:
         return JSONResponse(status_code=404, content={"error": str(exc)})
     except AitoError as exc:
-        return JSONResponse(
-            status_code=502,
-            content={"error": str(exc), "status_code": exc.status_code},
-        )
+        return aito_error_response(exc)
 
 
 @app.get("/api/for-you")
@@ -435,10 +427,7 @@ def for_you_endpoint(customer: str = "maija"):
     except UnknownPersonaError as exc:
         return JSONResponse(status_code=404, content={"error": str(exc)})
     except AitoError as exc:
-        return JSONResponse(
-            status_code=502,
-            content={"error": str(exc), "status_code": exc.status_code},
-        )
+        return aito_error_response(exc)
 
 
 @app.get("/api/product-filling")
@@ -449,10 +438,7 @@ def product_filling_endpoint(sku: str | None = None):
     except UnknownProductError as exc:
         return JSONResponse(status_code=404, content={"error": str(exc)})
     except AitoError as exc:
-        return JSONResponse(
-            status_code=502,
-            content={"error": str(exc), "status_code": exc.status_code},
-        )
+        return aito_error_response(exc)
 
 
 @app.get("/api/evidence/{entry}")
@@ -480,7 +466,7 @@ def _shop(compute):
     except ValueError as exc:    # a malformed request, e.g. a product twice in the cart
         return JSONResponse(status_code=400, content={"error": str(exc)})
     except AitoError as exc:
-        return JSONResponse(status_code=502, content={"error": str(exc), "status_code": exc.status_code})
+        return aito_error_response(exc)
 
 
 def _cart_skus(cart: str) -> list[str]:
@@ -561,10 +547,7 @@ def product_endpoint(request: Request, sku: str | None = None, month: str = Quer
     except (UnknownProductError, ProductNotOnSaleError) as exc:
         return JSONResponse(status_code=404, content={"error": str(exc)})
     except AitoError as exc:
-        return JSONResponse(
-            status_code=502,
-            content={"error": str(exc), "status_code": exc.status_code},
-        )
+        return aito_error_response(exc)
 
 
 @app.get("/api/product/kpi")
@@ -587,7 +570,7 @@ def product_kpi_endpoint(request: Request, sku: str, month: str = Query(LATEST_M
     except (UnknownProductError, ProductNotOnSaleError) as exc:
         return JSONResponse(status_code=404, content={"error": str(exc)})
     except AitoError as exc:
-        return JSONResponse(status_code=502, content={"error": str(exc), "status_code": exc.status_code})
+        return aito_error_response(exc)
 
 
 @app.get("/api/product/pricing")
@@ -600,7 +583,7 @@ def product_pricing_endpoint(request: Request, sku: str, month: str = Query(LATE
     except (UnknownProductError, ProductNotOnSaleError) as exc:
         return JSONResponse(status_code=404, content={"error": str(exc)})
     except AitoError as exc:
-        return JSONResponse(status_code=502, content={"error": str(exc), "status_code": exc.status_code})
+        return aito_error_response(exc)
 
 
 @app.get("/api/product/funnel")
@@ -621,7 +604,7 @@ def product_funnel_endpoint(request: Request, sku: str, month: str = Query(LATES
     except (UnknownProductError, ProductNotOnSaleError) as exc:
         return JSONResponse(status_code=404, content={"error": str(exc)})
     except AitoError as exc:
-        return JSONResponse(status_code=502, content={"error": str(exc), "status_code": exc.status_code})
+        return aito_error_response(exc)
 
 
 @app.get("/api/product/price-curve")
@@ -633,10 +616,7 @@ def product_price_curve_endpoint(request: Request, sku: str):
     except UnknownProductError as exc:
         return JSONResponse(status_code=404, content={"error": str(exc)})
     except AitoError as exc:
-        return JSONResponse(
-            status_code=502,
-            content={"error": str(exc), "status_code": exc.status_code},
-        )
+        return aito_error_response(exc)
 
 
 @app.get("/api/product/price-what-if")
@@ -648,10 +628,7 @@ def product_price_what_if_endpoint(request: Request, sku: str, price: float = Qu
     except UnknownProductError as exc:
         return JSONResponse(status_code=404, content={"error": str(exc)})
     except AitoError as exc:
-        return JSONResponse(
-            status_code=502,
-            content={"error": str(exc), "status_code": exc.status_code},
-        )
+        return aito_error_response(exc)
 
 
 def _shop_analytics_section(cache_key: str, load):
@@ -666,10 +643,7 @@ def _shop_analytics_section(cache_key: str, load):
     except ValueError as exc:
         return JSONResponse(status_code=400, content={"error": str(exc)})
     except AitoError as exc:
-        return JSONResponse(
-            status_code=502,
-            content={"error": str(exc), "status_code": exc.status_code},
-        )
+        return aito_error_response(exc)
 
 
 @app.get("/api/shop-analytics/funnel")
@@ -724,10 +698,7 @@ def review_triage_endpoint(review: str | None = None):
     except UnknownReviewError as exc:
         return JSONResponse(status_code=404, content={"error": str(exc)})
     except AitoError as exc:
-        return JSONResponse(
-            status_code=502,
-            content={"error": str(exc), "status_code": exc.status_code},
-        )
+        return aito_error_response(exc)
 
 
 def _view_dict(name: str, compute) -> dict:
@@ -742,10 +713,7 @@ def _precomputed_view(name: str, compute):
     try:
         return _view_dict(name, compute)
     except AitoError as exc:
-        return JSONResponse(
-            status_code=502,
-            content={"error": str(exc), "status_code": exc.status_code},
-        )
+        return aito_error_response(exc)
 
 
 @app.get("/api/supply")
@@ -772,10 +740,7 @@ def demand_endpoint():
     try:
         return precompute_store.serve("demand", lambda: get_demand(aito).to_dict())
     except AitoError as exc:
-        return JSONResponse(
-            status_code=502,
-            content={"error": str(exc), "status_code": exc.status_code},
-        )
+        return aito_error_response(exc)
 
 
 # ── Business reorders, on UCI Online Retail II (ADR 0034) ──────────
@@ -789,7 +754,7 @@ def _uci(compute):
     except (UnknownBuyerError, UnknownStockCodeError) as exc:
         return JSONResponse(status_code=404, content={"error": str(exc)})
     except AitoError as exc:
-        return JSONResponse(status_code=502, content={"error": str(exc), "status_code": exc.status_code})
+        return aito_error_response(exc)
 
 
 @app.get("/api/uci/buyers")

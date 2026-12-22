@@ -280,7 +280,8 @@ Read them in order for the design's rationale. All are in
   grocery reference)
 
 `customer_id` values are anonymous, and the Aito database is hosted in the
-EU. Public deployments run with `PUBLIC_DEMO=1`: CORS locked down,
-`/api/schema` off, no cache writes, so a read-only key is enough.
+EU. The API is same-origin only unless `CORS_ORIGINS` names other sites.
+Public deployments run with `PUBLIC_DEMO=1`: `/api/schema` off, Aito's error
+details kept in the server log, no cache writes, so a read-only key is enough.
 
 *Apache 2.0 licensed.*
