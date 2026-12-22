@@ -13,13 +13,16 @@ import { useShell } from "@/components/shell/ShellState";
  * showing one. In demo mode the note folds behind "Details".
  */
 export default function DecisionCard({
-  decision, impact, note, evidenceHref, tone = "act",
+  decision, impact, note, evidenceHref, action, tone = "act",
 }: {
   decision: ReactNode;
   impact: ReactNode;
   /** Where the numbers come from, in a sentence. */
   note?: ReactNode;
-  evidenceHref: string;
+  /** Where the decision's accuracy is measured; left out when no evidence page measures it (the card then says nothing about accuracy). */
+  evidenceHref?: string;
+  /** Where to act on it, when the decision is taken elsewhere (Reviews → Review triage). */
+  action?: { label: string; href: string };
   tone?: "act" | "warn";
 }) {
   const { demoMode } = useShell();
@@ -30,8 +33,9 @@ export default function DecisionCard({
       <div style={{ fontSize: 14, lineHeight: 1.55, color: "var(--text)" }}>{impact}</div>
       <div className="card-sub" style={{ marginTop: 10, lineHeight: 1.5 }}>
         {!demoMode && note}{!demoMode && note && " "}
-        <Link href={evidenceHref}>How well? →</Link>
+        {evidenceHref && <Link href={evidenceHref}>How well? →</Link>}
       </div>
+      {action && <div style={{ marginTop: 10 }}><Link className="btn" href={action.href}>{action.label}</Link></div>}
       {demoMode && note && <div className="card-sub"><FinePrint>{note}</FinePrint></div>}
     </div>
   );
