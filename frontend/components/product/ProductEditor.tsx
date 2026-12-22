@@ -147,7 +147,7 @@ export default function ProductEditor({ view, sandbox, states, previewBand, onPr
                     value={stars} onChange={(e) => setStars(Number(e.target.value))}>
               {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{"★".repeat(n)}</option>)}
             </select>
-            <input className="search-input" style={{ flex: 1, minWidth: 140, paddingLeft: 8 }} aria-label="Review text"
+            <input className="search-input" style={{ flex: 1, minWidth: 140, paddingLeft: 8 }} aria-label="Review text" maxLength={1000}
                    placeholder="What the customer says" value={text} onChange={(e) => setText(e.target.value)} />
             <button className="btn" type="submit" disabled={busy || !text.trim()}>Add review</button>
           </form>

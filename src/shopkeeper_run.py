@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -27,6 +28,8 @@ RELEASE_ENV = ROOT / "data" / "release-env.json"
 RUNS_DIR = ROOT / "data" / "agent_runs"
 CONTEXT_FIELDS = ("recency_bucket", "spend_band", "offer_buyer", "open_issue", "email_history", "tracking_consent")
 ROOT_CAUSES_KEPT = 2
+# A run id names a file in RUNS_DIR, so it is a plain lowercase name: no dots, no slashes.
+RUN_ID_PATTERN = re.compile(r"[a-z0-9][a-z0-9-]{0,79}")
 
 
 def release_env() -> str:
@@ -96,6 +99,8 @@ def tally(decided: list[dict]) -> dict:
 
 
 def load_run(run_id: str) -> dict:
+    if not RUN_ID_PATTERN.fullmatch(run_id):
+        raise ValueError(f"Not a run id: {run_id!r}")
     path = RUNS_DIR / f"{run_id}.json"
     if not path.is_file():
         raise FileNotFoundError(f"No stored run {run_id!r}: {sorted(p.stem for p in RUNS_DIR.glob('*.json'))} exist")

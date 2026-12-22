@@ -84,6 +84,15 @@ def test_without_a_sandbox_every_lever_route_is_404(method, path, body):
     assert response.status_code == 404
 
 
+def test_a_review_over_1000_characters_is_422_before_anything_is_written():
+    # Without a sandbox the route answers 404, so a 422 here comes from the request model, before the route runs.
+    too_long = {"sku": "SKU-PT-0563", "stars": 4, "text": "x" * 1001}
+    longest = {"sku": "SKU-PT-0563", "stars": 4, "text": "x" * 1000}
+
+    assert app(sandbox=False).post("/api/levers/review", json=too_long).status_code == 422
+    assert app(sandbox=False).post("/api/levers/review", json=longest).status_code == 404
+
+
 def test_without_a_sandbox_the_status_says_so_and_the_header_shows_no_toggle():
     assert app(sandbox=False).get("/api/sandbox").json() == {"configured": False}
 

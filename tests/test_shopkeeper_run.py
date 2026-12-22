@@ -126,6 +126,13 @@ def test_an_unknown_run_answers_404(api):
     assert api.get("/api/shopkeeper/runs/nope").status_code == 404
 
 
+@pytest.mark.parametrize("run_id", ["../release-env", "..", "winback.json", "Winback", ""])
+def test_a_run_id_that_is_not_a_plain_name_is_refused_before_any_file_is_read(run_id):
+    # "../release-env" would otherwise read data/release-env.json, a file outside the runs directory.
+    with pytest.raises(ValueError, match="Not a run id"):
+        load_run(run_id)
+
+
 def test_the_demo_script_says_what_the_stored_run_says_at_the_recommended_settings(run):
     from pathlib import Path
     summary = tally(decide_steps(run, GateSettings()))
