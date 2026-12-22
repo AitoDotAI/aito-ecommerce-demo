@@ -274,9 +274,9 @@ decomposition.
 #v(0.3cm)
 
 *What this catches:*
-- *Missing weight* — "2kg" in the name tokenises to `weight_kg = 2.0` with 98 % confidence
-- *Missing dietary* — "Sensitive" tokenises to `dietary = sensitive` with 95 %
-- *Wrong tax class* — `food-reduced` predicted with 98 % from category × brand co-occurrence
+- *Missing weight* — "2kg" in the name tokenises to `weight_kg = 2.0`, with Aito's confidence shown beside it
+- *Missing dietary* — "Sensitive" tokenises to `dietary = sensitive`
+- *Wrong tax class* — `food-reduced` predicted from category × brand co-occurrence
 - *Two locked fields* (pet_type, category) — already stored; Aito predicts them anyway and the UI tags them `🔒 stored` for honesty
 
 The `Text` type on `products.name` is load-bearing — Aito tokenises the
@@ -358,7 +358,6 @@ weeks to clear, expected campaign revenue.
     product_sku from winback_campaigns goal {responded: true}`
     ranks products by predicted email response rate; `_estimate
     order_value_eur` per suggestion gives the AOV forecast.
-    *€1,354 recoverable from 20 targets at €30 send cost — 45× ROI.*
   ],
 )
 
@@ -385,7 +384,7 @@ weeks to clear, expected campaign revenue.
   ),
   feature(
     "3. Integrate",
-    "REST API. ~30 ms response time. Sub-1 ms on warm-cache. Two-tier rate limit + persistent cache built in. Drop into your storefront or build standalone.",
+    "REST API. Two-tier rate limit + persistent cache built in. Drop into your storefront or build standalone.",
     icon: "🔗",
   ),
 )
