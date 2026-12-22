@@ -36,3 +36,17 @@
 - **The next: E1.** It has the largest Ambientia surface and the strongest whitepaper line.
 - **E8 / the thin-end prior** waits for Antti's call on the projection question (the D4 bar and "change the prior or the query"). It is research until he decides.
 - **E6 and E7a** next, because they move the first-screen numbers of Retention and Supply into the engine.
+
+## E2: the shape of each number (dev3's question, 22.12)
+E2 attaches a Wilson interval to v2 `_aggregate`'s `$mean` on a boolean column, where the proportion and its n come in one answer. For each number:
+- **(a)** means one population carries the 0/1 field, so `$mean` serves it directly;
+- **(b)** means two independent counts the app divides, so the app has to be restructured into (a) before the interval helps.
+
+| Number | Where | Shape today | E2 fit |
+|---|---|---|---|
+| Acquisition **"Becomes regular"** (the "customers who stay" of draft #230) | `src/acquisition_service.py` `source_queries`/`source_row`: `count(customers {first_source, became_regular: {$exists: true}})` and `count(… became_regular: true)` | **(a)** One population (a source's customers with a known `became_regular`) and a boolean field. | Direct: `$mean` of `became_regular` over `{first_source: s, became_regular: {$exists: true}}`. |
+| Acquisition **conversion** ("converts", first orders over a new visitor's sessions) | the same file: `sessions = count(contexts {source, surface: "landing"}) + count(contexts {source, first_order: true})`, then `wilson(first_orders, sessions)` | **(b)** The denominator is the sum of two separate counts. | It becomes (a) as `$mean` of `first_order` over `{source: s, $or: [{surface: "landing"}, {first_order: true}]}`, **only if `first_order` is a non-null boolean on every one of those rows** and the two sets don't overlap. That's a data check before the change. The app-side restructuring is ours (the aito-ecommerce-demo lane). |
+| Reviews **reply shares** (the churn shares in draft #229's card: replied vs unreplied) | `src/reviews_service.py` `get_reply_effect`: four `customer_months` counts | **(a) per arm.** Each arm (`had_negative_review: true` with `review_replied` true or false) is one population with the boolean `churned_in_3_months`. | Direct per arm. **But** the card's *ratio* and its interval are a two-sample log risk ratio, widened by the design effect. E2 does not give that; it stays app-side (or becomes a later two-sample item). |
+| Retention **"54 of 2,034 likely to leave"** | Retention service: a count of predictions over a cut | **Neither.** It counts rows by a *predicted* P, not a stored field. | Not E2. It is **E6** (an aggregate over predictions). A `$mean` of a prediction would be a mean probability, not a proportion with a Wilson interval. |
+
+**Ownership:** `src/acquisition_service.py`, `src/reviews_service.py` and the Retention service are aito-ecommerce-demo code, in the board role `aito-ecommerce-demo`. shopify-a works that lane this sprint, so the app-side restructuring of the conversion number, and switching the shares to `$mean` once E2 lands, are shopify-a's.
