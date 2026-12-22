@@ -45,6 +45,18 @@ def test_an_item_bought_last_order_is_reasked_as_just_bought_and_falls():
     assert grid.items[1].p == 0.02 and grid.items[1].p_if_new == 0.6
 
 
+def test_a_reasked_card_carries_no_reasons_from_the_query_it_was_overridden_from():
+    # td-20261218210613151145: the reasons were read from the `_recommend` $why that answered "not just bought";
+    # the card now shows the re-ask's P, so those reasons no longer explain it. Never carry a $why across an override.
+    fake = FakeAito([product("SKU-B", 0.6), product("SKU-A", 0.5)])
+
+    a, b = get_shop_grid(fake, "helena", "2026-04", []).items
+
+    assert b.sku == "SKU-B" and b.p == 0.02
+    assert b.reasons == [] and b.why_explanation is None
+    assert a.reasons == [Reason("Sells in April", 1.3)]   # a card that was not re-asked keeps its own
+
+
 def test_the_last_order_is_the_latest_one_before_the_month():
     fake = FakeAito([product("SKU-A", 0.5)])
 
