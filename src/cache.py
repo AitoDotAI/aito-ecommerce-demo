@@ -23,6 +23,7 @@ we'd rather not write to Aito at all.
 import datetime
 import hashlib
 import json
+import logging
 import os
 import time
 import threading
@@ -30,6 +31,45 @@ from typing import Any
 
 from src.aito_client import AitoClient, AitoError
 from src.config import current_api_namespace
+
+logger = logging.getLogger(__name__)
+
+# A failing Aito layer (td-20261222142227862764): a read is still a miss and a write is still dropped (the value is recomputed), but each kind is
+# logged ONCE per streak of failures (INFO when it works again) and counted for /api/health, so a flapping or unreachable Aito leaves a trace.
+_failure_mutex = threading.Lock()
+_failures = {"read_failures": 0, "persist_failures": 0}
+_failing: set[str] = set()
+
+
+def aito_failure_stats() -> dict:
+    with _failure_mutex:
+        return {**_failures, "failing_now": sorted(_failing)}
+
+
+def reset_aito_failure_stats() -> None:
+    with _failure_mutex:
+        _failures.update(read_failures=0, persist_failures=0)
+        _failing.clear()
+
+
+def _aito_failed(kind: str, exc: Exception) -> None:
+    """`kind` is 'read' or 'write'."""
+    with _failure_mutex:
+        _failures["read_failures" if kind == "read" else "persist_failures"] += 1
+        first = kind not in _failing
+        _failing.add(kind)
+    if first:
+        logger.warning("Persistent cache %s %s Aito failed (%s); %s. Logged once until it works again.", kind,
+                       "from" if kind == "read" else "to", type(exc).__name__,
+                       "treating it as a miss" if kind == "read" else "the value stays in memory only")
+
+
+def _aito_works(kind: str) -> None:
+    with _failure_mutex:
+        was = kind in _failing
+        _failing.discard(kind)
+    if was:
+        logger.info("Persistent cache %s %s Aito works again.", kind, "from" if kind == "read" else "to")
 
 PUBLIC_DEMO = os.environ.get("PUBLIC_DEMO", "").lower() in ("1", "true", "yes")
 
@@ -193,7 +233,10 @@ def get(key: str) -> Any | None:
                     "limit": 1,
                 },
             )
-            hits = result.get("hits", [])
+            hits = result.get("hits") if isinstance(result, dict) else None
+            if not isinstance(hits, list):
+                raise AitoError(f"the {CACHE_TABLE} read has no hits list")
+            _aito_works("read")
             if hits:
                 row = hits[0]
                 expires_at = datetime.datetime.fromisoformat(row["expires_at"])
@@ -209,8 +252,8 @@ def get(key: str) -> Any | None:
                 remaining = (expires_at - now).total_seconds()
                 _cache[key] = (time.monotonic() + remaining, value)
                 return value
-        except (AitoError, json.JSONDecodeError, KeyError, ValueError):
-            pass
+        except (AitoError, json.JSONDecodeError, KeyError, ValueError) as exc:
+            _aito_failed("read", exc)
 
     return None
 
@@ -240,8 +283,9 @@ def _persist(client: AitoClient, key: str, value: Any, ttl: int) -> None:
             json={"from": CACHE_TABLE, "where": {"cache_key": record["cache_key"]}},
         )
         client._request("POST", f"/data/{CACHE_TABLE}", json=record)
-    except AitoError:
-        pass
+        _aito_works("write")
+    except AitoError as exc:
+        _aito_failed("write", exc)
 
 
 def set(key: str, value: Any, ttl: int = DEFAULT_TTL) -> None:

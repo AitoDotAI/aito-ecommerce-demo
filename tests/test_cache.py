@@ -153,3 +153,66 @@ def test_lazy_namespace_matches_the_config_property(monkeypatch):
     monkeypatch.setenv("AITO_ENV", "pr-42")
     expected = Config(**cfg_kwargs, use_v2=True, aito_env="pr-42").api_namespace
     assert cache._current_namespace() == expected
+
+
+# ── td-20261222142227862764: a failing Aito layer is logged once per streak and counted, the miss stays a miss ──
+
+class FailingAito:
+    """`_search` and the writes raise AitoError (or `_search` answers with no hits list) while `down` is set."""
+
+    def __init__(self, malformed: bool = False):
+        self.down = True
+        self.malformed = malformed
+
+    def _request(self, method, path, json=None):
+        from src.aito_client import AitoError
+        if self.down:
+            if self.malformed and path == "/_search":
+                return {"total": 1}
+            raise AitoError(f"Aito returned 503 for {method} {path}", status_code=503)
+        return {"hits": []} if path == "/_search" else {}
+
+
+@pytest.fixture
+def _fresh_stats():
+    cache.reset_aito_failure_stats()
+    yield
+    cache.reset_aito_failure_stats()
+
+
+@pytest.mark.parametrize("malformed", [False, True])
+def test_a_failing_cache_read_is_a_miss_logged_once_per_streak_and_counted(caplog, _fresh_stats, malformed):
+    import logging
+    aito = FailingAito(malformed=malformed)
+    cache._aito_client = aito
+    with caplog.at_level(logging.INFO, logger="src.cache"):
+        assert cache.get("k1") is None and cache.get("k2") is None     # still a miss: the caller recomputes
+        aito.down = False
+        assert cache.get("k3") is None                                  # a real miss: Aito answered
+    msgs = [r.getMessage() for r in caplog.records]
+    assert sum("cache read from Aito failed" in m for m in msgs) == 1
+    assert sum("cache read from Aito works again" in m for m in msgs) == 1
+    assert cache.aito_failure_stats()["read_failures"] == 2
+
+
+def test_a_failing_cache_persist_is_logged_once_per_streak_and_counted(caplog, _fresh_stats):
+    import logging
+    aito = FailingAito()
+    with caplog.at_level(logging.INFO, logger="src.cache"):
+        cache._persist(aito, "k1", {"v": 1}, 60)
+        cache._persist(aito, "k2", {"v": 2}, 60)
+        aito.down = False
+        cache._persist(aito, "k3", {"v": 3}, 60)
+    msgs = [r.getMessage() for r in caplog.records]
+    assert sum("cache write to Aito failed" in m for m in msgs) == 1
+    assert sum("cache write to Aito works again" in m for m in msgs) == 1
+    assert cache.aito_failure_stats()["persist_failures"] == 2
+
+
+def test_health_reports_the_cache_failures(app_module, monkeypatch, _fresh_stats):
+    from fastapi.testclient import TestClient
+    cache._aito_client = FailingAito()
+    cache.get("k1")
+    monkeypatch.setattr(app_module.aito, "check_connectivity", lambda: False)
+    body = TestClient(app_module.app).get("/api/health").json()
+    assert body["cache_aito_failures"]["read_failures"] >= 1
