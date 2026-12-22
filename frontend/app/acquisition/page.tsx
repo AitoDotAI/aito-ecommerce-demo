@@ -8,6 +8,7 @@ import { usePagePanel, useShell } from "@/components/shell/ShellState";
 import ErrorState from "@/components/shell/ErrorState";
 import { Card, LiftList, Threshold, fmt, pct, useSection } from "@/components/shop-analytics/LiftParts";
 import type { AcquisitionRate, AcquisitionSection, AcquisitionSource } from "@/lib/types";
+import { acquisitionDecision } from "@/lib/acquisition-decision";
 
 
 /**
@@ -50,7 +51,8 @@ export default function AcquisitionPage() {
       {data && (
         <>
           <div className="card" style={{ marginBottom: 16 }}>
-            <div style={{ fontSize: 14, fontWeight: 600, lineHeight: 1.45, marginBottom: 12 }}>{lead(data.sources)}</div>
+            {/* the decision this view supports (docs/notes/decision-per-screen-proposals.md): which source to grow, by the customers who stay */}
+            <SourceDecision sources={data.sources} />
             <div style={{ overflowX: "auto" }}>
               <table className="data-table" style={{ width: "100%", minWidth: 640 }}>
                 <thead>
@@ -120,18 +122,14 @@ function Bar({ rate, scale, note }: { rate: AcquisitionRate; scale: number; note
 }
 
 /** The sharpest finding: a source that converts at least as well as the middle but whose customers leave. */
-function lead(sources: AcquisitionSource[]): string {
-  const byConversion = [...sources].sort((a, b) => b.conversion.successes / b.conversion.total - a.conversion.successes / a.conversion.total);
-  const middle = byConversion[Math.floor(byConversion.length / 2)];
-  const bestStay = Math.max(...sources.map((s) => s.regular.successes / s.regular.total));
-  const leaky = byConversion.find((s) =>
-    s.conversion.successes / s.conversion.total >= middle.conversion.successes / middle.conversion.total &&
-    s.regular.high < bestStay / 2);
-  const top = byConversion[0];
-  const parts = [`${LABELS[top.source]} converts best, at ${pct(top.conversion.successes / top.conversion.total)} of a new visitor's sessions.`];
-  if (leaky) {
-    parts.push(`${LABELS[leaky.source]} converts at ${pct(leaky.conversion.successes / leaky.conversion.total)}, but only ` +
-      `${pct(leaky.regular.successes / leaky.regular.total)} of its customers become regular: spend on what keeps them.`);
-  }
-  return parts.join(" ");
+function SourceDecision({ sources }: { sources: AcquisitionSource[] }) {
+  const d = acquisitionDecision(sources, (source) => LABELS[source] ?? source);
+  if (!d) return null;
+  return (
+    <div style={{ borderLeft: "4px solid var(--aito-teal)", paddingLeft: 12, marginBottom: 14 }}>
+      <div className="page-title" style={{ fontSize: 19, margin: "2px 0 6px" }}>{d.decision}</div>
+      <div style={{ fontSize: 14, lineHeight: 1.55 }}>{d.impact}</div>
+      <div className="card-sub" style={{ marginTop: 6 }}>{d.ranking}. The shop has no spend data, so this ranks by customers kept, not by return on spend.</div>
+    </div>
+  );
 }
