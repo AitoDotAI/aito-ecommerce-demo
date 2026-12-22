@@ -337,7 +337,7 @@ def health():
     release_gate.check_if_older_than(60)       # a deploy script watching a rollback sees it at once; a pinger costs a check a minute
     cached = cache.get("health")
     if cached:
-        return {**cached, "data_release": release_gate.status()}
+        return {**cached, "data_release": release_gate.status(), "snapshot_fallbacks": precompute_store.fallback_stats()}
     connected = aito.check_connectivity()
     result = {
         "status": "ok",
@@ -353,8 +353,8 @@ def health():
         "api": aito._config.api_namespace,
     }
     cache.set("health", result, ttl=60)
-    # Outside the 60 s cache: a cutover polls this to see the data arrive.
-    return {**result, "data_release": release_gate.status()}
+    # Outside the 60 s cache: a cutover polls this to see the data arrive; a saved snapshot served while Aito fails counts here at once.
+    return {**result, "data_release": release_gate.status(), "snapshot_fallbacks": precompute_store.fallback_stats()}
 
 
 @app.get("/api/schema")

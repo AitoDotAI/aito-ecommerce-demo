@@ -293,6 +293,7 @@ export interface OverviewHeadline {
 }
 
 export interface OverviewResponse {
+  snapshot_notice?: SnapshotNotice;   // set only when the saved snapshot is served because live Aito is unavailable
   kpis: OverviewKpis;
   monthly: OverviewMonth[];
   top_products: OverviewTopProduct[];
@@ -405,6 +406,7 @@ export interface ChurnDriverRow {
 }
 
 export interface RetentionResponse {
+  snapshot_notice?: SnapshotNotice;   // set only when the saved snapshot is served because live Aito is unavailable
   as_of_month: string;
   /** The last month whose three months of follow-up are in the data. */
   learned_until: string;
@@ -509,6 +511,7 @@ export interface SupplyEndOfLine {
 }
 
 export interface SupplyResponse {
+  snapshot_notice?: SnapshotNotice;   // set only when the saved snapshot is served because live Aito is unavailable
   planning_month: string;
   band_counts: { critical: number; low: number; ok: number; overstock: number };
   reorder: { skus: number; units: number; order_cost_eur: number; revenue_at_risk_eur: number };
@@ -1096,3 +1099,10 @@ export interface ProductFunnel {
   showings_support: number; ad_spend_assumed: Record<string, number>;
   last_query: { endpoint: string; body: Record<string, unknown> };
 }
+
+/** What a view says when it shows a saved snapshot because live Aito is unavailable (src/precompute_store.py `snapshot_notice`). */
+export interface SnapshotNotice {
+  saved_at: string | null;   // YYYY-MM-DD, or null when the snapshot did not record its date
+  text: string;
+}
+
