@@ -31,6 +31,7 @@ from src.aito_compat import related_value
 from src import cache
 from src.demand_evaluation import EvalSummary, evaluate_demand_months
 from src.price_bands import is_real_lift
+from src.hits_of import hits_of
 from src.demand_forecast import (
     FORECAST_MONTH, LATEST_MONTH, SEASON_BY_MONTH, forecast_units, forecast_where, last_month_units,
 )
@@ -95,7 +96,7 @@ def _fetch_sales(client: AitoClient) -> list[dict]:
     page = 5000
     while True:
         res = client.search("monthly_sales", limit=page, offset=offset)
-        hits = res.get("hits", [])
+        hits = hits_of(res, f"monthly_sales (rows from {offset})")
         if not hits:
             break
         out.extend(hits)
@@ -111,7 +112,7 @@ def _fetch_products(client: AitoClient) -> dict[str, dict]:
     page = 1000
     while True:
         res = client.search("products", limit=page, offset=offset)
-        hits = res.get("hits", [])
+        hits = hits_of(res, f"products (rows from {offset})")
         if not hits:
             break
         for p in hits:
@@ -161,7 +162,7 @@ def _seasonality(client: AitoClient) -> list[SeasonRow]:
 
     rows: list[SeasonRow] = []
     for season, res in results:
-        for hit in res.get("hits", []):
+        for hit in hits_of(res, f"the {season} relate"):
             lift = float(hit["lift"])
             if not is_real_lift(lift, hit["fs"]):
                 continue

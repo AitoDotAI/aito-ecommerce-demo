@@ -26,6 +26,7 @@ from src.aito_client import AitoClient
 from src.lookup_errors import UnknownReviewError
 from src import cache
 from src.why_processor import process_why
+from src.hits_of import hits_of
 
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -197,7 +198,7 @@ def _predict_field(
     label: str,
 ) -> PredictedField:
     res = client.predict("reviews", where=where, predict_field=predict_field, limit=5)
-    hits = res.get("hits", [])
+    hits = hits_of(res, f"_predict reviews.{predict_field}")
     if not hits:
         return PredictedField(
             field=predict_field, label=label,
