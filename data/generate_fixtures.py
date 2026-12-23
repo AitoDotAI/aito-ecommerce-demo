@@ -34,6 +34,9 @@ from data import (acquisition, catalogue_events, demand_dynamics, feedback_text,
 from data.planted_switches import stream
 
 RNG_SEED = 42
+# Customers per generation, personas included. 3,000 is the demo's dataset (byte-identical, test_generation_is_byte_stable);
+# only the Retention euro book may set more (docs/verification/retention-euro-prereg.md, option B: 4,500).
+N_CUSTOMERS = 3000
 DATA_DIR = Path(__file__).resolve().parent
 
 # ── Vocabulary (ADR 0002 §Categorical vocabularies) ─────────────────
@@ -965,6 +968,25 @@ def _name_deck(rng: random.Random, exclude: set[str]) -> list[str]:
     return deck
 
 
+_OVERFLOW: list[str] = []
+
+
+def _overflow_name(used: set[str]) -> str:
+    """A unique name once the deck (~3,800) is used up: only a generation with more customers than the deck reaches it
+    (N_CUSTOMERS above the default), so the default dataset never draws from it. Its own RNG stream (RNG_SEED + 18), built
+    on first use: first name, a middle initial, last name."""
+    if not _OVERFLOW:
+        rng = random.Random(RNG_SEED + 18)
+        deck = [f"{first} {initial}. {last}" for first in FINNISH_FIRST_NAMES for initial in "AEHJKLMPRSTV" for last in FINNISH_LAST_NAMES]
+        rng.shuffle(deck)
+        _OVERFLOW.extend(deck)
+    while _OVERFLOW:
+        name = _OVERFLOW.pop()
+        if name not in used:
+            return name
+    raise AssertionError("the overflow name deck is used up")
+
+
 def _sample_customer_traits(
     rng: random.Random,
     segment: str,
@@ -1052,6 +1074,7 @@ def gen_customers(rng: random.Random) -> list[Customer]:
     # Reserve persona names from the deck.
     persona_names = {p.name for p in PERSONAS}
     name_deck = _name_deck(profile_rng, persona_names)
+    used_names = set(persona_names)
 
     for p in PERSONAS:
         favorites = _pick_favorite_brands(
@@ -1071,8 +1094,8 @@ def gen_customers(rng: random.Random) -> list[Customer]:
             favorite_brands=favorites,
         ))
 
-    # Algorithmic crowd — 3000 - len(personas) more.
-    for i in range(len(PERSONAS) + 1, 3001):
+    # Algorithmic crowd — N_CUSTOMERS - len(personas) more.
+    for i in range(len(PERSONAS) + 1, N_CUSTOMERS + 1):
         cid = f"CUST-{i:05d}"
         segment = rng.choices(SEGMENTS, weights=[SEGMENT_WEIGHTS[s] for s in SEGMENTS])[0]
         pet_size: str | None = None
@@ -1089,7 +1112,8 @@ def gen_customers(rng: random.Random) -> list[Customer]:
         # The next draws (name pop, 4 trait samples, favorites) come
         # from the dedicated `profile_rng` so they don't perturb the
         # main `rng` state. Name comes from the pre-shuffled deck.
-        name = name_deck.pop()
+        name = name_deck.pop() if name_deck else _overflow_name(used_names)
+        used_names.add(name)
         lifestyle, health_focus, treat_affinity, brand_loyalty = _sample_customer_traits(profile_rng, segment)
         favorites = _pick_favorite_brands(profile_rng, segment, lifestyle, brand_loyalty)
         customers.append(Customer(
