@@ -3,6 +3,11 @@ revision = 3
 requires-python = ">=3.12"
 
 [[package]]
+name = "aito-why"
+version = "0.1.0"
+source = { git = "https://github.com/AitoDotAI/aito-accounting-demo?subdirectory=aito_why&rev=f2796c3cd5beee50380f82f69b8a0847ca3efa29#f2796c3cd5beee50380f82f69b8a0847ca3efa29" }
+
+[[package]]
 name = "annotated-doc"
 version = "0.0.4"
 source = { registry = "https://pypi.org/simple" }
@@ -433,6 +438,7 @@ name = "predictive-ecommerce"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "aito-why" },
     { name = "anthropic" },
     { name = "fastapi" },
     { name = "httpx" },
@@ -449,6 +455,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "aito-why", git = "https://github.com/AitoDotAI/aito-accounting-demo?subdirectory=aito_why&rev=f2796c3cd5beee50380f82f69b8a0847ca3efa29" },
     { name = "anthropic", specifier = ">=1,<2" },
     { name = "fastapi", specifier = ">=0.110,<1" },
     { name = "httpx", specifier = ">=0.27,<1" },

@@ -145,11 +145,48 @@ def drivers(client, kpi: str, segment: dict | None = None, top: int = 3) -> dict
 
 # ── forecast (churn: Aito's own scores, reused; the rest waits for aito_why.seasonal_range, one implementation) ──
 
+def _months_between(first: str, last: str) -> list[str]:
+    y, m = int(first[:4]), int(first[5:7])
+    out = []
+    while f"{y:04d}-{m:02d}" <= last:
+        out.append(f"{y:04d}-{m:02d}")
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
+def _seasonal(query: Query, kpi: str, segment: dict | None, base: dict) -> dict:
+    """Revenue, margin, orders, AOV: aito_why.seasonal_range (the /cfo method: the same month a year earlier scaled by the recent trend, the range
+    from the method's own replayed errors; one implementation, pinned in pyproject). Arithmetic, not an Aito prediction. P(next month above this
+    month) = the share of the replayed actual/forecast ratios r with (next month's point × r) above this month's value. AOV is a ratio, so a month
+    with no orders cannot count as 0: it is forecast only when every month of its history has orders."""
+    from aito_why import seasonal_range
+    points = kpi_series(query, kpi, segment)["points"]
+    series = {p["month"]: float(p["value"]) for p in points}
+    note = "Arithmetic, from the shop's own history: not an Aito prediction."
+    out = {**base, "kind": "arithmetic", "method_note": note}
+    if not series:
+        return {**out, "available": False, "reason": "No months with data in this selection."}
+    if kpi == "aov" and set(_months_between(min(series), max(series))) - set(series):
+        return {**out, "available": False, "reason": "AOV is a ratio, so it is forecast only when every month of its history has orders; this selection has months without any."}
+    last = max(series)
+    got = seasonal_range(series, last)
+    if not got["months"]:
+        return {**out, "available": False, "reason": got["reason"].capitalize() + "."}
+    ratios = got["ratios_replayed"]
+    first = got["months"][0]
+    above = sum(first["point"] * r > series[last] for r in ratios)
+    p_above = round(above / len(ratios), 3) if ratios else None
+    # the share comes from few replayed months: the count goes with it, so "1.0" is never read as certainty (9 of 9 is not a guarantee)
+    return {**out, "available": True, "method": got["method"], "last_month": last, "months": got["months"], "errors_replayed": got["errors_replayed"],
+            "p_next_above_this_month": p_above, "p_basis": f"{above} of {len(ratios)} replayed months",
+            "n": got["errors_replayed"], "enough": got["errors_replayed"] >= 6}
+
+
 FORECAST_NOT_YET = ("comes with the seasonal range (the same month a year earlier, scaled by the recent trend, with the method's own past errors), "
                     "which the accounting lane is adding to the shared aito_why package so it is implemented once")
 
 
-def forecast(client, kpi: str, segment: dict | None = None) -> dict:
+def forecast(client, kpi: str, segment: dict | None = None, query: Query | None = None) -> dict:
     """The KPI's next-period forecast. Churn: each active customer's own P(no order in the three months after their latest order) from Aito
     (churn_risk.score_active_customers, unchanged), summed by retention_service.risk_summary (unchanged) into the expected number of leavers, with a
     95 % interval from Σp(1−p) under independence. By pets (no declared pets is a value). Not built yet, and said so: by channel, and revenue,
@@ -158,7 +195,9 @@ def forecast(client, kpi: str, segment: dict | None = None) -> dict:
         raise KpiChoiceError(f"kpi {kpi!r} is not one of: {', '.join(KPIS)}")
     base = {"kpi": kpi, "segment": segment or {}}
     if kpi != "churn":
-        return {**base, "kind": "arithmetic", "available": False, "reason": f"The {kpi} forecast {FORECAST_NOT_YET}."}
+        if query is None:
+            raise ValueError("forecast of a counted KPI needs the injected query")
+        return _seasonal(query, kpi, segment, base)
     unknown = [n for n in (segment or {}) if n != "pets"]
     if unknown:
         if any(n not in SEGMENT_FIELDS for n in unknown):
