@@ -61,7 +61,21 @@ The development seed had **120** buying rows in the low band, against a minimum 
 - **Why not 5,000:** about 9,400 `customer_actions` rows sits too close to the free engine's cap, which a seed's spread could cross.
 - **Why not a lower minimum:** a ±10 % claim on fewer than 100 orders is the thin evidence the minimum exists to prevent (CPO).
 
-With B, the development seed is run again at 4,500 before the freeze, so the number the bar is set on is measured, not scaled.
+**Measured (development set, seed 3112, Actions run 51261890987, 23.12.2026; a code check, not a verdict):**
+
+| customers per seed | low / mid / high buying rows | order value relative error low / mid / high | Aito − best constant (€ regret) | agreement | ranking time |
+|---|---|---|---|---|---|
+| 3,000 (A) | **120** / 319 / 437 | +2.5 % / +1.3 % / +2.0 % | −3.52 [−3.80, −3.23] | 66.0 % | 387 s |
+| 4,500 (B) | **146** / 477 / 717 | +1.1 % / −1.8 % / +2.9 % | −3.22 [−3.47, −2.98] | 66.2 % | 720 s |
+
+- **B lifts the low band less than scaling said:** 146, not about 180. Low spenders buy less, so the band grows more slowly than the customers. B still leaves the low band within reach of the 100 minimum on a judged seed's spread.
+- **There is no room to go further** under the free engine's cap. About 200 low-band buyers would need about 6,200 customers, which is about 11,600 `customer_actions` rows.
+- So the choice for the freeze is between:
+  - **B with the 100 minimum**, accepting that a seed may come out "not judgeable" on Q2;
+  - **A or B with Q2 judged on the pooled buyers of the three judged seeds per band** (≈ 360 or ≈ 440 low-band rows), while Q1 stays per seed. This is a design change, so it must be decided before the freeze, not after a run.
+
+  Antti's call.
+- The 3,000 run reproduced the earlier development run exactly (deterministic). The 4,500 generation loaded under the engine's cap.
 
 ## 6. What this does not show
 
