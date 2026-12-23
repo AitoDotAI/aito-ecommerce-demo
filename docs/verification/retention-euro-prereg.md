@@ -55,6 +55,23 @@ The truth comes from `data/customer_actions.py`; the book reads it through `scri
 - The log is half randomised by construction (`_action_weights`). A real shop that acts only by rule gives weaker evidence (`action-recovery.md`: 48 % agreement with the rules alone).
 - One engine version, v2.12.0, through the app's default client. aito-shopify `docs/verification/v2-parity-diagnosis.md` found that v1 tables and v2 collections give different `_predict` estimates on the same data, so a pass here holds for this configuration.
 
-## 7. Development run
+## 7. Development run (a code check, not a verdict)
 
-To be filled from the development seed's run (code check only: it shows the book works end to end, not a verdict).
+GitHub Actions run 51259911813, 23.12.2026, public image v2.12.0, `--set dev`:
+- **Seed 3101** was skipped: the generator refused it ("incident line dog/dry-food/None/('Salmon',) has 2 SKUs, need 3").
+- **Seed 3112** was admitted: 3,000 customers, all ranked in 375 s.
+
+| policy | mean regret per customer (generator's truth, €) |
+|---|---|
+| Aito (Retention's pick) | 1.59 |
+| best constant in hindsight (Personalised ad) | 5.11 |
+| always email | 9.30 |
+| never act | 10.60 |
+
+- **Aito − best constant:** −3.52 [−3.80, −3.23].
+- **Agreement** with the truth's best action per customer: 66 %.
+- **Order value:** the estimate is within +1.3 % to +2.5 % of the truth in every band. The buying rows per band are high 437, mid 319 and **low 120**.
+
+Read only as a check that the book runs. Two things matter for the freeze:
+1. **The low band is near the minimum.** At 120 buyers against 100, a judged seed could fall under it and make Q2 not judgeable. That is a reason to settle the minimum now, not after.
+2. **Agreement (66 %) is lower than the exploratory 81 %,** while the regret is still a third of the best single action's. The exploratory run valued actions with Aito's own estimate; this truth does not. Agreement is reported, not judged.
