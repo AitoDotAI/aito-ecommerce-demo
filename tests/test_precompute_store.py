@@ -361,3 +361,35 @@ def test_skipping_an_old_shape_row_is_logged_with_the_view_and_the_missing_keys(
         store.get("supply")
 
     assert any("supply" in r.message and "planning_month" in r.message for r in caplog.records), caplog.text
+
+
+# ── init: a refused write is expected, an unreachable Aito is not (silent-fallback audit (b) 3, td-20261222142227862764) ──
+
+class _InitAito:
+    """A client for `init`: get_schema raises `error`; `read_only` as given."""
+
+    def __init__(self, error: AitoError, read_only: bool):
+        self._error, self.read_only = error, read_only
+        self._config = type("Cfg", (), {"api_namespace": "v1@master"})()
+
+    def get_schema(self):
+        raise self._error
+
+
+def test_init_logs_an_unreachable_aito_with_its_class_not_its_text(caplog):
+    with caplog.at_level("WARNING", logger="src.precompute_store"):
+        store.init(_InitAito(AitoError("connection refused: secret-host:443 body", status_code=None), read_only=False))
+    assert "AitoError" in caplog.text and "precompute" in caplog.text.lower()
+    assert "secret-host" not in caplog.text
+
+
+def test_init_logs_a_server_error_even_on_a_read_only_key(caplog):
+    with caplog.at_level("WARNING", logger="src.precompute_store"):
+        store.init(_InitAito(AitoError("Aito returned 500", status_code=500), read_only=True))
+    assert "500" in caplog.text
+
+
+def test_init_stays_quiet_when_a_read_only_key_is_refused(caplog):
+    with caplog.at_level("WARNING", logger="src.precompute_store"):
+        store.init(_InitAito(AitoError("Aito returned 403", status_code=403), read_only=True))
+    assert caplog.text == ""

@@ -239,10 +239,13 @@ def init(client: AitoClient) -> None:
         # A read-only client (ADR 0043) reads the snapshots; it never creates the table.
         if PRECOMPUTE_TABLE not in schema.get("schema", {}) and not client.read_only:
             client._request("PUT", f"/schema/{PRECOMPUTE_TABLE}", json=PRECOMPUTE_SCHEMA)
-    except AitoError:
-        # Read-only key (public deploy) or unreachable Aito: reads still
-        # work via the Aito table (if present) and the JSON bootstrap.
-        pass
+    except AitoError as exc:
+        # Reads still work via the Aito table (if present) and the JSON bootstrap. A read-only key (public deploy) refused
+        # with 401/403 is expected and stays quiet; anything else (unreachable, a 5xx) is not, so it is logged with the error
+        # class and status only, never the engine's text (silent-fallback audit (b) 3, td-20261222142227862764).
+        if not (client.read_only and exc.status_code in (401, 403)):
+            logger.warning("Precompute store: could not check its table in Aito (%s, status %s); serving from Aito if present, else the committed JSON.",
+                           type(exc).__name__, exc.status_code)
 
 
 # ── Low-level get / put ───────────────────────────────────────────

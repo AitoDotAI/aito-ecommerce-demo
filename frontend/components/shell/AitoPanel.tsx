@@ -164,7 +164,11 @@ function useOrderCount(wanted: boolean): number | null {
     if (!wanted) return;
     apiFetch<{ kpis: { orders: number; orders_before: number } }>("/api/overview")
       .then((o) => setOrders(o.kpis.orders + o.kpis.orders_before))
-      .catch(() => setOrders(null));
+      .catch((err: unknown) => {
+        // the count is optional, so the panel shows none; but say why (silent-fallback audit (b) 5)
+        console.warn("Aito panel: the order count could not be read", err instanceof Error ? err.message : err);
+        setOrders(null);
+      });
   }, [wanted]);
   return orders;
 }
