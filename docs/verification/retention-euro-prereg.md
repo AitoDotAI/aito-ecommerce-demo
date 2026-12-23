@@ -27,10 +27,10 @@ The truth comes from `data/customer_actions.py`; the book reads it through `scri
 - **Data.** The PetNord fixtures, `data/generate_fixtures.py` at the commit of the judged run, with `RNG_SEED` set per seed, the same way `scripts/planted_effects.py` does it. Only `customers`, `customer_actions` and `action_contexts` are loaded: about 3,000, 5,700 and 3,000 rows, under the free engine's cap.
 - **Engine.** The public image `ghcr.io/aitohq/aito:v2.12.0` (the shared instance's version) as a GitHub Actions service container on the runner's loopback, auth off. It is read through the app's default client (`AITO_USE_V2` unset, so `/api/v2`, env `master`), with the schemas exactly as `src/schema.py` defines them and `src/data_loader.py` loads them, as the deployed demo reads them. Workflow: `.github/workflows/retention-euro-book.yml`. No laptop engine, no shared instance.
 - **Population.** Every customer in `action_contexts`, not a sample.
-- **Seeds.**
-  - Development (code check only, never judged): **3101**.
-  - **Judged: 3102, 3106 and 3107.**
-  - None of these appear in either repository before this file (checked 23.12.2026; 3103 and 3104 were passed over because the numbers occur in a data file and a count).
+- **Seeds: an ordered candidate list per set, fixed here.** The generator refuses some seeds by its own assertions. The development run found one: seed 3101 failed `data/incidents.py` with "incident line dog/dry-food/None/('Salmon',) has 2 SKUs, need 3". So each set takes the FIRST candidates, in this order, that the generator accepts, and records every refused seed with its reason (`admit_seeds`). Any other error stops the run, and too few admissible seeds is a failure, never a smaller sample.
+  - **Development** (code check only, never judged): the first of **3101, 3112, 3113**.
+  - **Judged:** the first three of **3102, 3106, 3107, 3108, 3109**.
+  - None of these occur in either repository before this file (checked 23.12.2026). 3103, 3104, 3110 and 3111 were passed over because the numbers occur in a data file, a count, a results file and an image.
 
 ## 4. Measures
 
@@ -45,7 +45,7 @@ The truth comes from `data/customer_actions.py`; the book reads it through `scri
 ## 5. Bars (PROPOSED, pending the freeze)
 
 - **Q1 passes** when the upper end of the interval of mean regret(Aito) − mean regret(best constant) is **below 0 on all three judged seeds**.
-- **Q2 passes** when |relative error| ≤ **0.10** for **every band on every judged seed**.
+- **Q2 passes** when |relative error| ≤ **0.10** for **every band on every judged seed**, and every one of those bands has at least **100 buying rows** (`MIN_BAND_BUYERS`, CPO review). A band below the minimum is reported as thin and makes Q2 **not judgeable** on that seed: that is not a pass. Each band's count is reported.
 - **Euros on the panel (Antti's call):** the book can say yes only when Q1 and Q2 both pass. A pass makes the euro net and the "Best:" pick ELIGIBLE to return; it does not return them. A Q1 miss keeps the panel as it is (chances and points over no action). A Q2 miss alone means the euros may only be shown with the band's measured error.
 - A miss is reported as a miss. The bars do not move after a judged run; a changed bar needs fresh seeds.
 

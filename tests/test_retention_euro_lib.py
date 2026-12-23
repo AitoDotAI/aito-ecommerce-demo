@@ -67,8 +67,9 @@ def test_paired_interval_is_reproducible_and_brackets_the_mean():
 
 def test_band_value_errors_compare_the_estimate_with_the_buyers_true_mean_per_band():
     buyers = [("low", 20.0), ("low", 30.0), ("high", 100.0)]
-    errs = band_value_errors({"low": 27.5, "high": 90.0}, buyers)
-    assert errs["low"] == {"estimate": 27.5, "truth": 25.0, "relative_error": pytest.approx(0.10), "n": 2}
+    errs = band_value_errors({"low": 27.5, "high": 90.0}, buyers, min_buyers=2)
+    assert errs["low"] == {"estimate": 27.5, "truth": 25.0, "relative_error": pytest.approx(0.10), "n": 2, "judged": True}
+    assert errs["high"]["judged"] is False                  # 1 buyer < the minimum: reported, not judged
     assert errs["high"]["relative_error"] == pytest.approx(-0.10)
 
 
@@ -88,7 +89,7 @@ def test_the_book_refuses_a_non_loopback_engine(monkeypatch):
     from scripts import retention_euro_book as book
     monkeypatch.setenv("AITO_API_URL", "https://shared.aito.ai/db/x")
     with pytest.raises(SystemExit):
-        book.check_guards([3101])
+        book.check_guards("dev")
 
 
 def test_the_book_refuses_a_judged_seed_until_the_prereg_is_frozen(monkeypatch, tmp_path):
@@ -97,15 +98,60 @@ def test_the_book_refuses_a_judged_seed_until_the_prereg_is_frozen(monkeypatch, 
     draft = tmp_path / "prereg.md"
     draft.write_text("Status: DRAFT, pending\n")
     monkeypatch.setattr(book, "PREREG", draft)
-    book.check_guards([3101])                      # the development seed runs on a draft
+    book.check_guards("dev")                       # the development set runs on a draft
     with pytest.raises(SystemExit):
-        book.check_guards([3102])
+        book.check_guards("judged")
     draft.write_text("Status: FROZEN (2026-12-xx)\n")
-    book.check_guards([3102])
+    book.check_guards("judged")
 
 
-def test_the_book_refuses_a_seed_the_prereg_does_not_name(monkeypatch):
+def test_the_book_runs_only_the_declared_sets_and_their_declared_seeds(monkeypatch):
     from scripts import retention_euro_book as book
     monkeypatch.setenv("AITO_API_URL", "http://127.0.0.1:19851")
     with pytest.raises(SystemExit):
-        book.check_guards([42])
+        book.check_guards("42")
+    assert book.SETS["dev"] == ([3101, 3112, 3113], 1)
+    assert book.SETS["judged"] == ([3102, 3106, 3107, 3108, 3109], 3)
+    prereg = book.PREREG.read_text(encoding="utf-8")
+    for seed in book.SETS["dev"][0] + book.SETS["judged"][0]:
+        assert str(seed) in prereg, f"seed {seed} is not named in the prereg"
+
+
+# ── seed admission: the generator refuses some seeds by its own assertions (3101: an incident line with 2 SKUs) ──
+
+def test_admit_seeds_takes_the_first_that_generate_in_the_declared_order_and_records_the_rest():
+    from scripts.retention_euro_lib import admit_seeds
+
+    def generate(seed):
+        if seed in (2, 4):
+            raise AssertionError(f"incident line x has 2 SKUs, need 3 ({seed})")
+        return f"data-{seed}"
+
+    admitted, skipped = admit_seeds([1, 2, 3, 4, 5, 6], want=3, generate=generate)
+    assert admitted == [(1, "data-1"), (3, "data-3"), (5, "data-5")]
+    assert [s for s, _ in skipped] == [2, 4]
+    assert "2 SKUs" in skipped[0][1]
+
+
+def test_admit_seeds_fails_loudly_when_the_list_runs_out():
+    from scripts.retention_euro_lib import admit_seeds
+    with pytest.raises(RuntimeError, match="only 1 of 2"):
+        admit_seeds([1, 2], want=2, generate=lambda s: (_ for _ in ()).throw(AssertionError("no")) if s == 2 else s)
+
+
+def test_admit_seeds_does_not_swallow_a_non_assertion_error():
+    from scripts.retention_euro_lib import admit_seeds
+    with pytest.raises(ValueError):
+        admit_seeds([1], want=1, generate=lambda s: (_ for _ in ()).throw(ValueError("a bug, not a refused seed")))
+
+
+def test_generate_maps_a_refused_seed_to_assertion_error_and_anything_else_to_runtime_error(monkeypatch):
+    from scripts import retention_euro_book as book
+    monkeypatch.setattr(book, "_GENERATE", "import sys\nassert False, 'incident line x has 2 SKUs, need 3'\n")
+    with pytest.raises(AssertionError, match="2 SKUs"):
+        book.generate(1)
+    monkeypatch.setattr(book, "_GENERATE", "raise ValueError('a bug')\n")
+    with pytest.raises(RuntimeError, match="a bug"):
+        book.generate(1)
+    monkeypatch.setattr(book, "_GENERATE", "import sys, pathlib; (pathlib.Path(sys.argv[2]) / 'ok.json').write_text('[]')\n")
+    assert (book.generate(5) / "ok.json").exists()

@@ -3,9 +3,10 @@ generator's planted best action, and is the order-value estimate right per spend
 
 Design, seeds and bars: docs/verification/retention-euro-prereg.md. Pure parts: scripts/retention_euro_lib.py.
 
-    AITO_API_URL=http://127.0.0.1:19851 AITO_API_KEY=local PYTHONPATH=. python scripts/retention_euro_book.py --seeds 3101 --out dev.json
+    AITO_API_URL=http://127.0.0.1:19851 AITO_API_KEY=local PYTHONPATH=. python scripts/retention_euro_book.py --set dev --out dev.json
 
-Per seed: generate the PetNord fixtures with that seed into a temp dir (as scripts/planted_effects.py does), load ONLY
+Seeds come from the prereg's declared, ordered candidate lists (`SETS`): the first ones the generator accepts by its own
+assertions are used, the refused ones are recorded (`admit_seeds`). Per seed: generate the PetNord fixtures with that seed into a temp dir (as scripts/planted_effects.py does), load ONLY
 customers, customer_actions and action_contexts into the engine (deleting those three first), rank every customer of
 action_contexts as Retention does (`src.retention_actions.ranked_actions_for`), and score it against the generator's truth.
 
@@ -22,14 +23,14 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import time
 from pathlib import Path
 
-import data.generate_fixtures as generator
 from scripts.retention_euro_lib import (
-    band_value_errors, best_constant_action, paired_interval, policy_regrets, true_net, true_order_value,
+    admit_seeds, band_value_errors, best_constant_action, paired_interval, policy_regrets, true_net, true_order_value,
 )
 from src import data_loader
 from src.aito_client import AitoClient
@@ -37,8 +38,8 @@ from src.config import load_config
 from src.retention_actions import _order_values, candidates_for, ranked_actions_for
 
 PREREG = Path(__file__).resolve().parent.parent / "docs" / "verification" / "retention-euro-prereg.md"
-DEV_SEEDS = {3101}
-JUDGED_SEEDS = {3102, 3106, 3107}
+# (ordered candidates, how many to admit); the prereg names every one of them (section 3)
+SETS = {"dev": ([3101, 3112, 3113], 1), "judged": ([3102, 3106, 3107, 3108, 3109], 3)}
 TABLES = ["customers", "customer_actions", "action_contexts"]
 LOOPBACK = re.compile(r"^http://(127\.0\.0\.1|localhost|\[::1\]):\d+(/.*)?$")
 
@@ -48,23 +49,37 @@ def _refuse(msg: str) -> None:
     sys.exit(2)
 
 
-def check_guards(seeds: list[int]) -> None:
+def check_guards(which: str) -> None:
     url = os.environ.get("AITO_API_URL", "")
     if not LOOPBACK.match(url):
         _refuse(f"AITO_API_URL {url or '(unset)'} is not a loopback URL; this book deletes and reloads three tables")
-    unknown = [s for s in seeds if s not in DEV_SEEDS | JUDGED_SEEDS]
-    if unknown:
-        _refuse(f"seeds {unknown} are neither the development seed nor a judged seed of the prereg")
-    judged = [s for s in seeds if s in JUDGED_SEEDS]
-    if judged and "Status: FROZEN" not in PREREG.read_text(encoding="utf-8"):
-        _refuse(f"judged seeds {judged} need the prereg frozen first ({PREREG.name} does not say 'Status: FROZEN')")
+    if which not in SETS:
+        _refuse(f"--set {which!r}: the prereg declares only {sorted(SETS)}")
+    if which == "judged" and "Status: FROZEN" not in PREREG.read_text(encoding="utf-8"):
+        _refuse(f"the judged seeds need the prereg frozen first ({PREREG.name} does not say 'Status: FROZEN')")
+
+
+# Each seed is generated in its OWN process (scripts/planted_effects.py forks per seed too): the generator keeps module
+# state, so a second main() in one process is not a clean generation of the second seed.
+_GENERATE = (
+    "import sys, contextlib, io; from pathlib import Path; import data.generate_fixtures as g\n"
+    "g.RNG_SEED, g.DATA_DIR = int(sys.argv[1]), Path(sys.argv[2])\n"
+    "with contextlib.redirect_stdout(io.StringIO()): g.main()\n"
+)
 
 
 def generate(seed: int) -> Path:
+    """The seed's fixtures in a temp dir. The generator refusing the seed by its own assertion is an AssertionError here
+    (admit_seeds skips it); any other failure is a RuntimeError (a bug, which stops the run)."""
     out = Path(tempfile.mkdtemp(prefix=f"retention-euro-{seed}-"))
-    generator.RNG_SEED, generator.DATA_DIR = seed, out
-    with contextlib.redirect_stdout(io.StringIO()):
-        generator.main()
+    proc = subprocess.run([sys.executable, "-c", _GENERATE, str(seed), str(out)], capture_output=True, text=True,
+                          cwd=Path(__file__).resolve().parent.parent)
+    if proc.returncode != 0:
+        shutil.rmtree(out, ignore_errors=True)
+        last = (proc.stderr.strip().splitlines() or ["(no output)"])[-1]
+        if last.startswith("AssertionError"):
+            raise AssertionError(last)
+        raise RuntimeError(f"generating seed {seed} failed: {last}")
     return out
 
 
@@ -74,9 +89,8 @@ def load(out: Path) -> None:
         data_loader.run(reset=True, tables=TABLES)
 
 
-def score_seed(seed: int, client: AitoClient) -> dict:
+def score_seed(seed: int, out: Path, client: AitoClient) -> dict:
     t0 = time.time()
-    out = generate(seed)
     try:
         load(out)
         read = lambda name: json.loads((out / f"{name}.json").read_text(encoding="utf-8"))  # noqa: E731
@@ -124,14 +138,17 @@ def score_seed(seed: int, client: AitoClient) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--seeds", required=True, help="comma-separated")
+    ap.add_argument("--set", required=True, choices=sorted(SETS), help="the prereg's declared seed set")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
-    seeds = [int(s) for s in args.seeds.split(",")]
-    check_guards(seeds)
+    check_guards(args.set)
+    candidates, want = SETS[args.set]
+    admitted, skipped = admit_seeds(candidates, want=want, generate=generate)
+    for seed, why in skipped:
+        print(f"seed {seed} skipped: the generator refused it ({why})")
     client = AitoClient(load_config())
-    results = [score_seed(s, client) for s in seeds]
-    Path(args.out).write_text(json.dumps({"engine_image": os.environ.get("ENGINE_IMAGE"), "results": results}, indent=1) + "\n", encoding="utf-8")
+    results = [score_seed(seed, out, client) for seed, out in admitted]
+    Path(args.out).write_text(json.dumps({"engine_image": os.environ.get("ENGINE_IMAGE"), "set": args.set, "skipped": skipped, "results": results}, indent=1) + "\n", encoding="utf-8")
     for r in results:
         q1 = r["q1"]
         print(f"seed {r['seed']}: {r['customers']} customers; mean regret EUR {json.dumps({k: round(v, 3) for k, v in q1['mean_regret_eur'].items()})}; "
@@ -139,7 +156,7 @@ def main() -> None:
         for b, d in q1["aito_minus"].items():
             print(f"  aito − {b}: {d['mean']:+.3f} [{d['low']:+.3f}, {d['high']:+.3f}]")
         for band, e in r["q2"].items():
-            print(f"  order value {band}: estimate {e['estimate']:.2f}, truth {e['truth']:.2f}, relative error {e['relative_error']:+.3f} (n={e['n']})")
+            print(f"  order value {band}: estimate {e['estimate']:.2f}, truth {e['truth']:.2f}, relative error {e['relative_error']:+.3f} (n={e['n']}{'' if e['judged'] else ', THIN: not judged'})")
         print(f"  seconds {r['seconds']}")
 
 

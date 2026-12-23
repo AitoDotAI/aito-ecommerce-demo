@@ -81,7 +81,11 @@ def paired_interval(a: dict[str, float], b: dict[str, float], *, resamples: int 
     return sum(d) / n, means[int(0.025 * resamples)], means[int(0.975 * resamples) - 1]
 
 
-def band_value_errors(estimates: dict[str, float], buyers: list[tuple[str, float]]) -> dict[str, dict]:
+# Q2 is judged on a band only with at least this many buying rows (CPO review of #237): ±10 % on a thin band says little
+MIN_BAND_BUYERS = 100
+
+
+def band_value_errors(estimates: dict[str, float], buyers: list[tuple[str, float]], *, min_buyers: int = MIN_BAND_BUYERS) -> dict[str, dict]:
     """Per spend band: the app's `_estimate` of a buyer's order value against the mean true order value of the buyers
     in that band (rows of customer_actions with purchased_30d, each with its customer's true order value)."""
     by_band: dict[str, list[float]] = {}
@@ -92,5 +96,24 @@ def band_value_errors(estimates: dict[str, float], buyers: list[tuple[str, float
         if band not in estimates:
             raise KeyError(f"no estimate for spend band {band}")
         truth = sum(values) / len(values)
-        out[band] = {"estimate": estimates[band], "truth": round(truth, 4), "relative_error": (estimates[band] - truth) / truth, "n": len(values)}
+        out[band] = {"estimate": estimates[band], "truth": round(truth, 4), "relative_error": (estimates[band] - truth) / truth,
+                     "n": len(values), "judged": len(values) >= min_buyers}
     return out
+
+
+def admit_seeds(candidates: list[int], *, want: int, generate) -> tuple[list[tuple[int, object]], list[tuple[int, str]]]:
+    """The prereg's seed rule: take the first `want` candidates, in the declared order, that the generator accepts. A seed
+    it refuses by its OWN assertions (an AssertionError, e.g. an incident line with too few SKUs) is skipped and recorded;
+    any other error is a bug and propagates. Too few admissible candidates is a loud failure, never a smaller sample."""
+    admitted: list[tuple[int, object]] = []
+    skipped: list[tuple[int, str]] = []
+    for seed in candidates:
+        if len(admitted) == want:
+            break
+        try:
+            admitted.append((seed, generate(seed)))
+        except AssertionError as exc:
+            skipped.append((seed, str(exc)))
+    if len(admitted) < want:
+        raise RuntimeError(f"only {len(admitted)} of {want} seeds generate from {candidates}; skipped {skipped}")
+    return admitted, skipped
