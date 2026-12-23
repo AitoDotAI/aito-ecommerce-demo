@@ -17,6 +17,25 @@ Ticket td-20261123174836579935 (CPO review of aito-shopify #276, 23.11.2026). Th
 
 This file fixes the design before any judged number exists. An exploratory run was made on 2026-10-29 (`action-recovery.md`: one seed, 300 customers, Aito's top action was the generator's best for 81 %). It was not pre-registered, and its "truth" valued each action with Aito's own order-value estimate. This book removes both weaknesses.
 
+## Amendment 1: the judged candidate list is extended (DRAFT, pending Antti's yes)
+
+**Why.** The first judged run (main e56d184, Actions run 51269624660, 23.12.2026, 4,500 customers) stopped before any ranking. The generator refused 3 of the 5 judged candidates by one and the same assertion in `data/incidents.py`:
+- 3107: "incident line dog/dry-food/None/('Salmon',) has 2 SKUs, need 3"
+- 3108: the same, 2 SKUs
+- 3109: the same, 1 SKU
+
+Only 3102 and 3106 generated. The frozen rule makes too few admissible seeds a loud failure, so the run stopped.
+
+**No judged number exists.** Seed admission runs before ranking, so no seed was scored: there is no Q1 or Q2 value for 3102 or 3106, and nobody has seen a judged outcome.
+
+**The generator's limit.** Across every seed tried, **3 of 7** generate (3112, 3102, 3106 out of 3101, 3112, 3102, 3106, 3107, 3108, 3109). Every refusal is the same single assertion: the planted Salmon dry-food incident needs a line of at least 3 SKUs, and the seed's catalogue does not always draw one. Making the incident planner choose a line the catalogue can carry is a generator change of its own, tracked separately; it is not part of this book.
+
+**The change.** The judged candidate list gets fresh seeds appended, in this order: **3114, 3117, 3118, 3119, 3120, 3122, 3123**. They were checked unused in both repositories on 23.12.2026; 3115, 3116 and 3121 occur elsewhere and were passed over. The rule is unchanged: the first three candidates the generator accepts, in order, with every refusal recorded. So 3102 and 3106 stay the first two judged seeds, and the third is the first admissible new one. At the observed 3-in-7 rate, P(at least one more admissible) ≈ 1 − (4/7)⁷ ≈ 98 %.
+
+**Why this does not bias the result.** Admission depends only on the generated catalogue, before any ranking or estimate exists. Nothing else in the freeze changes: the bars, 4,500 customers, Q2 pooled, the engine, the truth.
+
+**Status: DRAFT.** It becomes part of the frozen design only when Antti accepts it. Until this file says "Amendment 1: ACCEPTED", the extended list is not on main, and judged runs dispatch only from main.
+
 ## 1. Questions
 
 - **Q1 (the ranking).** Ranking a customer's candidate actions by Aito's expected euros, exactly as Retention does (`src.retention_actions.ranked_actions_for`), picks an action. Is that pick worth more, by the generator's own truth, than the best single action a shop could apply to everyone?
