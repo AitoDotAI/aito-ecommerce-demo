@@ -30,7 +30,7 @@ import time
 from pathlib import Path
 
 from scripts.retention_euro_lib import (
-    admit_seeds, band_value_errors, best_constant_action, paired_interval, policy_regrets, true_net, true_order_value,
+    admit_seeds, band_value_errors, pooled_band_errors, best_constant_action, paired_interval, policy_regrets, true_net, true_order_value,
 )
 from src import data_loader
 from src.aito_client import AitoClient
@@ -63,16 +63,22 @@ def check_guards(which: str) -> None:
 # state, so a second main() in one process is not a clean generation of the second seed.
 _GENERATE = (
     "import sys, contextlib, io; from pathlib import Path; import data.generate_fixtures as g\n"
-    "g.RNG_SEED, g.DATA_DIR = int(sys.argv[1]), Path(sys.argv[2])\n"
+    "g.RNG_SEED, g.DATA_DIR, g.N_CUSTOMERS = int(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3])\n"
     "with contextlib.redirect_stdout(io.StringIO()): g.main()\n"
 )
 
 
-def generate(seed: int) -> Path:
+# The prereg's options for customers per seed (section 5a): 3,000 (A, the demo's) or 4,500 (B)
+CUSTOMER_OPTIONS = (3000, 4500)
+
+
+def generate(seed: int, customers: int = 3000) -> Path:
     """The seed's fixtures in a temp dir. The generator refusing the seed by its own assertion is an AssertionError here
     (admit_seeds skips it); any other failure is a RuntimeError (a bug, which stops the run)."""
     out = Path(tempfile.mkdtemp(prefix=f"retention-euro-{seed}-"))
-    proc = subprocess.run([sys.executable, "-c", _GENERATE, str(seed), str(out)], capture_output=True, text=True,
+    if customers not in CUSTOMER_OPTIONS:
+        raise ValueError(f"customers {customers}: the prereg allows only {CUSTOMER_OPTIONS}")
+    proc = subprocess.run([sys.executable, "-c", _GENERATE, str(seed), str(out), str(customers)], capture_output=True, text=True,
                           cwd=Path(__file__).resolve().parent.parent)
     if proc.returncode != 0:
         shutil.rmtree(out, ignore_errors=True)
@@ -139,16 +145,19 @@ def score_seed(seed: int, out: Path, client: AitoClient) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", required=True, choices=sorted(SETS), help="the prereg's declared seed set")
+    ap.add_argument("--customers", type=int, default=3000, choices=CUSTOMER_OPTIONS, help="customers per seed (prereg 5a)")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     check_guards(args.set)
     candidates, want = SETS[args.set]
-    admitted, skipped = admit_seeds(candidates, want=want, generate=generate)
+    admitted, skipped = admit_seeds(candidates, want=want, generate=lambda seed: generate(seed, args.customers))
     for seed, why in skipped:
         print(f"seed {seed} skipped: the generator refused it ({why})")
     client = AitoClient(load_config())
     results = [score_seed(seed, out, client) for seed, out in admitted]
-    Path(args.out).write_text(json.dumps({"engine_image": os.environ.get("ENGINE_IMAGE"), "set": args.set, "skipped": skipped, "results": results}, indent=1) + "\n", encoding="utf-8")
+    # Q2 pooled per band over the set's seeds (prereg 5a option 2): ONE test per band, judged on the pooled point
+    pooled = pooled_band_errors([r["q2"] for r in results]) if len(results) > 1 else None
+    Path(args.out).write_text(json.dumps({"engine_image": os.environ.get("ENGINE_IMAGE"), "set": args.set, "customers_per_seed": args.customers, "skipped": skipped, "results": results, "q2_pooled": pooled}, indent=1) + "\n", encoding="utf-8")
     for r in results:
         q1 = r["q1"]
         print(f"seed {r['seed']}: {r['customers']} customers; mean regret EUR {json.dumps({k: round(v, 3) for k, v in q1['mean_regret_eur'].items()})}; "
@@ -158,6 +167,8 @@ def main() -> None:
         for band, e in r["q2"].items():
             print(f"  order value {band}: estimate {e['estimate']:.2f}, truth {e['truth']:.2f}, relative error {e['relative_error']:+.3f} (n={e['n']}{'' if e['judged'] else ', THIN: not judged'})")
         print(f"  seconds {r['seconds']}")
+    for band, e in (pooled or {}).items():
+        print(f"Q2 pooled, {band}: relative error {e['relative_error']:+.3f} over n={e['n']} buying rows; per seed {', '.join(f'{x:+.3f}' for x in e['per_seed'])}")
 
 
 if __name__ == "__main__":
