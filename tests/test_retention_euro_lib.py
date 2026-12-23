@@ -157,3 +157,25 @@ def test_generate_maps_a_refused_seed_to_assertion_error_and_anything_else_to_ru
     assert (book.generate(5, 4500) / "ok.json").read_text() == "4500"
     with pytest.raises(ValueError, match="only"):
         book.generate(5, 5000)
+
+
+# ── Q2 pooled over the judged seeds (prereg 5a option 2): one test per band, judged on the pooled point ──
+
+def test_pooled_band_errors_weigh_each_seed_by_its_buyers():
+    from scripts.retention_euro_lib import pooled_band_errors
+    per_seed = [
+        {"low": {"estimate": 33.0, "truth": 30.0, "n": 100}, "mid": {"estimate": 50.0, "truth": 50.0, "n": 300}},
+        {"low": {"estimate": 27.0, "truth": 30.0, "n": 300}, "mid": {"estimate": 55.0, "truth": 50.0, "n": 300}},
+    ]
+    pooled = pooled_band_errors(per_seed)
+    # low: (100·33 + 300·27) / (100·30 + 300·30) − 1 = 11400 / 12000 − 1 = −0.05
+    assert pooled["low"]["relative_error"] == pytest.approx(-0.05)
+    assert pooled["low"]["n"] == 400 and pooled["low"]["per_seed"] == [pytest.approx(0.10), pytest.approx(-0.10)]
+    assert pooled["mid"]["relative_error"] == pytest.approx(0.05)
+
+
+def test_pooled_band_errors_refuse_a_band_missing_on_a_seed():
+    from scripts.retention_euro_lib import pooled_band_errors
+    with pytest.raises(KeyError, match="mid"):
+        pooled_band_errors([{"low": {"estimate": 1.0, "truth": 1.0, "n": 1}, "mid": {"estimate": 1.0, "truth": 1.0, "n": 1}},
+                            {"low": {"estimate": 1.0, "truth": 1.0, "n": 1}}])

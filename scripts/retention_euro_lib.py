@@ -117,3 +117,22 @@ def admit_seeds(candidates: list[int], *, want: int, generate) -> tuple[list[tup
     if len(admitted) < want:
         raise RuntimeError(f"only {len(admitted)} of {want} seeds generate from {candidates}; skipped {skipped}")
     return admitted, skipped
+
+
+def pooled_band_errors(per_seed: list[dict[str, dict]]) -> dict[str, dict]:
+    """Q2 pooled over the judged seeds (prereg 5a, option 2): per band, ONE relative error, from each seed's estimate and
+    truth weighted by that seed's buying rows: Σ n·estimate / Σ n·truth − 1. Every seed must report every band. Judged on
+    this point (the truth is each buyer's EXPECTED order value, not a draw); the per-seed errors are reported beside it."""
+    bands = set().union(*(s.keys() for s in per_seed))
+    out = {}
+    for band in sorted(bands):
+        rows = []
+        for i, seed in enumerate(per_seed):
+            if band not in seed:
+                raise KeyError(f"band {band} is missing on judged seed #{i + 1}")
+            rows.append(seed[band])
+        n = sum(r["n"] for r in rows)
+        est = sum(r["n"] * r["estimate"] for r in rows)
+        tru = sum(r["n"] * r["truth"] for r in rows)
+        out[band] = {"relative_error": est / tru - 1, "n": n, "per_seed": [r["estimate"] / r["truth"] - 1 for r in rows]}
+    return out

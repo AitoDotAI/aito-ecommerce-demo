@@ -74,7 +74,11 @@ The development seed had **120** buying rows in the low band, against a minimum 
   - **B with the 100 minimum**, accepting that a seed may come out "not judgeable" on Q2;
   - **A or B with Q2 judged on the pooled buyers of the three judged seeds per band** (≈ 360 or ≈ 440 low-band rows), while Q1 stays per seed. This is a design change, so it must be decided before the freeze, not after a run.
 
-  Antti's call.
+  Antti's call. **Recommended (CPO and shopify-a): option 2 at 4,500.**
+- **If option 2 is chosen, what Q2 then means:**
+  - **One test per band, not three.** There is a single pooled number per band: Σ n·estimate / Σ n·truth − 1 over the three judged seeds, each seed weighted by its buying rows (`pooled_band_errors`). Q1 stays one test per seed.
+  - **Judged on the pooled POINT, not an interval:** |pooled relative error| ≤ 0.10 for each band, with at least 100 pooled buying rows. The truth is each buyer's EXPECTED order value from the generator, not a noisy draw, so an interval would only reflect which customers happened to buy, not uncertainty in the truth.
+  - **The per-seed errors are reported beside it.** A seed outside ±10 % is visible, though it does not by itself fail the pooled test.
 - The 3,000 run reproduced the earlier development run exactly (deterministic). The 4,500 generation loaded under the engine's cap.
 
 ## 6. What this does not show

@@ -30,7 +30,7 @@ import time
 from pathlib import Path
 
 from scripts.retention_euro_lib import (
-    admit_seeds, band_value_errors, best_constant_action, paired_interval, policy_regrets, true_net, true_order_value,
+    admit_seeds, band_value_errors, pooled_band_errors, best_constant_action, paired_interval, policy_regrets, true_net, true_order_value,
 )
 from src import data_loader
 from src.aito_client import AitoClient
@@ -155,7 +155,9 @@ def main() -> None:
         print(f"seed {seed} skipped: the generator refused it ({why})")
     client = AitoClient(load_config())
     results = [score_seed(seed, out, client) for seed, out in admitted]
-    Path(args.out).write_text(json.dumps({"engine_image": os.environ.get("ENGINE_IMAGE"), "set": args.set, "customers_per_seed": args.customers, "skipped": skipped, "results": results}, indent=1) + "\n", encoding="utf-8")
+    # Q2 pooled per band over the set's seeds (prereg 5a option 2): ONE test per band, judged on the pooled point
+    pooled = pooled_band_errors([r["q2"] for r in results]) if len(results) > 1 else None
+    Path(args.out).write_text(json.dumps({"engine_image": os.environ.get("ENGINE_IMAGE"), "set": args.set, "customers_per_seed": args.customers, "skipped": skipped, "results": results, "q2_pooled": pooled}, indent=1) + "\n", encoding="utf-8")
     for r in results:
         q1 = r["q1"]
         print(f"seed {r['seed']}: {r['customers']} customers; mean regret EUR {json.dumps({k: round(v, 3) for k, v in q1['mean_regret_eur'].items()})}; "
@@ -165,6 +167,8 @@ def main() -> None:
         for band, e in r["q2"].items():
             print(f"  order value {band}: estimate {e['estimate']:.2f}, truth {e['truth']:.2f}, relative error {e['relative_error']:+.3f} (n={e['n']}{'' if e['judged'] else ', THIN: not judged'})")
         print(f"  seconds {r['seconds']}")
+    for band, e in (pooled or {}).items():
+        print(f"Q2 pooled, {band}: relative error {e['relative_error']:+.3f} over n={e['n']} buying rows; per seed {', '.join(f'{x:+.3f}' for x in e['per_seed'])}")
 
 
 if __name__ == "__main__":
