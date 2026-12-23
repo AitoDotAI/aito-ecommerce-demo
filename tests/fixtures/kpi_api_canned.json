@@ -398,8 +398,9 @@
     "kpi": "revenue",
     "segment": {},
     "kind": "arithmetic",
+    "method_note": "Arithmetic, from the shop's own history: not an Aito prediction.",
     "available": false,
-    "reason": "The revenue forecast comes with the seasonal range (the same month a year earlier, scaled by the recent trend, with the method's own past errors), which the accounting lane is adding to the shared aito_why package so it is implemented once."
+    "reason": "Needs at least a year and a quarter of history."
    }
   }
  ]

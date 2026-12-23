@@ -69,6 +69,6 @@ def make_router(query_factory: Callable[[], ka.Query], page: int = ka.PAGE, clie
     def forecast(kpi: str = "", segment: str | None = None):
         if client_factory is None:
             return _error(503, "read", "the forecast needs the app's Aito client, which this server was not given")
-        return _answer(lambda: ka.forecast(client_factory(), kpi, _segment(segment)))
+        return _answer(lambda: ka.forecast(client_factory(), kpi, _segment(segment), query=query_factory()))
 
     return router
