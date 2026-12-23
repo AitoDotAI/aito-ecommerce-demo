@@ -16,6 +16,7 @@ A segment is a property of the CUSTOMER: channel (first_source) or pets (the hou
 
 from __future__ import annotations
 
+import math
 from collections import defaultdict
 from typing import Callable
 
@@ -140,3 +141,40 @@ def drivers(client, kpi: str, segment: dict | None = None, top: int = 3) -> dict
              "n": d.customers, "enough": d.customers >= MIN_ROWS} for d in found.drivers[:top]]
     return {**base, "available": True, "drivers": rows, "fields_without_effect": found.fields_without_effect,
             "evidence": "Aito _relate of churned customers to each profile field (lift = the value's churn rate / the shop's), and churn counted per tenure band"}
+
+
+# ── forecast (churn: Aito's own scores, reused; the rest waits for aito_why.seasonal_range, one implementation) ──
+
+FORECAST_NOT_YET = ("comes with the seasonal range (the same month a year earlier, scaled by the recent trend, with the method's own past errors), "
+                    "which the accounting lane is adding to the shared aito_why package so it is implemented once")
+
+
+def forecast(client, kpi: str, segment: dict | None = None) -> dict:
+    """The KPI's next-period forecast. Churn: each active customer's own P(no order in the three months after their latest order) from Aito
+    (churn_risk.score_active_customers, unchanged), summed by retention_service.risk_summary (unchanged) into the expected number of leavers, with a
+    95 % interval from Σp(1−p) under independence. By pets (no declared pets is a value). Not built yet, and said so: by channel, and revenue,
+    margin, orders and AOV (see FORECAST_NOT_YET)."""
+    if kpi not in KPIS:
+        raise KpiChoiceError(f"kpi {kpi!r} is not one of: {', '.join(KPIS)}")
+    base = {"kpi": kpi, "segment": segment or {}}
+    if kpi != "churn":
+        return {**base, "kind": "arithmetic", "available": False, "reason": f"The {kpi} forecast {FORECAST_NOT_YET}."}
+    unknown = [n for n in (segment or {}) if n != "pets"]
+    if unknown:
+        if any(n not in SEGMENT_FIELDS for n in unknown):
+            raise KpiChoiceError(f"segment {unknown[0]!r} is not one of: {', '.join(SEGMENT_FIELDS)}")
+        return {**base, "kind": "aito", "available": False, "reason": "The churn forecast by channel is not built yet; by pets it is."}
+    from src import churn_risk
+    from src.retention_service import risk_summary
+    scored = churn_risk.score_active_customers(client)
+    want = (segment or {}).get("pets")
+    ps = [s.risk_p for s in scored if want is None or (s.pets if s.pets not in (None, "") else MISSING_VALUE["pets"]) == want]
+    summary = risk_summary(ps)
+    n, expected = len(ps), sum(ps)
+    se = math.sqrt(sum(p * (1 - p) for p in ps))
+    return {**base, "kind": "aito", "available": True, "horizon": "the next three months",
+            "active_customers": n, "expected_to_leave": round(expected, 1), "likely_to_leave": summary["likely_to_leave"],
+            "interval": [round(max(0.0, expected - 1.96 * se), 1), round(min(float(n), expected + 1.96 * se), 1)],
+            "interval_note": "a 95 % range if customers leave independently of each other",
+            "risk_deciles": summary["risk_deciles"], "n": n, "enough": n >= MIN_ROWS,
+            "evidence": "Aito _predict churned_in_3_months for each active customer's latest order (the population: months whose follow-up is known)"}

@@ -1,5 +1,5 @@
 {
- "about": "Canned responses of the KPI API (/api/kpi/v1, td-20261222084704024462) over the tables in tests/fixtures/kpi_answers_canned.json (and, for drivers, the FakeClient in tests/test_kpi_drivers.py), keyed by method, path and query, for aito-agent-frame's offline test. Pinned by tests/test_kpi_routes.py::test_the_canned_api_responses_match_the_routes; regenerate with `canned_responses()` from that file.",
+ "about": "Canned responses of the KPI API (/api/kpi/v1, td-20261222084704024462) over the tables in tests/fixtures/kpi_answers_canned.json (and, for drivers, the FakeClient in tests/test_kpi_drivers.py; for the churn forecast, the scores SCORED in tests/test_kpi_forecast.py), keyed by method, path and query, for aito-agent-frame's offline test. Pinned by tests/test_kpi_routes.py::test_the_canned_api_responses_match_the_routes; regenerate with `canned_responses()` from that file.",
  "responses": [
   {
    "method": "GET",
@@ -306,6 +306,100 @@
     "available": false,
     "reason": "Churn drivers are measured over the whole shop; by segment they are not built yet.",
     "drivers": []
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/kpi/v1/forecast",
+   "query": {
+    "kpi": "churn"
+   },
+   "status": 200,
+   "body": {
+    "kpi": "churn",
+    "segment": {},
+    "kind": "aito",
+    "available": true,
+    "horizon": "the next three months",
+    "active_customers": 5,
+    "expected_to_leave": 2.0,
+    "likely_to_leave": 2,
+    "interval": [
+     0.2,
+     3.8
+    ],
+    "interval_note": "a 95 % range if customers leave independently of each other",
+    "risk_deciles": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0
+    ],
+    "n": 5,
+    "enough": false,
+    "evidence": "Aito _predict churned_in_3_months for each active customer's latest order (the population: months whose follow-up is known)"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/kpi/v1/forecast",
+   "query": {
+    "kpi": "churn",
+    "segment": "pets:dog"
+   },
+   "status": 200,
+   "body": {
+    "kpi": "churn",
+    "segment": {
+     "pets": "dog"
+    },
+    "kind": "aito",
+    "available": true,
+    "horizon": "the next three months",
+    "active_customers": 2,
+    "expected_to_leave": 1.0,
+    "likely_to_leave": 1,
+    "interval": [
+     0.0,
+     2.0
+    ],
+    "interval_note": "a 95 % range if customers leave independently of each other",
+    "risk_deciles": [
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "n": 2,
+    "enough": false,
+    "evidence": "Aito _predict churned_in_3_months for each active customer's latest order (the population: months whose follow-up is known)"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/kpi/v1/forecast",
+   "query": {
+    "kpi": "revenue"
+   },
+   "status": 200,
+   "body": {
+    "kpi": "revenue",
+    "segment": {},
+    "kind": "arithmetic",
+    "available": false,
+    "reason": "The revenue forecast comes with the seasonal range (the same month a year earlier, scaled by the recent trend, with the method's own past errors), which the accounting lane is adding to the shared aito_why package so it is implemented once."
    }
   }
  ]
