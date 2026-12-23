@@ -1,0 +1,63 @@
+name: Retention euro book
+
+# td-20261123174836579935, docs/verification/retention-euro-prereg.md. Does ranking by Aito's expected euros recover the generator's planted
+# best action, and is the order-value estimate right per spend band? The engine is the public image as a SERVICE CONTAINER on the runner's
+# own loopback, auth off, with generated data only and no repository secret. The book refuses a non-loopback URL, and refuses a JUDGED seed
+# until the prereg says "Status: FROZEN". On a pull request it runs the DEVELOPMENT seed only (a code check, never a verdict); judged seeds
+# are run by hand (workflow_dispatch) after the freeze.
+on:
+  pull_request:
+    paths:
+      - scripts/retention_euro_book.py
+      - scripts/retention_euro_lib.py
+      - src/retention_actions.py
+      - .github/workflows/retention-euro-book.yml
+  workflow_dispatch:
+    inputs:
+      seeds:
+        description: "comma-separated seeds (3101 = development; 3102,3106,3107 = judged, refused until the prereg is FROZEN)"
+        required: true
+        default: "3101"
+
+jobs:
+  book:
+    name: retention euro book (seeds ${{ github.event.inputs.seeds || '3101' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    services:
+      aito:
+        image: ghcr.io/aitohq/aito:v2.12.0
+        env:
+          AITO_DISABLE_AUTH: 'true'
+        ports:
+          - 19851:9005
+        options: --memory 1500m
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - name: Wait for the engine (bounded)
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:19851/api/v2/schema >/dev/null 2>&1; then echo "engine up after $i tries"; exit 0; fi
+            sleep 2
+          done
+          echo "engine did not come up in 120 s" >&2; docker ps -a >&2 || true; exit 1
+      - name: Run the book
+        env:
+          AITO_API_URL: http://127.0.0.1:19851
+          AITO_API_KEY: local
+          ENGINE_IMAGE: ghcr.io/aitohq/aito:v2.12.0
+          SEEDS: ${{ github.event.inputs.seeds || '3101' }}
+        run: |
+          set -o pipefail
+          PYTHONPATH=. uv run python scripts/retention_euro_book.py --seeds "$SEEDS" --out retention-euro.json | tee retention-euro.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: retention-euro-book
+          path: |
+            retention-euro.json
+            retention-euro.txt

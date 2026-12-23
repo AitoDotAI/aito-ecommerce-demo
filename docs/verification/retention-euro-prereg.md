@@ -1,0 +1,60 @@
+# Retention in euros: does Aito recover the planted best action? (pre-registration)
+
+**Status: DRAFT, bars PENDING. The CPO and Antti freeze them.** No judged seed runs before this line says FROZEN; `scripts/retention_euro_book.py` refuses one until then.
+
+Ticket td-20261123174836579935 (CPO review of aito-shopify #276, 23.11.2026). The Retention actions panel lost its euro "Adds over no action" and its "Best:" pick, because nothing checked them. Bringing them back needs all of:
+1. this book;
+2. its order-value half;
+3. Antti's yes, because it is prediction semantics and a published number.
+
+This file fixes the design before any judged number exists. An exploratory run was made on 2026-10-29 (`action-recovery.md`: one seed, 300 customers, Aito's top action was the generator's best for 81 %). It was not pre-registered, and its "truth" valued each action with Aito's own order-value estimate. This book removes both weaknesses.
+
+## 1. Questions
+
+- **Q1 (the ranking).** Ranking a customer's candidate actions by Aito's expected euros, exactly as Retention does (`src.retention_actions.ranked_actions_for`), picks an action. Is that pick worth more, by the generator's own truth, than the best single action a shop could apply to everyone?
+- **Q2 (the order value).** Retention values an order by `_estimate spend_30d_eur` per spend band. Is that within a stated tolerance of the generator's true mean order value of the buyers in that band?
+
+## 2. Truth (the generator's, never Aito's)
+
+The truth comes from `data/customer_actions.py`; the book reads it through `scripts/retention_euro_lib.py`.
+- **Purchase chance after an action.** `_lifts` (the planted A1 to A5) times `BASE_CHAIN` for the customer's recency, with 0.7 on the visit step for an open issue, each step capped at 0.95. This is exactly how `_row` draws it.
+- **Order value per customer.** The generator's typical order (`_typical_order_eur`) × exp(σ²/2), with σ = 0.35: the mean of its drawn spend.
+- **Net of an action.** p × value − (sent cost + p × the cost on an order).
+- **Candidates.** The app's own (`candidates_for`): no ad without tracking consent.
+
+## 3. Data, engine and seeds
+
+- **Data.** The PetNord fixtures, `data/generate_fixtures.py` at the commit of the judged run, with `RNG_SEED` set per seed, the same way `scripts/planted_effects.py` does it. Only `customers`, `customer_actions` and `action_contexts` are loaded: about 3,000, 5,700 and 3,000 rows, under the free engine's cap.
+- **Engine.** The public image `ghcr.io/aitohq/aito:v2.12.0` (the shared instance's version) as a GitHub Actions service container on the runner's loopback, auth off. It is read through the app's default client (`AITO_USE_V2` unset, so `/api/v2`, env `master`), with the schemas exactly as `src/schema.py` defines them and `src/data_loader.py` loads them, as the deployed demo reads them. Workflow: `.github/workflows/retention-euro-book.yml`. No laptop engine, no shared instance.
+- **Population.** Every customer in `action_contexts`, not a sample.
+- **Seeds.**
+  - Development (code check only, never judged): **3101**.
+  - **Judged: 3102, 3106 and 3107.**
+  - None of these appear in either repository before this file (checked 23.12.2026; 3103 and 3104 were passed over because the numbers occur in a data file and a count).
+
+## 4. Measures
+
+- **Q1.** For each customer, regret(policy) = the truth's best net − the truth's net of the policy's pick. The policies:
+  - **Aito**: Retention's pick.
+  - **Best constant**: the one action with the least mean regret, chosen in hindsight from the truth (a strong baseline; a customer who may not get it gets no action).
+  - **Always email** and **never act**: reported, not judged.
+  - The paired difference is mean regret(Aito) − mean regret(baseline) over the seed's customers, with a 95 % percentile bootstrap interval (10,000 resamples, customers resampled, seed 1).
+- **Q2.** Per spend band (low, mid, high): the relative error (estimate − truth) / truth. The truth is the mean true order value over the band's `customer_actions` rows with `purchased_30d`.
+- **Also reported, not judged:** agreement of Aito's pick with the truth's best per customer, Aito's pick counts, and run times.
+
+## 5. Bars (PROPOSED, pending the freeze)
+
+- **Q1 passes** when the upper end of the interval of mean regret(Aito) − mean regret(best constant) is **below 0 on all three judged seeds**.
+- **Q2 passes** when |relative error| ≤ **0.10** for **every band on every judged seed**.
+- **Euros on the panel (Antti's call):** the book can say yes only when Q1 and Q2 both pass. A pass makes the euro net and the "Best:" pick ELIGIBLE to return; it does not return them. A Q1 miss keeps the panel as it is (chances and points over no action). A Q2 miss alone means the euros may only be shown with the band's measured error.
+- A miss is reported as a miss. The bars do not move after a judged run; a changed bar needs fresh seeds.
+
+## 6. What this does not show
+
+- The truth is the generator's, so the book checks that Aito RECOVERS planted effects. It says nothing about whether the actions work in a real shop, whose effects are unknown and whose log is not randomised in the same way.
+- The log is half randomised by construction (`_action_weights`). A real shop that acts only by rule gives weaker evidence (`action-recovery.md`: 48 % agreement with the rules alone).
+- One engine version, v2.12.0, through the app's default client. aito-shopify `docs/verification/v2-parity-diagnosis.md` found that v1 tables and v2 collections give different `_predict` estimates on the same data, so a pass here holds for this configuration.
+
+## 7. Development run
+
+To be filled from the development seed's run (code check only: it shows the book works end to end, not a verdict).
