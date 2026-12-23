@@ -1,0 +1,117 @@
+"""The BI dashboard's answers (td-20261222084704024462; plan docs/notes/2026-12-23-bi-dashboard-plan.md): ONE module behind both the dashboard's
+API and aito-agent-frame's MCP tool, so both give the same answer from the same code.
+
+The client is INJECTED as `query(op, body) -> dict` (aito-agent-frame's shape): the tool's offline tests feed canned answers in, and the read-only
+key stays on the caller's side. Every answer says what kind of answer it is: "counted" (a sum over the shop's rows), "arithmetic" (a formula over
+its own history), or "aito" (a prediction, with its $p and evidence). Wrong choices are refused with the choices (KpiChoiceError).
+
+The KPI definitions are this repo's own, not new ones:
+  revenue, orders  orders.total_eur and the order count by month (overview_service.shop_totals);
+  aov              revenue / orders;
+  margin           gross profit of kept (not returned) lines: (the line's price from its product state − the unit cost) × qty (customer_profit);
+  churn            among the customers who ordered in a month, the share with churned_in_3_months; counted only up to churn_risk.LABEL_KNOWN_UNTIL,
+                   because a later month's follow-up is not known yet (churn_risk's own reason).
+A segment is a property of the CUSTOMER: channel (first_source) or pets (the household).
+"""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from typing import Callable
+
+from src.churn_risk import LABEL_KNOWN_UNTIL
+
+Query = Callable[[str, dict], dict]
+
+KPIS = ["revenue", "margin", "orders", "aov", "churn"]
+SEGMENT_FIELDS = {"channel": "first_source", "pets": "pets"}   # the segment's name -> the customers column
+PAGE = 5_000
+# `customers.pets` is nullable: a household that declared no pets has no value. It is a segment value of its own (the name ADR 0033 and
+# scripts/next_basket_eval.py use), so a pets filter never silently leaves those customers out (most of the shop: 1,792 of 3,000 in the fixtures)
+MISSING_VALUE = {"pets": "no declared pets"}
+
+
+def _value(customer: dict, name: str) -> str | None:
+    v = customer.get(SEGMENT_FIELDS[name])
+    return str(v) if v not in (None, "") else MISSING_VALUE.get(name)
+
+
+class KpiChoiceError(ValueError):
+    """A KPI or segment that is not one of the choices; the message lists them (a teaching error for the agent tool)."""
+
+
+class KpiReadError(RuntimeError):
+    """A read that came back short: a figure is never drawn from part of the rows."""
+
+
+def read_rows(query: Query, table: str, fields: list[str], page: int = PAGE) -> list[dict]:
+    """Every row of `table` (only `fields`), paged by offset; a page shorter than asked before the total is reached raises."""
+    rows: list[dict] = []
+    while True:
+        answer = query("_search", {"from": table, "select": fields, "limit": page, "offset": len(rows)})
+        hits, total = answer.get("hits"), answer.get("total")
+        if not isinstance(hits, list) or not isinstance(total, int):
+            raise KpiReadError(f"{table}: the answer has no hits list or total: {str(answer)[:120]}")
+        rows.extend(hits)
+        if len(rows) >= total:
+            return rows
+        if len(hits) < page:
+            raise KpiReadError(f"only {len(rows)} of {total} {table} rows were read")
+
+
+def kpis(query: Query) -> dict:
+    """The fixed choices: the KPIs, and each segment field with its values as they are in the data (sorted)."""
+    customers = read_rows(query, "customers", ["customer_id", *SEGMENT_FIELDS.values()])
+    return {"kpis": list(KPIS),
+            "segments": _choices(customers)}
+
+
+def _choices(customers: list[dict]) -> dict:
+    return {name: sorted({v for c in customers if (v := _value(c, name)) is not None}) for name in SEGMENT_FIELDS}
+
+
+def _check(kpi: str, segment: dict | None, choices: dict) -> None:
+    if kpi not in KPIS:
+        raise KpiChoiceError(f"kpi {kpi!r} is not one of: {', '.join(KPIS)}")
+    for name, value in (segment or {}).items():
+        if name not in SEGMENT_FIELDS:
+            raise KpiChoiceError(f"segment {name!r} is not one of: {', '.join(SEGMENT_FIELDS)}")
+        if str(value) not in choices[name]:
+            raise KpiChoiceError(f"{name} {value!r} is not one of: {', '.join(choices[name])}")
+
+
+def kpi_series(query: Query, kpi: str, segment: dict | None = None, page: int = PAGE) -> dict:
+    """The KPI by month, for every customer or one segment's ({field: value}). Counted."""
+    customers = read_rows(query, "customers", ["customer_id", *SEGMENT_FIELDS.values()], page)
+    choices = _choices(customers)
+    _check(kpi, segment, choices)
+    keep = {c["customer_id"] for c in customers if all(_value(c, n) == str(v) for n, v in (segment or {}).items())}
+
+    if kpi == "churn":
+        base: dict[str, list[int]] = defaultdict(lambda: [0, 0])   # month -> [buyers, of whom churned]
+        for r in read_rows(query, "customer_months", ["customer_id", "month", "purchases", "churned_in_3_months"], page):
+            if r["customer_id"] in keep and r["purchases"] > 0 and r["month"] <= LABEL_KNOWN_UNTIL:
+                base[r["month"]][0] += 1
+                base[r["month"]][1] += r["churned_in_3_months"] is True
+        points = [{"month": m, "value": round(c / n, 4), "n": n} for m, (n, c) in sorted(base.items())]
+        return {"kpi": kpi, "segment": segment or {}, "kind": "counted", "points": points}
+
+    orders = [o for o in read_rows(query, "orders", ["order_id", "customer_id", "month", "total_eur"], page) if o["customer_id"] in keep]
+    month_of = {o["order_id"]: o["month"] for o in orders}
+    if kpi == "margin":
+        price = {s["product_state_id"]: float(s["price_eur"]) for s in read_rows(query, "product_states", ["product_state_id", "price_eur"], page)}
+        cost = {i["sku"]: float(i["unit_cost_eur"]) for i in read_rows(query, "inventory", ["sku", "unit_cost_eur"], page)}
+        by_month: dict[str, float] = defaultdict(float)
+        for ln in read_rows(query, "order_lines", ["order_id", "product_sku", "qty", "returned", "product_state"], page):
+            if ln["order_id"] in month_of and not ln["returned"]:
+                by_month[month_of[ln["order_id"]]] += (price[ln["product_state"]] - cost[ln["product_sku"]]) * int(ln["qty"])
+        points = [{"month": m, "value": round(v, 2)} for m, v in sorted(by_month.items())]
+        return {"kpi": kpi, "segment": segment or {}, "kind": "counted", "points": points}
+
+    count: dict[str, int] = defaultdict(int)
+    revenue: dict[str, float] = defaultdict(float)
+    for o in orders:
+        count[o["month"]] += 1
+        revenue[o["month"]] += float(o["total_eur"])
+    value = {"orders": lambda m: count[m], "revenue": lambda m: round(revenue[m], 2), "aov": lambda m: round(revenue[m] / count[m], 2)}[kpi]
+    return {"kpi": kpi, "segment": segment or {}, "kind": "counted", "points": [{"month": m, "value": value(m)} for m in sorted(count)]}

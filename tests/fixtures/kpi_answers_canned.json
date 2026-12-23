@@ -1,0 +1,260 @@
+{
+ "about": "Canned Aito rows for kpi_answers (td-20261222084704024462): `tables` is what a `_search` over each table returns; `expected` is each answer on them. Pinned by tests/test_kpi_answers.py::test_the_canned_fixture_matches_the_module. For aito-agent-frame's offline test.",
+ "tables": {
+  "customers": [
+   {
+    "customer_id": "C1",
+    "first_source": "paid_search",
+    "pets": "cat"
+   },
+   {
+    "customer_id": "C2",
+    "first_source": "email",
+    "pets": "dog"
+   },
+   {
+    "customer_id": "C3",
+    "first_source": "paid_search",
+    "pets": "dog"
+   }
+  ],
+  "orders": [
+   {
+    "order_id": "O1",
+    "customer_id": "C1",
+    "month": "2025-11",
+    "total_eur": 30.0
+   },
+   {
+    "order_id": "O2",
+    "customer_id": "C2",
+    "month": "2025-11",
+    "total_eur": 50.0
+   },
+   {
+    "order_id": "O3",
+    "customer_id": "C3",
+    "month": "2025-12",
+    "total_eur": 20.0
+   },
+   {
+    "order_id": "O4",
+    "customer_id": "C1",
+    "month": "2025-12",
+    "total_eur": 40.0
+   }
+  ],
+  "order_lines": [
+   {
+    "order_id": "O1",
+    "product_sku": "A",
+    "qty": 2,
+    "returned": false,
+    "product_state": "A-2025-11"
+   },
+   {
+    "order_id": "O2",
+    "product_sku": "B",
+    "qty": 1,
+    "returned": false,
+    "product_state": "B-2025-11"
+   },
+   {
+    "order_id": "O2",
+    "product_sku": "A",
+    "qty": 1,
+    "returned": true,
+    "product_state": "A-2025-11"
+   },
+   {
+    "order_id": "O3",
+    "product_sku": "A",
+    "qty": 1,
+    "returned": false,
+    "product_state": "A-2025-12"
+   },
+   {
+    "order_id": "O4",
+    "product_sku": "B",
+    "qty": 2,
+    "returned": false,
+    "product_state": "B-2025-12"
+   }
+  ],
+  "product_states": [
+   {
+    "product_state_id": "A-2025-11",
+    "price_eur": 10.0
+   },
+   {
+    "product_state_id": "A-2025-12",
+    "price_eur": 9.0
+   },
+   {
+    "product_state_id": "B-2025-11",
+    "price_eur": 50.0
+   },
+   {
+    "product_state_id": "B-2025-12",
+    "price_eur": 20.0
+   }
+  ],
+  "inventory": [
+   {
+    "sku": "A",
+    "unit_cost_eur": 4.0
+   },
+   {
+    "sku": "B",
+    "unit_cost_eur": 30.0
+   }
+  ],
+  "customer_months": [
+   {
+    "customer_id": "C1",
+    "month": "2025-11",
+    "purchases": 1,
+    "churned_in_3_months": false
+   },
+   {
+    "customer_id": "C2",
+    "month": "2025-11",
+    "purchases": 1,
+    "churned_in_3_months": true
+   },
+   {
+    "customer_id": "C3",
+    "month": "2025-11",
+    "purchases": 0,
+    "churned_in_3_months": false
+   },
+   {
+    "customer_id": "C3",
+    "month": "2025-12",
+    "purchases": 1,
+    "churned_in_3_months": false
+   },
+   {
+    "customer_id": "C1",
+    "month": "2025-12",
+    "purchases": 1,
+    "churned_in_3_months": false
+   }
+  ]
+ },
+ "expected": {
+  "kpis": {
+   "kpis": [
+    "revenue",
+    "margin",
+    "orders",
+    "aov",
+    "churn"
+   ],
+   "segments": {
+    "channel": [
+     "email",
+     "paid_search"
+    ],
+    "pets": [
+     "cat",
+     "dog"
+    ]
+   }
+  },
+  "kpi_series:revenue": {
+   "kpi": "revenue",
+   "segment": {},
+   "kind": "counted",
+   "points": [
+    {
+     "month": "2025-11",
+     "value": 80.0
+    },
+    {
+     "month": "2025-12",
+     "value": 60.0
+    }
+   ]
+  },
+  "kpi_series:margin": {
+   "kpi": "margin",
+   "segment": {},
+   "kind": "counted",
+   "points": [
+    {
+     "month": "2025-11",
+     "value": 32.0
+    },
+    {
+     "month": "2025-12",
+     "value": -15.0
+    }
+   ]
+  },
+  "kpi_series:orders": {
+   "kpi": "orders",
+   "segment": {},
+   "kind": "counted",
+   "points": [
+    {
+     "month": "2025-11",
+     "value": 2
+    },
+    {
+     "month": "2025-12",
+     "value": 2
+    }
+   ]
+  },
+  "kpi_series:aov": {
+   "kpi": "aov",
+   "segment": {},
+   "kind": "counted",
+   "points": [
+    {
+     "month": "2025-11",
+     "value": 40.0
+    },
+    {
+     "month": "2025-12",
+     "value": 30.0
+    }
+   ]
+  },
+  "kpi_series:churn": {
+   "kpi": "churn",
+   "segment": {},
+   "kind": "counted",
+   "points": [
+    {
+     "month": "2025-11",
+     "value": 0.5,
+     "n": 2
+    },
+    {
+     "month": "2025-12",
+     "value": 0.0,
+     "n": 2
+    }
+   ]
+  },
+  "kpi_series:revenue:channel=paid_search": {
+   "kpi": "revenue",
+   "segment": {
+    "channel": "paid_search"
+   },
+   "kind": "counted",
+   "points": [
+    {
+     "month": "2025-11",
+     "value": 30.0
+    },
+    {
+     "month": "2025-12",
+     "value": 60.0
+    }
+   ]
+  }
+ }
+}
