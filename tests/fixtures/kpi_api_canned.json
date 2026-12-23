@@ -1,0 +1,230 @@
+{
+ "about": "Canned responses of the KPI API (/api/kpi/v1, td-20261222084704024462) over the tables in tests/fixtures/kpi_answers_canned.json, keyed by method, path and query, for aito-agent-frame's offline test. Pinned by tests/test_kpi_routes.py::test_the_canned_api_responses_match_the_routes; regenerate with `canned_responses()` from that file.",
+ "responses": [
+  {
+   "method": "GET",
+   "path": "/api/kpi/v1/choices",
+   "query": {},
+   "status": 200,
+   "body": {
+    "kpis": [
+     "revenue",
+     "margin",
+     "orders",
+     "aov",
+     "churn"
+    ],
+    "segments": {
+     "channel": [
+      "email",
+      "paid_search"
+     ],
+     "pets": [
+      "cat",
+      "dog"
+     ]
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/kpi/v1/series",
+   "query": {
+    "kpi": "revenue"
+   },
+   "status": 200,
+   "body": {
+    "kpi": "revenue",
+    "segment": {},
+    "kind": "counted",
+    "points": [
+     {
+      "month": "2025-11",
+      "value": 80.0
+     },
+     {
+      "month": "2025-12",
+      "value": 60.0
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/kpi/v1/series",
+   "query": {
+    "kpi": "margin"
+   },
+   "status": 200,
+   "body": {
+    "kpi": "margin",
+    "segment": {},
+    "kind": "counted",
+    "points": [
+     {
+      "month": "2025-11",
+      "value": 32.0
+     },
+     {
+      "month": "2025-12",
+      "value": -15.0
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/kpi/v1/series",
+   "query": {
+    "kpi": "orders"
+   },
+   "status": 200,
+   "body": {
+    "kpi": "orders",
+    "segment": {},
+    "kind": "counted",
+    "points": [
+     {
+      "month": "2025-11",
+      "value": 2
+     },
+     {
+      "month": "2025-12",
+      "value": 2
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/kpi/v1/series",
+   "query": {
+    "kpi": "aov"
+   },
+   "status": 200,
+   "body": {
+    "kpi": "aov",
+    "segment": {},
+    "kind": "counted",
+    "points": [
+     {
+      "month": "2025-11",
+      "value": 40.0
+     },
+     {
+      "month": "2025-12",
+      "value": 30.0
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/kpi/v1/series",
+   "query": {
+    "kpi": "churn"
+   },
+   "status": 200,
+   "body": {
+    "kpi": "churn",
+    "segment": {},
+    "kind": "counted",
+    "points": [
+     {
+      "month": "2025-11",
+      "value": 0.5,
+      "n": 2
+     },
+     {
+      "month": "2025-12",
+      "value": 0.0,
+      "n": 2
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/kpi/v1/series",
+   "query": {
+    "kpi": "revenue",
+    "segment": "channel:paid_search"
+   },
+   "status": 200,
+   "body": {
+    "kpi": "revenue",
+    "segment": {
+     "channel": "paid_search"
+    },
+    "kind": "counted",
+    "points": [
+     {
+      "month": "2025-11",
+      "value": 30.0
+     },
+     {
+      "month": "2025-12",
+      "value": 60.0
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/kpi/v1/series",
+   "query": {
+    "kpi": "churn",
+    "segment": "pets:dog"
+   },
+   "status": 200,
+   "body": {
+    "kpi": "churn",
+    "segment": {
+     "pets": "dog"
+    },
+    "kind": "counted",
+    "points": [
+     {
+      "month": "2025-11",
+      "value": 1.0,
+      "n": 1
+     },
+     {
+      "month": "2025-12",
+      "value": 0.0,
+      "n": 1
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/kpi/v1/series",
+   "query": {
+    "kpi": "profit"
+   },
+   "status": 400,
+   "body": {
+    "error": {
+     "code": "choice",
+     "message": "kpi 'profit' is not one of: revenue, margin, orders, aov, churn"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/kpi/v1/series",
+   "query": {
+    "kpi": "revenue",
+    "segment": "channel:tv"
+   },
+   "status": 400,
+   "body": {
+    "error": {
+     "code": "choice",
+     "message": "channel 'tv' is not one of: email, paid_search"
+    }
+   }
+  }
+ ]
+}

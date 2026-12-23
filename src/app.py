@@ -30,6 +30,7 @@ from src.aito_client import WRITES_ANY, WRITES_ENVS, WRITES_NONE
 from src.aito_error_response import aito_error_response
 from src.demo_mode import ENV_HEADER, DemoClients, requested_sandbox
 from src.ask_routes import router as ask_router
+from src.kpi_routes import make_router as make_kpi_router
 from src.shopkeeper_routes import router as shopkeeper_router
 from src.customer_profile_routes import router as customer_profile_router
 from src.feedback_patterns_routes import router as feedback_patterns_router
@@ -386,6 +387,11 @@ def _view_data(name: str) -> dict | None:
     if isinstance(entry, dict) and "data" in entry:
         return entry["data"]
     return cache.get(f"{name}:view")
+
+
+# The KPI API (td-20261222084704024462; CPO 23.12): the BI dashboard's answers, read-only, for the dashboard and aito-agent-frame's tool alike.
+# It reads through the app's own client (`_search` only); deployed behind the same auth as the rest of the demo.
+app.include_router(make_kpi_router(lambda: lambda op, body: aito._request("POST", f"/{op}", json=body)))
 
 
 @app.get("/api/overview")
