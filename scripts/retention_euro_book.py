@@ -49,7 +49,11 @@ def _refuse(msg: str) -> None:
     sys.exit(2)
 
 
-def check_guards(which: str) -> None:
+# Frozen 23.12.2026 (prereg 5a option 2, Antti's decision 31): the judged seeds run at 4,500 customers per seed
+JUDGED_CUSTOMERS = 4500
+
+
+def check_guards(which: str, customers: int = 3000) -> None:
     url = os.environ.get("AITO_API_URL", "")
     if not LOOPBACK.match(url):
         _refuse(f"AITO_API_URL {url or '(unset)'} is not a loopback URL; this book deletes and reloads three tables")
@@ -57,6 +61,8 @@ def check_guards(which: str) -> None:
         _refuse(f"--set {which!r}: the prereg declares only {sorted(SETS)}")
     if which == "judged" and "Status: FROZEN" not in PREREG.read_text(encoding="utf-8"):
         _refuse(f"the judged seeds need the prereg frozen first ({PREREG.name} does not say 'Status: FROZEN')")
+    if which == "judged" and customers != JUDGED_CUSTOMERS:
+        _refuse(f"the judged seeds run at the frozen {JUDGED_CUSTOMERS} customers per seed, not {customers}")
 
 
 # Each seed is generated in its OWN process (scripts/planted_effects.py forks per seed too): the generator keeps module
@@ -148,7 +154,7 @@ def main() -> None:
     ap.add_argument("--customers", type=int, default=3000, choices=CUSTOMER_OPTIONS, help="customers per seed (prereg 5a)")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
-    check_guards(args.set)
+    check_guards(args.set, args.customers)
     candidates, want = SETS[args.set]
     admitted, skipped = admit_seeds(candidates, want=want, generate=lambda seed: generate(seed, args.customers))
     for seed, why in skipped:

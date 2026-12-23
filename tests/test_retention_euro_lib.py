@@ -100,9 +100,9 @@ def test_the_book_refuses_a_judged_seed_until_the_prereg_is_frozen(monkeypatch, 
     monkeypatch.setattr(book, "PREREG", draft)
     book.check_guards("dev")                       # the development set runs on a draft
     with pytest.raises(SystemExit):
-        book.check_guards("judged")
+        book.check_guards("judged", customers=book.JUDGED_CUSTOMERS)
     draft.write_text("Status: FROZEN (2026-12-xx)\n")
-    book.check_guards("judged")
+    book.check_guards("judged", customers=book.JUDGED_CUSTOMERS)
 
 
 def test_the_book_runs_only_the_declared_sets_and_their_declared_seeds(monkeypatch):
@@ -179,3 +179,16 @@ def test_pooled_band_errors_refuse_a_band_missing_on_a_seed():
     with pytest.raises(KeyError, match="mid"):
         pooled_band_errors([{"low": {"estimate": 1.0, "truth": 1.0, "n": 1}, "mid": {"estimate": 1.0, "truth": 1.0, "n": 1}},
                             {"low": {"estimate": 1.0, "truth": 1.0, "n": 1}}])
+
+
+def test_the_judged_seeds_run_only_at_the_frozen_customer_count(monkeypatch, tmp_path):
+    from scripts import retention_euro_book as book
+    monkeypatch.setenv("AITO_API_URL", "http://127.0.0.1:19851")
+    frozen = tmp_path / "prereg.md"
+    frozen.write_text("Status: FROZEN 23.12.2026\n")
+    monkeypatch.setattr(book, "PREREG", frozen)
+    book.check_guards("judged", customers=book.JUDGED_CUSTOMERS)
+    with pytest.raises(SystemExit):
+        book.check_guards("judged", customers=3000)
+    book.check_guards("dev", customers=3000)            # the development set may run either size
+    assert book.JUDGED_CUSTOMERS == 4500

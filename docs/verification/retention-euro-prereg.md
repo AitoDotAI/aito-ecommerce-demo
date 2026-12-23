@@ -1,6 +1,14 @@
 # Retention in euros: does Aito recover the planted best action? (pre-registration)
 
-**Status: DRAFT, bars PENDING. The CPO and Antti freeze them.** No judged seed runs before this line says FROZEN; `scripts/retention_euro_book.py` refuses one until then.
+**Status: FROZEN 23.12.2026 (Antti via CPO)**, decision 31 in the ai log (`log/2026-12-20-antti-blocked-items-decisions.md`, commit d056ca0): "freeze ecommerce #237 with option 2 at 4,500 customers (Q1 per seed, Q2 pooled per band, >=100 buyers)".
+
+**What is frozen:**
+- **Customers:** 4,500 per seed. The runner refuses the judged set at any other size (`JUDGED_CUSTOMERS`).
+- **Q1:** per judged seed, the upper end of the 95 % interval of mean regret(Aito) − mean regret(best constant) is below 0, on all three.
+- **Q2:** pooled per band over the three judged seeds, |pooled relative error| ≤ 0.10 on the point, with at least 100 pooled buying rows per band (5a, option 2).
+- **Seeds:** the judged list and its admission rule are as in section 3.
+
+Nothing below this line changes after a judged run.
 
 Ticket td-20261123174836579935 (CPO review of aito-shopify #276, 23.11.2026). The Retention actions panel lost its euro "Adds over no action" and its "Best:" pick, because nothing checked them. Bringing them back needs all of:
 1. this book;
