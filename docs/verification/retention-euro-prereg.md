@@ -49,6 +49,20 @@ The truth comes from `data/customer_actions.py`; the book reads it through `scri
 - **Euros on the panel (Antti's call):** the book can say yes only when Q1 and Q2 both pass. A pass makes the euro net and the "Best:" pick ELIGIBLE to return; it does not return them. A Q1 miss keeps the panel as it is (chances and points over no action). A Q2 miss alone means the euros may only be shown with the band's measured error.
 - A miss is reported as a miss. The bars do not move after a judged run; a changed bar needs fresh seeds.
 
+### 5a. For the freeze: the size of the low spend band (Antti chooses one)
+
+The development seed had **120** buying rows in the low band, against a minimum of 100. Both options below are proposals. The expected counts scale that one seed's 120 by the number of customers, so they are estimates from a single seed, not a measured spread.
+
+| option | customers per seed | expected low-band buyers | `customer_actions` rows (≈ 1.88 per customer; the free engine caps a collection at 10,000) | ranking time per seed (375 s at 3,000) | what it needs |
+|---|---|---|---|---|---|
+| **A. as today** | 3,000 | ≈ 120 | ≈ 5,650 | ≈ 6 min | nothing; but a judged seed may fall under 100 and make Q2 not judgeable on it |
+| **B. more customers (CPO's recommendation)** | **4,500** | ≈ **180** | ≈ 8,500 | ≈ 9–10 min | a generator parameter for the customer count (today a fixed `3001` in `gen_customers`), defaulting to 3,000 so the demo's data stays byte-identical, set only by this book; a check that the name pool stays unique at 4,500 |
+
+- **Why not 5,000:** about 9,400 `customer_actions` rows sits too close to the free engine's cap, which a seed's spread could cross.
+- **Why not a lower minimum:** a ±10 % claim on fewer than 100 orders is the thin evidence the minimum exists to prevent (CPO).
+
+With B, the development seed is run again at 4,500 before the freeze, so the number the bar is set on is measured, not scaled.
+
 ## 6. What this does not show
 
 - The truth is the generator's, so the book checks that Aito RECOVERS planted effects. It says nothing about whether the actions work in a real shop, whose effects are unknown and whose log is not randomised in the same way.
