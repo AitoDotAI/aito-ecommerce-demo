@@ -391,7 +391,7 @@ def _view_data(name: str) -> dict | None:
 
 # The KPI API (td-20261222084704024462; CPO 23.12): the BI dashboard's answers, read-only, for the dashboard and aito-agent-frame's tool alike.
 # It reads through the app's own client (`_search` only); deployed behind the same auth as the rest of the demo.
-app.include_router(make_kpi_router(lambda: lambda op, body: aito._request("POST", f"/{op}", json=body)))
+app.include_router(make_kpi_router(lambda: lambda op, body: aito._request("POST", f"/{op}", json=body), client_factory=lambda: aito))
 
 
 @app.get("/api/overview")
