@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import { apiFetch } from "@/lib/api";
+import { ApiError, apiFetch } from "@/lib/api";
 import { useShell } from "./ShellState";
 
 /**
@@ -164,7 +164,13 @@ function useOrderCount(wanted: boolean): number | null {
     if (!wanted) return;
     apiFetch<{ kpis: { orders: number; orders_before: number } }>("/api/overview")
       .then((o) => setOrders(o.kpis.orders + o.kpis.orders_before))
-      .catch(() => setOrders(null));
+      .catch((err: unknown) => {
+        // the count is optional, so the panel shows none; but say why (silent-fallback audit (b) 5). Class and status only:
+        // an ApiError's message carries the server's text, which the backend never logs either.
+        const why = err instanceof ApiError ? `ApiError ${err.status}` : err instanceof Error ? err.name : typeof err;
+        console.warn(`Aito panel: the order count could not be read (${why})`);
+        setOrders(null);
+      });
   }, [wanted]);
   return orders;
 }
