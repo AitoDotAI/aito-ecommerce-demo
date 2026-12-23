@@ -57,13 +57,29 @@ def plan(products: list, anchors: frozenset[str] = frozenset()) -> tuple[Inciden
         assert len(found) >= EXPECTED_MIN_SKUS, f"incident line {pet}/{category}/{brand}/{words} has {len(found)} SKUs, need {EXPECTED_MIN_SKUS}"
         return found
 
-    recalled = line("dog", "dry-food", None, ("Salmon",), "grain-free")
+    recalled = _recalled_line(products, anchors)
     return (
         Incident("E1", "recall", recalled, ("2025-09", "2025-10"), "2025-11", _house_label_names([p for p in products if p.sku in recalled])),
         Incident("E2", "quality", line("cat", "wet-food", "Sheba", ("Beef",)), ("2025-02",), None),
         Incident("E3", "quality", line("dog", "treats", HOUSE_LABEL, ()), ("2025-06", "2025-07"), None),
         Incident("E4", "quality", line("small_animal", "dry-food", HOUSE_LABEL, ("Hamster Mix Food",)), ("2026-01",), None),
     )
+
+
+def _recalled_line(products: list, anchors: frozenset[str]) -> frozenset[str]:
+    """E1's line: the grain-free salmon dog dry foods. A seed's catalogue does not always draw three of them (td-20261223085859492481: the generator
+    refused 4 of 7 seeds), so ONLY then the line is topped up, in SKU order, with other grain-free dog dry foods. Every catalogue that has three
+    salmon SKUs gets exactly the line it got before (its seed generates the same bytes). At least one grain-free dog dry food must stay outside the
+    line: E1's trust effect moves "any OTHER grain-free dog dry food". Its SKUs are written under house-label salmon names either way."""
+    gf_dog_dry = sorted((p for p in products if p.sku not in anchors and p.pet_type == "dog" and p.category == "dry-food" and p.dietary == "grain-free"),
+                        key=lambda p: p.sku)
+    salmon = [p.sku for p in gf_dog_dry if "Salmon" in p.name]
+    if len(salmon) >= EXPECTED_MIN_SKUS:
+        return frozenset(salmon)
+    line = salmon + [p.sku for p in gf_dog_dry if p.sku not in salmon][:EXPECTED_MIN_SKUS - len(salmon)]
+    assert len(line) >= EXPECTED_MIN_SKUS, f"incident line dog/dry-food/grain-free has {len(gf_dog_dry)} SKUs in all, need {EXPECTED_MIN_SKUS}"
+    assert len(gf_dog_dry) > len(line), f"incident line dog/dry-food/grain-free: no grain-free dog dry food left outside the line for E1's trust effect ({len(gf_dog_dry)} SKUs)"
+    return frozenset(line)
 
 
 def _house_label_names(recalled: list) -> tuple[tuple[str, str], ...]:
