@@ -11,6 +11,7 @@ on:
       - scripts/retention_euro_book.py
       - scripts/retention_euro_lib.py
       - src/retention_actions.py
+      - data/generate_fixtures.py
       - .github/workflows/retention-euro-book.yml
   workflow_dispatch:
     inputs:
@@ -18,11 +19,21 @@ on:
         description: "the prereg's seed set: dev (a code check), or judged (refused until the prereg is FROZEN)"
         required: true
         default: "dev"
+      customers:
+        description: "customers per seed (prereg 5a): 3000 or 4500"
+        required: true
+        default: "3000"
 
 jobs:
   book:
-    name: retention euro book (${{ github.event.inputs.set || 'dev' }})
+    name: retention euro book (${{ github.event.inputs.set || 'dev' }}, ${{ matrix.customers }} customers)
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # a pull request runs the development set at BOTH sizes of prereg 5a, so the low-band count of each is measured;
+        # by hand, the one size asked for
+        customers: ${{ fromJSON(github.event_name == 'workflow_dispatch' && format('[{0}]', github.event.inputs.customers) || '[3000, 4500]') }}
     timeout-minutes: 120
     permissions:
       contents: read
@@ -51,13 +62,14 @@ jobs:
           AITO_API_KEY: local
           ENGINE_IMAGE: ghcr.io/aitohq/aito:v2.12.0
           SET: ${{ github.event.inputs.set || 'dev' }}
+          CUSTOMERS: ${{ matrix.customers }}
         run: |
           set -o pipefail
-          PYTHONPATH=. uv run python scripts/retention_euro_book.py --set "$SET" --out retention-euro.json | tee retention-euro.txt
+          PYTHONPATH=. uv run python scripts/retention_euro_book.py --set "$SET" --customers "$CUSTOMERS" --out retention-euro.json | tee retention-euro.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: retention-euro-book
+          name: retention-euro-book-${{ matrix.customers }}
           path: |
             retention-euro.json
             retention-euro.txt

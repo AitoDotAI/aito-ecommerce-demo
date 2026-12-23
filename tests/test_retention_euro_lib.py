@@ -153,5 +153,7 @@ def test_generate_maps_a_refused_seed_to_assertion_error_and_anything_else_to_ru
     monkeypatch.setattr(book, "_GENERATE", "raise ValueError('a bug')\n")
     with pytest.raises(RuntimeError, match="a bug"):
         book.generate(1)
-    monkeypatch.setattr(book, "_GENERATE", "import sys, pathlib; (pathlib.Path(sys.argv[2]) / 'ok.json').write_text('[]')\n")
-    assert (book.generate(5) / "ok.json").exists()
+    monkeypatch.setattr(book, "_GENERATE", "import sys, pathlib; (pathlib.Path(sys.argv[2]) / 'ok.json').write_text(sys.argv[3])\n")
+    assert (book.generate(5, 4500) / "ok.json").read_text() == "4500"
+    with pytest.raises(ValueError, match="only"):
+        book.generate(5, 5000)
