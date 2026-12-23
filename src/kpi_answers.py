@@ -115,3 +115,28 @@ def kpi_series(query: Query, kpi: str, segment: dict | None = None, page: int = 
         revenue[o["month"]] += float(o["total_eur"])
     value = {"orders": lambda m: count[m], "revenue": lambda m: round(revenue[m], 2), "aov": lambda m: round(revenue[m] / count[m], 2)}[kpi]
     return {"kpi": kpi, "segment": segment or {}, "kind": "counted", "points": [{"month": m, "value": value(m)} for m in sorted(count)]}
+
+
+# ── top drivers (CPO 23.12: built before why_moved, on the reused modules, unchanged) ──
+
+MIN_ROWS = 20   # aito-why's floor: a driver from fewer customers is shown as not enough, never as a finding
+NOT_YET = "comes with \"why it moved\" (the change split by field, and what is unusual this month), which is built next"
+
+
+def drivers(client, kpi: str, segment: dict | None = None, top: int = 3) -> dict:
+    """The KPI's top drivers. Churn: churn_drivers (Aito `_relate` of churned customers to profile fields, and tenure bands), shop-wide, reused
+    unchanged; each driver with its n and `enough` (n >= MIN_ROWS). Not built yet, and said so (available: false, an empty list): drivers by segment,
+    and the drivers of revenue, margin, orders and AOV. `client` is the app's AitoClient (the reused module's own interface)."""
+    if kpi not in KPIS:
+        raise KpiChoiceError(f"kpi {kpi!r} is not one of: {', '.join(KPIS)}")
+    base = {"kpi": kpi, "segment": segment or {}, "kind": "aito"}
+    if kpi != "churn":
+        return {**base, "available": False, "reason": f"Drivers of {kpi} {NOT_YET}.", "drivers": []}
+    if segment:
+        return {**base, "available": False, "reason": "Churn drivers are measured over the whole shop; by segment they are not built yet.", "drivers": []}
+    from src.churn_drivers import get_churn_drivers   # the reused module, unchanged
+    found = get_churn_drivers(client)
+    rows = [{"field": d.field, "value": d.value, "lift": d.lift, "churn_rate": d.churn_rate, "churn_rate_overall": d.churn_rate_overall,
+             "n": d.customers, "enough": d.customers >= MIN_ROWS} for d in found.drivers[:top]]
+    return {**base, "available": True, "drivers": rows, "fields_without_effect": found.fields_without_effect,
+            "evidence": "Aito _relate of churned customers to each profile field (lift = the value's churn rate / the shop's), and churn counted per tenure band"}
