@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import math
 from collections import defaultdict
+from dataclasses import asdict
 from typing import Callable
 
 from src.churn_risk import LABEL_KNOWN_UNTIL
@@ -190,9 +191,30 @@ def _seasonal(query: Query, kpi: str, segment: dict | None, base: dict) -> dict:
             "n": got["errors_replayed"], "enough": got["errors_replayed"] >= 6}
 
 
+# ── the churn scores, once per data release (td-20261224134954634400) ──
+#
+# The forecast and the actions each need every active customer's score (2,034 `_predict`s in ~21 batches); on a cold engine the two scoring
+# at once made the churn panel 11-34 s (24.12). Kept like the analytics sections: src/cache scopes the key to the backend's namespace, and the
+# release gate drops the memory layer when the data changes; the label month in the key is the code's side of a release. Stored as plain
+# dicts, so a row from the persistent layer (JSON) gives the same ScoredCustomers.
+
+CHURN_SCORES_TTL = 6 * 3600
+
+
+def churn_scores_key() -> str:
+    from src import churn_risk
+    return f"kpi:churn-scores:{churn_risk.LATEST_MONTH}"
+
+
+def _active_scores(client) -> list:
+    from src import cache, churn_risk
+    rows = cache.get_or_compute(churn_scores_key(), lambda: [asdict(s) for s in churn_risk.score_active_customers(client)], ttl=CHURN_SCORES_TTL)
+    return [churn_risk.ScoredCustomer(**r) for r in rows]
+
+
 def forecast(client, kpi: str, segment: dict | None = None, query: Query | None = None) -> dict:
     """The KPI's next-period forecast. Churn: each active customer's own P(no order in the three months after their latest order) from Aito
-    (churn_risk.score_active_customers, unchanged), summed by retention_service.risk_summary (unchanged) into the expected number of leavers, with a
+    (churn_risk.score_active_customers, unchanged, once per release: _active_scores), summed by retention_service.risk_summary (unchanged) into the expected number of leavers, with a
     95 % interval from Σp(1−p) under independence. By pets (no declared pets is a value). Not built yet, and said so: by channel, and revenue,
     margin, orders and AOV: the seasonal range of aito_why (see _seasonal)."""
     if kpi not in KPIS:
@@ -209,7 +231,7 @@ def forecast(client, kpi: str, segment: dict | None = None, query: Query | None 
         return {**base, "kind": "aito", "available": False, "reason": "The churn forecast by channel is not built yet; by pets it is."}
     from src import churn_risk
     from src.retention_service import risk_summary
-    scored = churn_risk.score_active_customers(client)
+    scored = _active_scores(client)
     want = (segment or {}).get("pets")
     ps = [s.risk_p for s in scored if want is None or (s.pets if s.pets not in (None, "") else MISSING_VALUE["pets"]) == want]
     summary = risk_summary(ps)
@@ -245,7 +267,7 @@ def actions(client, kpi: str, segment: dict | None = None, top: int = 3) -> dict
         return {**base, "kind": "aito", "available": False, "reason": "Churn actions by channel are not built yet; by pets they are."}
     from src import churn_risk, retention_actions, retention_service
     want = (segment or {}).get("pets")
-    likely = [c for c in churn_risk.score_active_customers(client) if c.risk_p >= churn_risk.LIKELY
+    likely = [c for c in _active_scores(client) if c.risk_p >= churn_risk.LIKELY
               and (want is None or (c.pets if c.pets not in (None, "") else MISSING_VALUE["pets"]) == want)]
     _, shown = retention_service.at_risk_shown(client, likely)
     ranked = retention_actions.ranked_actions_for(client, [c.customer_id for c in shown]) if shown else {}
