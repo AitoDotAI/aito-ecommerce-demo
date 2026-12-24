@@ -77,16 +77,27 @@ CANNED_REQUESTS = [
     ("GET", "/api/kpi/v1/drivers", {"kpi": "churn"}),                          # answered (churn, shop-wide)
     ("GET", "/api/kpi/v1/drivers", {"kpi": "revenue"}),                        # available: false, a known gap (200)
     ("GET", "/api/kpi/v1/drivers", {"kpi": "churn", "segment": "channel:email"}),
+    ("GET", "/api/kpi/v1/forecast", {"kpi": "churn"}),                         # answered: Aito's expected leavers
+    ("GET", "/api/kpi/v1/forecast", {"kpi": "churn", "segment": "pets:dog"}),
+    ("GET", "/api/kpi/v1/forecast", {"kpi": "revenue"}),                       # available: false until aito_why.seasonal_range
 ]
 
 
 def canned_responses() -> list[dict]:
-    c = client_for(fake_query())
-    out = []
-    for method, path, params in CANNED_REQUESTS:
-        r = c.request(method, path, params=params)
-        out.append({"method": method, "path": path, "query": params, "status": r.status_code, "body": r.json()})
-    return out
+    # the churn forecast's scores are the fixed ones of tests/test_kpi_forecast.py, swapped in only while the canned answers are built
+    from src import churn_risk
+    from tests.test_kpi_forecast import SCORED
+    real = churn_risk.score_active_customers
+    churn_risk.score_active_customers = lambda client: list(SCORED)
+    try:
+        c = client_for(fake_query())
+        out = []
+        for method, path, params in CANNED_REQUESTS:
+            r = c.request(method, path, params=params)
+            out.append({"method": method, "path": path, "query": params, "status": r.status_code, "body": r.json()})
+        return out
+    finally:
+        churn_risk.score_active_customers = real
 
 
 def test_the_canned_api_responses_match_the_routes():
