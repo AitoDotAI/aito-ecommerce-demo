@@ -3,6 +3,13 @@
  * engine and records, per step, what the page says, its kind badges and its time to ready, with a screenshot. It does not judge the wording;
  * the report does.
  *
+ * It is also the PREFLIGHT for the session (docs/kpi-dashboard-script.md, "Before the session"): it exits 1 when a check the script relies on
+ * fails, so run it on the session laptop after starting the app and before the room opens the page:
+ *   - each step is ready within KPI_BUDGET_S (default 3 s; a slower step means the warm-up has not finished: wait and run again);
+ *   - nothing leaves localhost (fonts, analytics or anything else: requests to other hosts are recorded and aborted);
+ *   - no consent prompt on localhost, no "Couldn't load", no console error;
+ *   - no expected number of leavers on screen (Antti 24.12, item 85 (b)).
+ *
  *   PYTHONPATH=. uv run python scripts/kpi_verify_server.py --live-aito --live-reads --warm &   # wait for "warm: kpi churn scores"
  *   cd frontend && CHROME_PATH=<chrome> node scripts/kpi-session-dryrun.cjs > dryrun.json
  *
@@ -20,6 +27,11 @@ const PORT = 8614;
 const API = process.env.KPI_API ?? "http://127.0.0.1:8612";
 const BASE = `http://localhost:${PORT}`;
 const TIMEOUT = Number(process.env.KPI_TIMEOUT_MS ?? 60000);
+const BUDGET_S = Number(process.env.KPI_BUDGET_S ?? 3);
+// The page shows the count more likely to leave than not; an expected number (the sum of probabilities) stays off screen (item 85 (b)).
+const EXPECTED_LEAVERS = /Σ|\bexpected (number|to leave|leavers)|\bexpected\b[^.]{0,40}\bleav/i;
+const checks = [];
+const check = (name, ok, detail = "") => checks.push({ name, ok, ...(detail ? { detail } : {}) });
 
 function serve() {
   const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml",
@@ -59,10 +71,17 @@ const cards = (page) => page.$$eval("button[data-kpi]", (els) => els.map((e) => 
 async function fresh(browser) {
   const context = await browser.newContext({ viewport: { width: 1400, height: 1000 } });
   await context.addInitScript(() => { try { localStorage.setItem("ecom.tourSeen", "1"); } catch { /* no storage */ } });
+  const outbound = [];
+  await context.route("**/*", (route) => {
+    const u = new URL(route.request().url());
+    if (u.hostname === "localhost" && Number(u.port) === PORT) return route.continue();
+    outbound.push(u.href);
+    return route.abort();
+  });
   const page = await context.newPage();
   const errors = [];
   page.on("console", (m) => { if (m.type() === "error" && !m.text().includes("404")) errors.push(m.text()); });
-  return { context, page, errors };
+  return { context, page, errors, outbound };
 }
 
 (async () => {
@@ -73,7 +92,7 @@ async function fresh(browser) {
   const shot = (page, name) => page.screenshot({ path: path.join(SHOTS, `${name}.png`), fullPage: true });
   try {
     // 1-2: /kpis/ cold: the cards, then revenue's panel
-    let { context, page, errors } = await fresh(browser);
+    let { context, page, errors, outbound } = await fresh(browser);
     let t0 = Date.now();
     await page.goto(`${BASE}/kpis/`, { timeout: TIMEOUT, waitUntil: "commit" });   // not "load": that waits for the web fonts (fonts.gstatic.com), not the data
     await cardsReady(page);
@@ -90,22 +109,43 @@ async function fresh(browser) {
     t0 = Date.now();
     await page.click("button[data-kpi=churn]");
     await panelReadyFor(page, "churn");
-    steps.push({ step: "3 churn panel (click)", ready_s: (Date.now() - t0) / 1000, url: page.url(), blocks: await blocks(page) });
+    const churnS = (Date.now() - t0) / 1000;
+    const churnBlocks = await blocks(page);
+    steps.push({ step: "3 churn panel (click)", ready_s: churnS, url: page.url(), blocks: churnBlocks });
+    check(`cards ready within ${BUDGET_S} s`, cardsMs / 1000 <= BUDGET_S, `${cardsMs / 1000} s`);
+    check(`churn panel ready within ${BUDGET_S} s of the click`, churnS <= BUDGET_S, `${churnS} s`);
+    check("churn panel: no expected number of leavers", !churnBlocks.some((b) => EXPECTED_LEAVERS.test(b.text)),
+          churnBlocks.filter((b) => EXPECTED_LEAVERS.test(b.text)).map((b) => b.text).join(" | "));
+    check("churn panel: every block answers (no Couldn't load)", churnBlocks.every((b) => b.kind && !/couldn.t load/i.test(b.text)),
+          churnBlocks.filter((b) => !b.kind || /couldn.t load/i.test(b.text)).map((b) => b.block).join(", "));
+    check("no consent prompt on localhost", !(await page.$("[data-consent-prompt]")));
     await shot(page, "3-churn");
     steps.push({ step: "console errors (1-3)", errors });
+    check("steps 1-3: no console error", errors.length === 0, errors.join(" | "));
+    check("steps 1-3: nothing requested from another host", outbound.length === 0, outbound.join(", "));
     await context.close();
     // 4: the dog link, pasted cold
-    ({ context, page, errors } = await fresh(browser));
+    ({ context, page, errors, outbound } = await fresh(browser));
     t0 = Date.now();
     await page.goto(`${BASE}/kpis/?kpi=churn&segment=pets:dog`, { timeout: TIMEOUT, waitUntil: "commit" });
     await panelReadyFor(page, "churn");
-    steps.push({ step: "4 pets:dog link (cold tab)", ready_s: (Date.now() - t0) / 1000, url: page.url(), blocks: await blocks(page) });
+    const dogS = (Date.now() - t0) / 1000;
+    const dogBlocks = await blocks(page);
+    steps.push({ step: "4 pets:dog link (cold tab)", ready_s: dogS, url: page.url(), blocks: dogBlocks });
+    check(`pets:dog link ready within ${BUDGET_S} s`, dogS <= BUDGET_S, `${dogS} s`);
+    check("pets:dog: no expected number of leavers", !dogBlocks.some((b) => EXPECTED_LEAVERS.test(b.text)));
     await shot(page, "4-churn-dog");
     steps.push({ step: "console errors (4)", errors });
+    check("step 4: no console error", errors.length === 0, errors.join(" | "));
+    check("step 4: nothing requested from another host", outbound.length === 0, outbound.join(", "));
     await context.close();
   } finally {
     await browser.close();
     server.close();
   }
-  console.log(JSON.stringify({ at: new Date().toISOString(), steps }, null, 1));
+  const failed = checks.filter((c) => !c.ok);
+  console.log(JSON.stringify({ at: new Date().toISOString(), steps, checks }, null, 1));
+  for (const c of checks) console.error(`${c.ok ? "PASS" : "FAIL"}  ${c.name}${c.detail ? `  (${c.detail})` : ""}`);
+  console.error(`${checks.length - failed.length}/${checks.length} preflight checks passed`);
+  process.exit(failed.length ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
