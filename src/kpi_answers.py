@@ -207,20 +207,32 @@ CHURN_SCORES_WAIT_S = 20.0
 def churn_scores_key(release=None) -> str:
     """The key carries the release (data/release-env.json): the gate drops only the MEMORY layer on a new release, so without it the warm-up
     after a release could read the previous release's scores back from the persistent layer."""
+    from src import churn_risk
+    return f"kpi:churn-scores:{churn_risk.LATEST_MONTH}:{_release_fingerprint(release)}"
+
+
+def _release_fingerprint(release=None) -> str:
     import hashlib
     import json
 
-    from src import churn_risk
     from src.release_file import load_release
     release = release or load_release()
-    fingerprint = hashlib.sha256(json.dumps(release.to_dict(), sort_keys=True).encode()).hexdigest()[:12]
-    return f"kpi:churn-scores:{churn_risk.LATEST_MONTH}:{fingerprint}"
+    return hashlib.sha256(json.dumps(release.to_dict(), sort_keys=True).encode()).hexdigest()[:12]
+
+
+def churn_actions_key(pets: str | None, top: int, release=None) -> str:
+    """The churn actions answer (the 20 shown customers' rankings, 2-3 s) per pets segment and top, kept like the scores it is built from."""
+    from src import churn_risk
+    return f"kpi:churn-actions:{churn_risk.LATEST_MONTH}:{_release_fingerprint(release)}:{pets or '*'}:{top}"
 
 
 def warm_churn_scores(client) -> int:
-    """Score the active customers into the cache (src/cache_warmup.warm_all, in its background thread when the release gate turns ready), so the
-    first visitor of the churn panel after a start or a release pays no scoring. Returns how many were scored."""
-    return len(_active_scores(client))
+    """Score the active customers into the cache (src/cache_warmup.warm_all, in its background thread when the release gate turns ready), and
+    rank the whole shop's churn actions from them, so the first visitor of the churn panel after a start or a release pays neither. Returns how
+    many customers were scored."""
+    n = len(_active_scores(client))
+    actions(client, "churn")
+    return n
 
 
 def _active_scores(client) -> list:
@@ -283,23 +295,28 @@ def actions(client, kpi: str, segment: dict | None = None, top: int = 3) -> dict
         if any(n not in SEGMENT_FIELDS for n in unknown):
             raise KpiChoiceError(f"segment {unknown[0]!r} is not one of: {', '.join(SEGMENT_FIELDS)}")
         return {**base, "kind": "aito", "available": False, "reason": "Churn actions by channel are not built yet; by pets they are."}
-    from src import churn_risk, retention_actions, retention_service
+    from src import cache, churn_risk, retention_actions, retention_service
     want = (segment or {}).get("pets")
-    likely = [c for c in _active_scores(client) if c.risk_p >= churn_risk.LIKELY
-              and (want is None or (c.pets if c.pets not in (None, "") else MISSING_VALUE["pets"]) == want)]
-    _, shown = retention_service.at_risk_shown(client, likely)
-    ranked = retention_actions.ranked_actions_for(client, [c.customer_id for c in shown]) if shown else {}
-    best: dict[str, list] = {}
-    for c in shown:
-        first = ranked[c.customer_id].options[0]
-        best.setdefault(first.label, []).append(first)
-    rows = [{"label": label, "best_for": len(opts), "net_vs_none_eur": round(sum(sorted(o.net_vs_none_eur for o in opts)), 2),
-             "mean_purchase_lift_p": round(sum(sorted(o.purchase_lift_p for o in opts)) / len(opts), 3)} for label, opts in best.items()]
-    rows.sort(key=lambda r: (-r["best_for"], -r["net_vs_none_eur"], r["label"]))
-    return {**base, "kind": "aito", "available": True, "actions": rows[:top], "customers_ranked": len(shown), "likely_to_leave": len(likely),
-            "n": len(shown), "enough": len(shown) >= MIN_ROWS,
-            "evidence": (f"For the {len(shown)} likely leavers with the most spend at risk (the Retention page's list): Aito _predict of an order in "
-                         "30 days after each action against no action, net of its cost, from the shop's recorded actions; not an experiment's measurement")}
+
+    def compute() -> dict:
+        likely = [c for c in _active_scores(client) if c.risk_p >= churn_risk.LIKELY
+                  and (want is None or (c.pets if c.pets not in (None, "") else MISSING_VALUE["pets"]) == want)]
+        _, shown = retention_service.at_risk_shown(client, likely)
+        ranked = retention_actions.ranked_actions_for(client, [c.customer_id for c in shown]) if shown else {}
+        best: dict[str, list] = {}
+        for c in shown:
+            first = ranked[c.customer_id].options[0]
+            best.setdefault(first.label, []).append(first)
+        rows = [{"label": label, "best_for": len(opts), "net_vs_none_eur": round(sum(sorted(o.net_vs_none_eur for o in opts)), 2),
+                 "mean_purchase_lift_p": round(sum(sorted(o.purchase_lift_p for o in opts)) / len(opts), 3)} for label, opts in best.items()]
+        rows.sort(key=lambda r: (-r["best_for"], -r["net_vs_none_eur"], r["label"]))
+        return {**base, "kind": "aito", "available": True, "actions": rows[:top], "customers_ranked": len(shown), "likely_to_leave": len(likely),
+                "n": len(shown), "enough": len(shown) >= MIN_ROWS,
+                "evidence": (f"For the {len(shown)} likely leavers with the most spend at risk (the Retention page's list): Aito _predict of an order "
+                             "in 30 days after each action against no action, net of its cost, from the shop's recorded actions; not an experiment's "
+                             "measurement")}
+
+    return cache.get_or_compute(churn_actions_key(want, top), compute, ttl=CHURN_SCORES_TTL, wait_s=CHURN_SCORES_WAIT_S)
 
 
 # ── why it moved (the exact split from aito_why, one implementation with the accounting demo's /cfo; the Aito lift waits for a month selector) ──

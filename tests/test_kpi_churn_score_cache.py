@@ -182,3 +182,51 @@ def test_a_request_during_a_quick_warm_up_waits_for_it_instead_of_scoring_again(
 def test_get_or_compute_without_a_wait_bound_is_unchanged():
     import inspect
     assert inspect.signature(cache.get_or_compute).parameters["wait_s"].default is None
+
+
+# ── the actions answer: the 20 shown customers' rankings (2-3 s, the panel's floor after the score cache), kept the same way ──
+
+def test_the_actions_answer_is_ranked_once_per_segment_and_release():
+    client = object()
+    acts.ASKED.clear()
+    first = ka.actions(client, "churn")
+    again = ka.actions(client, "churn")
+    assert len(acts.ASKED) == 1 and again == first
+    ka.actions(client, "churn", segment={"pets": "dog"})
+    ka.actions(client, "churn", top=1)
+    assert len(acts.ASKED) == 3                                # another segment or another top is another answer
+
+
+def test_a_cached_actions_answer_read_back_as_json_is_the_same(monkeypatch):
+    client = object()
+    uncached = ka.actions(client, "churn")
+    stored = {}
+    real_set = cache.set
+    cache.clear()
+
+    def json_set(key, value, ttl=cache.DEFAULT_TTL):
+        stored[key] = json.loads(json.dumps(value))
+        real_set(key, value, ttl)
+    monkeypatch.setattr(cache, "set", json_set)
+    ka.actions(client, "churn")
+    cache.clear()
+    monkeypatch.setattr(cache, "get", lambda key: stored.get(key))
+    acts.ASKED.clear()
+    assert ka.actions(client, "churn") == uncached and acts.ASKED == []
+
+
+def test_the_warm_up_also_ranks_the_whole_shops_actions(_quiet_warmup):
+    client = _Up()
+    _quiet_warmup.warm_all(client, verbose=False)
+    acts.ASKED.clear()
+    calls = len(CALLS)
+    ka.forecast(client, "churn")
+    ka.actions(client, "churn")
+    assert acts.ASKED == [] and len(CALLS) == calls
+
+
+def test_actions_keys_carry_the_release_the_segment_and_top():
+    from src.release_file import Release
+    r1, r2 = Release(env="r", counts={"customers": 1}), Release(env="r", counts={"customers": 2})
+    assert ka.churn_actions_key(None, 3, r1) != ka.churn_actions_key(None, 3, r2)
+    assert ka.churn_actions_key("dog", 3, r1) != ka.churn_actions_key(None, 3, r1) != ka.churn_actions_key(None, 1, r1)
