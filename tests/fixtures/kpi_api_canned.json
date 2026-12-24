@@ -1,5 +1,8 @@
 {
- "about": "Canned responses of the KPI API (/api/kpi/v1, td-20261222084704024462) over the tables in tests/fixtures/kpi_answers_canned.json (and, for drivers, the FakeClient in tests/test_kpi_drivers.py; for the churn forecast and the actions, the scores, spends and action rankings in tests/test_kpi_actions.py), keyed by method, path and query, for aito-agent-frame's offline test. Pinned by tests/test_kpi_routes.py::test_the_canned_api_responses_match_the_routes; regenerate with `canned_responses()` from that file.",
+ "about": "Canned responses of the KPI API (/api/kpi/v1, td-20261222084704024462) over the tables in tests/fixtures/kpi_answers_canned.json (and, for drivers, the FakeClient in tests/test_kpi_drivers.py; for the churn forecast and the actions, the scores, spends and action rankings in tests/test_kpi_actions.py), keyed by method, path and query, for aito-agent-frame's offline test. Pinned by tests/test_kpi_routes.py::test_the_canned_api_responses_match_the_routes; regenerate with `canned_responses()` from that file. Versioned (CPO 24.12): `schema_version` goes up whenever the shape of an answer changes (a field added, removed, renamed or retyped; not when a number changes), and `shape_sha256` pins that shape. The shape is frozen only after Antti's OK of the BI set (`shape_frozen`).",
+ "schema_version": 1,
+ "shape_frozen": false,
+ "shape_sha256": "6ae5fffd3da17765acfa5233b190624105b1343c79cdc87797db1eea3455cb35",
  "responses": [
   {
    "method": "GET",
