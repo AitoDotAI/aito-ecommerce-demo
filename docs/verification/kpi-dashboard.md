@@ -97,3 +97,40 @@ again after replacing the env's tables with just those rows (customers 3,000 and
 row's p was identical to the full load's in all three test months (Σp 157.69245992908367, 120.5449557400159 and 100.15666945718138 both
 times). So on this engine the subset changes no answer, and the backtest can be repeated on a free v2.14.1 image. **Not yet run on v2.14.1:**
 the container start was not approved at the terminal; the finding above is from 2.12.2-dev+095f0b600935, two releases old.
+
+## Session dry run (2026-12-24, 18:50–18:54Z)
+
+The session script (`docs/kpi-dashboard-script.md`) walked in headless Chrome 158 by `frontend/scripts/kpi-session-dryrun.cjs`.
+- **Engine:** the local source engine `2.12.2-dev+095f0b600935`, loopback, env `ecommerce-rnd`, holding the 8 generated tables (counts read
+  back equal to the files), in a CPO slot; stopped by its recorded pid.
+- **Server:** `kpi_verify_server.py --live-aito --live-reads --warm` at #250's head. Its warm-up printed
+  `warm: kpi churn scores (7549 ms, 2034 customers)` before the first walk.
+- **Screenshots:** `docs/verification/kpi-dashboard/session-dryrun/`.
+
+| Step | Ready (3 walks) | What the page said |
+|---|---|---|
+| Cards, cold tab | 0.97 / 5.79 / 0.91 s | five cards, each **Counted**: revenue €90,843 (April 2026), margin €23,775, orders 1,201, average order €75.64, churn 23.9 % (January 2026, of 896 buyers) |
+| Revenue panel | with the cards | why it moved **Counted** (−€4,906 from March, split by channel and pet household); drivers and actions **Not available** with their reasons; next month **Arithmetic** (about €106,976, range €90,920–€137,958) |
+| Churn panel, after a click | 0.13 / 0.03 / 0.02 s | drivers: tenure 18+ 60 % against 32 % (n 635), under 6 months 10 % (n 1,052); next month: "55 of 2,034 active customers are more likely than not to stop ordering in the next three months"; actions: personalised ad best for 10 of 20 (€128.00 over no action), €10 voucher 6 (€70.58), apology and €5 credit 3 (€61.45) |
+| `?kpi=churn&segment=pets:dog`, cold tab | 0.53 / 0.52 / 0.53 s | next month 0 of 335; actions "No customer in this selection is more likely to leave than not"; drivers by segment not available, said so |
+
+No console errors other than the stub's 404s.
+
+### Changed for the session
+
+- **The expected leavers are off the screen.** The churn forecast block shows only the likely count (`churnForecastText`, `lib/kpi.ts`;
+  test in `frontend/tests/kpi.test.mts`, written failing first). The API still returns Σp and its interval, so showing them again is a page
+  change once Antti decides (verdict, option a). The earlier screenshots in `live/` show the old sentence.
+- The side panel's text no longer says "Aito's expected leavers for churn" (`lib/panel-content.ts`).
+
+### Found, not fixed here
+
+1. **The page fetches its first screen twice.** A cold `/kpis/` sends every `/series`, plus revenue's `/drivers`, `/forecast` and
+   `/actions`, twice, about 80 ms apart (a browser request log). The answers are the same, but the engine gets double the first-screen reads.
+   It also flickers: in `3-churn.png` "Why it moved" is back to its loading placeholder after it had answered (the walk read it as "Not available: Churn is a ratio…" a moment before). That is in #249's page, not #250. Ticketed.
+2. **The web fonts come from fonts.googleapis.com.** The walker first measured the cards at 6.8–10.5 s, because Playwright's default
+   navigation waits for the load event, and so for the fonts, while the data had arrived by 1.2 s. Timed from the first response instead,
+   the cards are ready in about 0.9 s, with one outlier at 5.8 s. A slow network in the room could hold the first screen the same way; the
+   script says to load the page once beforehand.
+3. **The first screen is not cached** (series and why it moved are read on every load). That costs about 0.6 s from the API on a warm
+   engine, so nothing is to be done for the session.

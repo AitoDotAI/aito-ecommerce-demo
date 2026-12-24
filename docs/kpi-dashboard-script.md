@@ -1,85 +1,91 @@
 # Session script: the KPI dashboard with an Aito layer (DRAFT, about 6 minutes)
 
-**Status:** draft, held with the BI stack (#244–#250) for Antti's OK; td-20261222084704024462. For a BI audience whose question is *what does
-Aito add to the dashboard a shop already has?* The verdict behind it: `docs/notes/2026-12-24-bi-dashboard-verdict.md`. Numbers below are the
-generated shop's on the local engine (24.12); the dry run re-reads each one, and the script says the number the page shows, never one from
+**Status:** draft, held with the BI stack (#244–#250) for Antti's OK; td-20261222084704024462. The centre of a one-hour session: a recap
+before it, the audience's questions and the ask after it. Written for a BI audience whose question is *what does Aito add to the dashboard
+a shop already has, and how much setup does it take?* The verdict behind it: `docs/notes/2026-12-24-bi-dashboard-verdict.md`. Dry-run
+24.12 on the generated shop (`docs/verification/kpi-dashboard.md`, section "Session dry run"); read the page's numbers aloud, not the ones
 here.
 
-**The line to land:** a dashboard says *what* happened; Aito says *who* is behind it and *what to do*, and the page says which is which.
+**The line to land:** a dashboard says *what* happened; Aito says *what to do this week*, and *who* it is for; the page says which is which.
 
 ## Before the session
 
-- **Start the app well ahead** (at least a minute before anyone opens the page): the start warms the churn scores and actions in the
-  background (about 15 s on a quiet 4-CPU box), and reads in that window are slow (the first screen took 12 s once). Open `/kpis/` once
-  yourself after the warm-up line `warm: kpi churn scores` has printed.
-- Have three tabs: `/kpis/`, `/kpis/?kpi=churn`, `/kpis/?kpi=churn&segment=pets:dog`.
-- **The expected-leavers line** (the churn forecast's "about N … expected to stop ordering") depends on Antti's decision (verdict, option a or
-  b). Until it is made, do not read that number aloud as a forecast: say the likely count and the list (step 3).
+- **Start the app well ahead**, at least a few minutes before the room opens it. The start warms the churn scores and actions in the
+  background (7.5–14 s measured); reads in the ~15 s after a start are slow. Open `/kpis/` once yourself after that.
+- **The fonts come from Google.** A slow network can hold the first screen several seconds (one dry run: 5.8 s against 0.9 s). Load the
+  page once on the room's network.
+- Tabs: `/kpis/?kpi=churn`, `/kpis/`, `/kpis/?kpi=churn&segment=pets:dog`.
+- **No expected-leavers number on screen.** The page shows only the count of customers more likely to leave than not; the expected number
+  undercounted in its backtest, and showing it waits for Antti's decision. Do not read one out.
+- Generated data only. If the audience's own data is used later, it is with pseudonymised ids only and after data handling is agreed: never
+  in this session.
 
-## 1. The cards: the shop's own sums (45 seconds)
+## 1. What do I do this week? (1½ minutes)
 
-Open `/kpis/`. Five cards: revenue, margin, orders, average order, churn, each with a sparkline.
+Open the churn tab. Go straight to block 4, **Top actions** (badge **Aito**):
 
-> "These are the numbers your dashboard already has. Each card says **Counted**: the shop's own sums, no model."
+> "Twenty customers with the most spend at risk are likely to stop ordering. For ten of them a personalised ad is the best next step, worth
+> about €128 over doing nothing; for six a €10 voucher; for three an apology with a €5 credit." (read the page's lines)
 
-Point at the badge, not the number. Hover a sparkline: the month and value.
+Then block 3, **Next month**: "55 of 2,034 active customers are more likely than not to stop ordering in the next three months" (the page's
+numbers). That is who the actions are for.
 
-## 2. Why revenue moved: exact, and honestly not Aito (45 seconds)
+> "Each customer is ranked on their own: every action against no action, net of its cost, from the actions this shop has recorded before. It
+> is Aito's estimate from the shop's history, not an experiment."
 
-The panel on the right, block 1, **Why it moved**: the latest month's change split by channel and pet household, "adds up to the change, to
-the cent". Badge: **Arithmetic**.
+## 2. Why: the drivers, briefly (45 seconds)
 
-> "Any BI tool with a breakdown does this. We show it because the page and the agent give the same answer from one module, not because it is
-> Aito."
+Block 2, **Top drivers**: each driver's churn rate against the shop's, with n. On the generated shop: tenure 18 months or more, 60 % against
+32 % (n 635); under 6 months, 10 % (n 1,052). If asked why long-tenure customers churn more: it is the generated data's pattern, and churn
+counts from the last order.
 
-Blocks 2 and 4 for revenue say **Not available** with the reason: no recorded actions for revenue. Say it plainly:
+Do not go into model internals; if asked, "it is the shop's own rows, queried directly; nothing is trained separately".
 
-> "We do not pretend. Aito needs recorded actions to say what to do about revenue; this shop records only actions for bringing customers back."
+## 3. How much definition does this need? (1½ minutes)
 
-## 3. Churn: where Aito is real (2½ minutes)
+The visible answer, in three lines (say them; point at the badges):
 
-Click the churn card (or the second tab).
+1. **The shop's tables, loaded as they are**: customers, orders and their lines, a monthly row per customer, and the actions the shop has
+   recorded with their outcome. No model is trained or tuned; Aito answers from these rows.
+2. **Five KPI definitions** written once (revenue, margin, orders, average order, churn), and **two segment fields** (channel, pets). Churn
+   is defined as no order in the three months after a customer's latest one.
+3. **The page and the agent ask the same API** (`/api/kpi/v1`), so the definitions live in one place.
 
-- **Top drivers** (badge **Aito**): each with its rate against the shop's and n. On the generated shop the strongest is tenure 18 months or
-  more (churn 60 % against 32 %, n 635). If asked why long-tenure customers churn more: it is the generated data's pattern, churn counts from
-  the last order.
-- **Next month**: *say the likely count*, "N customers are more likely to leave than not", not the expected-leavers number, unless Antti chose
-  option (a); then read it with its backtest line.
-- **Top actions**: "for the 20 likely leavers with the most spend at risk, a personalised ad is best for 10 of them, plus €128 over doing
-  nothing" (read the page's numbers). Each customer is ranked on their own, against no action, net of the action's cost.
+The "ready template" moment: open `/kpis/` (revenue). Same five cards, same four blocks, every block badged.
 
-> "Your dashboard can't produce any of these three from a monthly table. Aito learns them from the shop's own rows, and every one carries its
-> evidence and n."
+> "For another shop, this view is the same template: map its tables to these, and every block either answers or says why it can't."
 
-## 4. One segment, one link (45 seconds)
+Revenue's blocks 2 and 4 say **Not available**, with the reason (no actions recorded for revenue). Say it plainly: "Aito needs recorded
+actions to say what to do; this shop records them only for bringing customers back."
 
-Choose pets: dog (or the third tab). The URL carries it; paste it to show it opens the same view cold.
+## 4. What your dashboard already does (45 seconds)
 
-> "Same question, a narrower group, a different answer. For dog households no customer is more likely to leave than not, and the page says
-> so instead of showing an empty table."
+Still on revenue. Block 1, **Why it moved** (badge **Counted**): the latest month's change split by channel and pet household, adding up to
+the change to the cent. Block 3, **Next month** (badge **Arithmetic**): the same month a year earlier scaled by the trend, with a range.
 
-## 5. The agent asks the same API (30 seconds, only if the agent is set up)
+> "Any BI tool does these two. We show them so the baseline is honest, and the badges say they are not Aito."
 
-The page and the agent tool read `/api/kpi/v1`, so the agent cannot say something the page does not. Don't demo a live agent here unless it
-has been rehearsed the same day.
+## 5. One segment, one link (45 seconds)
+
+The dog tab (or choose pets: dog). The link opens the same view cold.
+
+> "A narrower group, a different answer: no dog household is more likely to leave than not, and the page says so instead of an empty
+> table." Drivers by segment say they are not built yet.
 
 ## Close (20 seconds)
 
-> "Counted, arithmetic, Aito: the badges tell your customer which is which. Aito's part is the who and the what-to-do, and for this shop it is
-> churn."
+> "Counted, arithmetic, Aito: the badges tell your customer which is which. Aito's part is what to do this week, and for whom."
+
+Then the questions and the ask (the session lead's part, not this script).
 
 ## Not claimed
 
-Drivers or actions for revenue, margin, orders or the average order; what is unusual this month (held, aito-accounting-demo #143); any
-number as an experiment's measurement.
+Drivers or actions for revenue, margin, orders or the average order; drivers by segment; what is unusual this month (held,
+aito-accounting-demo #143); any number as an experiment's measurement; an expected number of leavers.
 
 ## Quick recovery
 
-- **A block says "Couldn't load"**: the other blocks still answer; reload once. If the churn panel is slow (over 5 s), the warm-up has not
-  run: say "it's scoring 2,000 customers" and carry on with step 4.
-- **Banner "Sandbox: not served"**: only in the verification server; the app does not show it.
-
-## Dry run checklist
-
-For each step: the number on the page, its badge, its time to ready. Record the engine build, the start time and the warm-up line, and any
-wording a viewer would stumble on.
+- **A block says "Couldn't load"**: the other blocks still answer; reload once.
+- **The churn blocks take more than a few seconds**: the warm-up has not run (the app was just started). Say "it is scoring 2,000
+  customers" and go to step 3 meanwhile.
+- **The first screen is blank for seconds**: the fonts; it fills in. Load once beforehand on the room's network.

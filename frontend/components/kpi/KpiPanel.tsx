@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 import KindBadge from "@/components/kpi/KindBadge";
 import {
-  changeText, formatKpi, KPI_LABEL, monthLabel, probabilityText,
+  changeText, churnForecastText, formatKpi, KPI_LABEL, monthLabel, probabilityText,
   type Actions, type Answer, type ChurnForecast, type Drivers, type Kind, type Kpi, type SeasonalForecast, type WhyMoved,
 } from "@/lib/kpi";
 
@@ -96,11 +96,7 @@ export default function KpiPanel({ kpi, answers }: { kpi: Kpi; answers: PanelAns
             const f = forecast as ChurnForecast;
             return (
               <>
-                <div style={{ fontSize: 13 }}>
-                  About <strong>{Math.round(f.expected_to_leave).toLocaleString("en-GB")}</strong> of {f.active_customers.toLocaleString("en-GB")} active
-                  customers are expected to stop ordering in {f.horizon} ({Math.round(f.interval[0])}–{Math.round(f.interval[1])}, {f.interval_note});{" "}
-                  {f.likely_to_leave} are more likely to leave than not.
-                </div>
+                <div style={{ fontSize: 13 }} data-churn-forecast>{churnForecastText(f)}.</div>
                 <div className="card-sub" style={{ marginTop: 6 }}>{f.evidence}.</div>
               </>
             );

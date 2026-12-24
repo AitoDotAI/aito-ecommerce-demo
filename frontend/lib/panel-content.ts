@@ -414,7 +414,7 @@ export function kpiPanel(): AitoPanelConfig {
     description:
       `Each KPI is <strong>counted</strong> from the shop's rows with ` +
       `<code style="color:var(--aito-teal);">_search</code>. Beside it: why it moved (an exact split, counted), ` +
-      `next month (an <strong>arithmetic</strong> seasonal range, or Aito's expected leavers for churn), and churn's drivers ` +
+      `next month (an <strong>arithmetic</strong> seasonal range, or, for churn, how many customers Aito finds more likely to leave than not), and churn's drivers ` +
       `(<code style="color:var(--aito-teal);">_relate</code>) and actions ` +
       `(<code style="color:var(--aito-teal);">_predict</code> against no action). Every block says which kind it is. ` +
       `The same answers serve the agent tool, from <code>/api/kpi/v1</code>.`,
