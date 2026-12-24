@@ -80,15 +80,21 @@ CANNED_REQUESTS = [
     ("GET", "/api/kpi/v1/forecast", {"kpi": "churn"}),                         # answered: Aito's expected leavers
     ("GET", "/api/kpi/v1/forecast", {"kpi": "churn", "segment": "pets:dog"}),
     ("GET", "/api/kpi/v1/forecast", {"kpi": "revenue"}),                       # available: false until aito_why.seasonal_range
+    ("GET", "/api/kpi/v1/actions", {"kpi": "churn"}),                          # answered: the best action per likely leaver, counted
+    ("GET", "/api/kpi/v1/actions", {"kpi": "revenue"}),                        # available: false (no recorded actions)
 ]
 
 
 def canned_responses() -> list[dict]:
-    # the churn forecast's scores are the fixed ones of tests/test_kpi_forecast.py, swapped in only while the canned answers are built
-    from src import churn_risk
-    from tests.test_kpi_forecast import SCORED
-    real = churn_risk.score_active_customers
+    # the churn scores, spends and per-customer action rankings are the fakes of tests/test_kpi_actions.py, swapped in only while the canned
+    # answers are built
+    from src import churn_risk, retention_actions, retention_service
+    # (one score list, SCORED of tests/test_kpi_actions.py, serves both the churn forecast and the actions)
+    from tests.test_kpi_actions import SCORED, SPEND, _ranked
+    real = (churn_risk.score_active_customers, retention_service.spend_last_12_months, retention_actions.ranked_actions_for)
     churn_risk.score_active_customers = lambda client: list(SCORED)
+    retention_service.spend_last_12_months = lambda client, ids: {i: SPEND[i] for i in ids}
+    retention_actions.ranked_actions_for = _ranked
     try:
         c = client_for(fake_query())
         out = []
@@ -97,7 +103,7 @@ def canned_responses() -> list[dict]:
             out.append({"method": method, "path": path, "query": params, "status": r.status_code, "body": r.json()})
         return out
     finally:
-        churn_risk.score_active_customers = real
+        churn_risk.score_active_customers, retention_service.spend_last_12_months, retention_actions.ranked_actions_for = real
 
 
 def test_the_canned_api_responses_match_the_routes():
