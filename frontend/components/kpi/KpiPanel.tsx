@@ -97,8 +97,8 @@ export default function KpiPanel({ kpi, answers }: { kpi: Kpi; answers: PanelAns
             return (
               <>
                 <div style={{ fontSize: 13 }}>
-                  About <strong>{f.expected_to_leave.toLocaleString("en-GB")}</strong> of {f.active_customers.toLocaleString("en-GB")} active
-                  customers are expected to stop ordering in {f.horizon} ({f.interval[0]}–{f.interval[1]}, {f.interval_note});{" "}
+                  About <strong>{Math.round(f.expected_to_leave).toLocaleString("en-GB")}</strong> of {f.active_customers.toLocaleString("en-GB")} active
+                  customers are expected to stop ordering in {f.horizon} ({Math.round(f.interval[0])}–{Math.round(f.interval[1])}, {f.interval_note});{" "}
                   {f.likely_to_leave} are more likely to leave than not.
                 </div>
                 <div className="card-sub" style={{ marginTop: 6 }}>{f.evidence}.</div>
