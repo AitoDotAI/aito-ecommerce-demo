@@ -84,6 +84,13 @@ def spend_last_12_months(client: AitoClient, customer_ids: list[str]) -> dict[st
     return spend
 
 
+def at_risk_shown(client: AitoClient, likely: list[ScoredCustomer]) -> tuple[dict[str, float], list[ScoredCustomer]]:
+    """The customers the page lists and ranks actions for: of the likely leavers, the AT_RISK_SHOWN with the most spend at risk (p × the last 12
+    months' spend). Also used by the KPI dashboard's actions (kpi_answers.actions), so both show the same customers."""
+    spend = spend_last_12_months(client, [c.customer_id for c in likely]) if likely else {}
+    return spend, sorted(likely, key=lambda c: -c.risk_p * spend[c.customer_id])[:AT_RISK_SHOWN]
+
+
 def risk_summary(ps: list[float]) -> dict:
     """From ONE list of churn scores: the count the card shows (more likely than not: p ≥ LIKELY), the number EXPECTED to leave (Σp, which on a mostly
     healthy base can be several times the count; dev3's E6 question, 22.12) and the deciles of p ([0, 0.1), …, [0.9, 1.0]; 1.0 in the top one).
@@ -98,8 +105,7 @@ def get_retention(client: AitoClient) -> RetentionResponse:
     started = time.perf_counter()
     scored = score_active_customers(client)
     likely = [c for c in scored if c.risk_p >= LIKELY]
-    spend = spend_last_12_months(client, [c.customer_id for c in likely]) if likely else {}
-    shown = sorted(likely, key=lambda c: -c.risk_p * spend[c.customer_id])[:AT_RISK_SHOWN]
+    spend, shown = at_risk_shown(client, likely)
     whys = explain(client, shown)
     pets = household_pets(client, shown)
     offers = offers_for(client, {cid: p.split() for cid, p in pets.items()})

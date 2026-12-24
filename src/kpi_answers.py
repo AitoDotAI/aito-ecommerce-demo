@@ -217,3 +217,42 @@ def forecast(client, kpi: str, segment: dict | None = None, query: Query | None 
             "interval_note": "a 95 % range if customers leave independently of each other",
             "risk_deciles": summary["risk_deciles"], "n": n, "enough": n >= MIN_ROWS,
             "evidence": "Aito _predict churned_in_3_months for each active customer's latest order (the population: months whose follow-up is known)"}
+
+
+# ── actions (churn: the Retention page's own customers and its own per-customer ranking, reused; no other KPI has recorded actions) ──
+
+def actions(client, kpi: str, segment: dict | None = None, top: int = 3) -> dict:
+    """Which action is best for how many of the likely leavers. The customers are the Retention page's (retention_service.at_risk_shown: the likely
+    leavers, p >= LIKELY, with the most spend at risk), within the pets segment when one is given; each one's actions are ranked by
+    retention_actions.ranked_actions_for (Aito's _predict of an order in 30 days after the action against none, net of the action's cost), both
+    unchanged. Per action: for how many it is best, what it adds over no action for them in euros, and its mean lift in P(order). "No action" is
+    counted like any action. Aito's estimate from the shop's recorded actions, not an experiment's measurement. Other KPIs, and churn by channel,
+    say they are not available."""
+    if kpi not in KPIS:
+        raise KpiChoiceError(f"kpi {kpi!r} is not one of: {', '.join(KPIS)}")
+    base = {"kpi": kpi, "segment": segment or {}, "actions": []}
+    if kpi != "churn":
+        return {**base, "kind": "aito", "available": False,
+                "reason": f"No action has been recorded for {kpi}: the shop's recorded actions are the ones for bringing customers back, so actions are answered for churn."}
+    unknown = [n for n in (segment or {}) if n != "pets"]
+    if unknown:
+        if any(n not in SEGMENT_FIELDS for n in unknown):
+            raise KpiChoiceError(f"segment {unknown[0]!r} is not one of: {', '.join(SEGMENT_FIELDS)}")
+        return {**base, "kind": "aito", "available": False, "reason": "Churn actions by channel are not built yet; by pets they are."}
+    from src import churn_risk, retention_actions, retention_service
+    want = (segment or {}).get("pets")
+    likely = [c for c in churn_risk.score_active_customers(client) if c.risk_p >= churn_risk.LIKELY
+              and (want is None or (c.pets if c.pets not in (None, "") else MISSING_VALUE["pets"]) == want)]
+    _, shown = retention_service.at_risk_shown(client, likely)
+    ranked = retention_actions.ranked_actions_for(client, [c.customer_id for c in shown]) if shown else {}
+    best: dict[str, list] = {}
+    for c in shown:
+        first = ranked[c.customer_id].options[0]
+        best.setdefault(first.label, []).append(first)
+    rows = [{"label": label, "best_for": len(opts), "net_vs_none_eur": round(sum(sorted(o.net_vs_none_eur for o in opts)), 2),
+             "mean_purchase_lift_p": round(sum(sorted(o.purchase_lift_p for o in opts)) / len(opts), 3)} for label, opts in best.items()]
+    rows.sort(key=lambda r: (-r["best_for"], -r["net_vs_none_eur"], r["label"]))
+    return {**base, "kind": "aito", "available": True, "actions": rows[:top], "customers_ranked": len(shown), "likely_to_leave": len(likely),
+            "n": len(shown), "enough": len(shown) >= MIN_ROWS,
+            "evidence": (f"For the {len(shown)} likely leavers with the most spend at risk (the Retention page's list): Aito _predict of an order in "
+                         "30 days after each action against no action, net of its cost, from the shop's recorded actions; not an experiment's measurement")}

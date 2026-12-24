@@ -1,5 +1,5 @@
 {
- "about": "Canned responses of the KPI API (/api/kpi/v1, td-20261222084704024462) over the tables in tests/fixtures/kpi_answers_canned.json (and, for drivers, the FakeClient in tests/test_kpi_drivers.py; for the churn forecast, the scores SCORED in tests/test_kpi_forecast.py), keyed by method, path and query, for aito-agent-frame's offline test. Pinned by tests/test_kpi_routes.py::test_the_canned_api_responses_match_the_routes; regenerate with `canned_responses()` from that file.",
+ "about": "Canned responses of the KPI API (/api/kpi/v1, td-20261222084704024462) over the tables in tests/fixtures/kpi_answers_canned.json (and, for drivers, the FakeClient in tests/test_kpi_drivers.py; for the churn forecast and the actions, the scores, spends and action rankings in tests/test_kpi_actions.py), keyed by method, path and query, for aito-agent-frame's offline test. Pinned by tests/test_kpi_routes.py::test_the_canned_api_responses_match_the_routes; regenerate with `canned_responses()` from that file.",
  "responses": [
   {
    "method": "GET",
@@ -322,24 +322,24 @@
     "available": true,
     "horizon": "the next three months",
     "active_customers": 5,
-    "expected_to_leave": 2.0,
-    "likely_to_leave": 2,
+    "expected_to_leave": 3.0,
+    "likely_to_leave": 4,
     "interval": [
-     0.2,
-     3.8
+     1.0,
+     4.9
     ],
     "interval_note": "a 95 % range if customers leave independently of each other",
     "risk_deciles": [
      0,
+     0,
+     1,
+     0,
+     0,
      1,
      1,
      1,
      0,
-     0,
-     1,
-     0,
-     1,
-     0
+     1
     ],
     "n": 5,
     "enough": false,
@@ -362,12 +362,12 @@
     "kind": "aito",
     "available": true,
     "horizon": "the next three months",
-    "active_customers": 2,
-    "expected_to_leave": 1.0,
-    "likely_to_leave": 1,
+    "active_customers": 3,
+    "expected_to_leave": 1.8,
+    "likely_to_leave": 2,
     "interval": [
-     0.0,
-     2.0
+     0.5,
+     3.0
     ],
     "interval_note": "a 95 % range if customers leave independently of each other",
     "risk_deciles": [
@@ -378,11 +378,11 @@
      0,
      0,
      0,
-     0,
      1,
-     0
+     0,
+     1
     ],
-    "n": 2,
+    "n": 3,
     "enough": false,
     "evidence": "Aito _predict churned_in_3_months for each active customer's latest order (the population: months whose follow-up is known)"
    }
@@ -401,6 +401,61 @@
     "method_note": "Arithmetic, from the shop's own history: not an Aito prediction.",
     "available": false,
     "reason": "Needs at least a year and a quarter of history."
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/kpi/v1/actions",
+   "query": {
+    "kpi": "churn"
+   },
+   "status": 200,
+   "body": {
+    "kpi": "churn",
+    "segment": {},
+    "actions": [
+     {
+      "label": "Email",
+      "best_for": 2,
+      "net_vs_none_eur": 10.0,
+      "mean_purchase_lift_p": 0.09
+     },
+     {
+      "label": "\u20ac5 voucher",
+      "best_for": 1,
+      "net_vs_none_eur": 3.0,
+      "mean_purchase_lift_p": 0.07
+     },
+     {
+      "label": "No action",
+      "best_for": 1,
+      "net_vs_none_eur": 0.0,
+      "mean_purchase_lift_p": 0.0
+     }
+    ],
+    "kind": "aito",
+    "available": true,
+    "customers_ranked": 4,
+    "likely_to_leave": 4,
+    "n": 4,
+    "enough": false,
+    "evidence": "For the 4 likely leavers with the most spend at risk (the Retention page's list): Aito _predict of an order in 30 days after each action against no action, net of its cost, from the shop's recorded actions; not an experiment's measurement"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/kpi/v1/actions",
+   "query": {
+    "kpi": "revenue"
+   },
+   "status": 200,
+   "body": {
+    "kpi": "revenue",
+    "segment": {},
+    "actions": [],
+    "kind": "aito",
+    "available": false,
+    "reason": "No action has been recorded for revenue: the shop's recorded actions are the ones for bringing customers back, so actions are answered for churn."
    }
   }
  ]
