@@ -13,10 +13,15 @@ here.
 
 - **Start the app well ahead**, at least a few minutes before the room opens it. The start warms the churn scores and actions in the
   background (7.5–14 s measured); reads in the ~15 s after a start are slow. Open `/kpis/` once yourself after that.
+- **Run the preflight** on the session laptop once the app is up (with the built export and the KPI API on 8612):
+  `cd frontend && CHROME_PATH=<chrome> node scripts/kpi-session-dryrun.cjs > preflight.json`. It walks steps 1, 3 and 5 below in a real
+  Chrome and exits 1 when a step takes more than 3 s (`KPI_BUDGET_S`; the warm-up has not finished: wait and run it again), when anything is
+  requested from another host, on a consent prompt, a "Couldn't load", a console error, or an expected number of leavers on screen. It
+  prints one PASS/FAIL line per check. On the fixture server 24.12: 11/11, cards 0.4 s.
 - The fonts are served by the app itself (#251), so the room's network no longer holds the first screen. Still load the page once on it.
 - Tabs: `/kpis/?kpi=churn`, `/kpis/`, `/kpis/?kpi=churn&segment=pets:dog`.
 - **No expected-leavers number on screen.** The page shows only the count of customers more likely to leave than not; the expected number
-  undercounted in its backtest, and showing it waits for Antti's decision. Do not read one out.
+  undercounted in its backtest, and Antti decided 24.12 to keep it off screen (item 85 (b)). Do not read one out.
 - Generated data only. If the audience's own data is used later, it is with pseudonymised ids only and after data handling is agreed: never
   in this session.
 
