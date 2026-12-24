@@ -82,6 +82,10 @@ CANNED_REQUESTS = [
     ("GET", "/api/kpi/v1/forecast", {"kpi": "revenue"}),                       # available: false until aito_why.seasonal_range
     ("GET", "/api/kpi/v1/actions", {"kpi": "churn"}),                          # answered: the best action per likely leaver, counted
     ("GET", "/api/kpi/v1/actions", {"kpi": "revenue"}),                        # available: false (no recorded actions)
+    ("GET", "/api/kpi/v1/why-moved", {"kpi": "revenue", "month": "2025-12"}),  # answered: the exact split by channel and pets
+    ("GET", "/api/kpi/v1/why-moved", {"kpi": "margin", "month": "2025-12", "segment": "pets:dog"}),
+    ("GET", "/api/kpi/v1/why-moved", {"kpi": "aov", "month": "2025-12"}),      # available: false (a ratio)
+    ("GET", "/api/kpi/v1/why-moved", {"kpi": "revenue", "month": "2025-11"}),  # 400: no month before it, with the choices
 ]
 
 

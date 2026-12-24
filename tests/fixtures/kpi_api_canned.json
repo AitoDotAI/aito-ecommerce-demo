@@ -457,6 +457,153 @@
     "available": false,
     "reason": "No action has been recorded for revenue: the shop's recorded actions are the ones for bringing customers back, so actions are answered for churn."
    }
+  },
+  {
+   "method": "GET",
+   "path": "/api/kpi/v1/why-moved",
+   "query": {
+    "kpi": "revenue",
+    "month": "2025-12"
+   },
+   "status": 200,
+   "body": {
+    "kpi": "revenue",
+    "segment": {},
+    "month": "2025-12",
+    "previous_month": "2025-11",
+    "kind": "counted",
+    "unusual": {
+     "kind": "aito",
+     "available": false,
+     "reason": "Aito's \"what is unusual this month\" (the shared aito_why lift) selects a month by a YYYY-MM-DD date field, and this shop's orders hold a YYYY-MM month; it waits for a month-field option in the package, requested from the accounting lane."
+    },
+    "available": true,
+    "this_month": 60.0,
+    "previous": 80.0,
+    "change": -20.0,
+    "by": {
+     "channel": [
+      {
+       "value": "email",
+       "this_month": 0.0,
+       "previous_month": 50.0,
+       "change": -50.0
+      },
+      {
+       "value": "paid_search",
+       "this_month": 60.0,
+       "previous_month": 30.0,
+       "change": 30.0
+      }
+     ],
+     "pets": [
+      {
+       "value": "dog",
+       "this_month": 20.0,
+       "previous_month": 50.0,
+       "change": -30.0
+      },
+      {
+       "value": "cat",
+       "this_month": 40.0,
+       "previous_month": 30.0,
+       "change": 10.0
+      }
+     ]
+    },
+    "values": {
+     "channel": 2,
+     "pets": 2
+    },
+    "evidence": "the shop's own rows, summed in whole cents and split by each segment field (aito_why.split_change); the parts add up to the change"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/kpi/v1/why-moved",
+   "query": {
+    "kpi": "margin",
+    "month": "2025-12",
+    "segment": "pets:dog"
+   },
+   "status": 200,
+   "body": {
+    "kpi": "margin",
+    "segment": {
+     "pets": "dog"
+    },
+    "month": "2025-12",
+    "previous_month": "2025-11",
+    "kind": "counted",
+    "unusual": {
+     "kind": "aito",
+     "available": false,
+     "reason": "Aito's \"what is unusual this month\" (the shared aito_why lift) selects a month by a YYYY-MM-DD date field, and this shop's orders hold a YYYY-MM month; it waits for a month-field option in the package, requested from the accounting lane."
+    },
+    "available": true,
+    "this_month": 5.0,
+    "previous": 20.0,
+    "change": -15.0,
+    "by": {
+     "channel": [
+      {
+       "value": "email",
+       "this_month": 0.0,
+       "previous_month": 20.0,
+       "change": -20.0
+      },
+      {
+       "value": "paid_search",
+       "this_month": 5.0,
+       "previous_month": 0.0,
+       "change": 5.0
+      }
+     ]
+    },
+    "values": {
+     "channel": 2
+    },
+    "evidence": "the shop's own rows, summed in whole cents and split by each segment field (aito_why.split_change); the parts add up to the change"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/kpi/v1/why-moved",
+   "query": {
+    "kpi": "aov",
+    "month": "2025-12"
+   },
+   "status": 200,
+   "body": {
+    "kpi": "aov",
+    "segment": {},
+    "month": "2025-12",
+    "previous_month": "2025-11",
+    "kind": "counted",
+    "unusual": {
+     "kind": "aito",
+     "available": false,
+     "reason": "Aito's \"what is unusual this month\" (the shared aito_why lift) selects a month by a YYYY-MM-DD date field, and this shop's orders hold a YYYY-MM month; it waits for a month-field option in the package, requested from the accounting lane."
+    },
+    "available": false,
+    "by": {},
+    "reason": "aov is a ratio, not a sum of parts, so its change cannot be split exactly; see revenue and orders."
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/kpi/v1/why-moved",
+   "query": {
+    "kpi": "revenue",
+    "month": "2025-11"
+   },
+   "status": 400,
+   "body": {
+    "error": {
+     "code": "choice",
+     "message": "month '2025-11' has no month before it in the data; one of: 2025-12"
+    }
+   }
   }
  ]
 }
