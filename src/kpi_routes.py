@@ -77,4 +77,8 @@ def make_router(query_factory: Callable[[], ka.Query], page: int = ka.PAGE, clie
             return _error(503, "read", "the actions need the app's Aito client, which this server was not given")
         return _answer(lambda: ka.actions(client_factory(), kpi, _segment(segment), top))
 
+    @router.get("/why-moved")
+    def why_moved(kpi: str = "", month: str = "", segment: str | None = None, top: int = 3):
+        return _answer(lambda: ka.why_moved(query_factory(), kpi, month, _segment(segment), top, page))
+
     return router

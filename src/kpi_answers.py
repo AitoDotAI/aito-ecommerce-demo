@@ -100,12 +100,9 @@ def kpi_series(query: Query, kpi: str, segment: dict | None = None, page: int = 
     orders = [o for o in read_rows(query, "orders", ["order_id", "customer_id", "month", "total_eur"], page) if o["customer_id"] in keep]
     month_of = {o["order_id"]: o["month"] for o in orders}
     if kpi == "margin":
-        price = {s["product_state_id"]: float(s["price_eur"]) for s in read_rows(query, "product_states", ["product_state_id", "price_eur"], page)}
-        cost = {i["sku"]: float(i["unit_cost_eur"]) for i in read_rows(query, "inventory", ["sku", "unit_cost_eur"], page)}
         by_month: dict[str, float] = defaultdict(float)
-        for ln in read_rows(query, "order_lines", ["order_id", "product_sku", "qty", "returned", "product_state"], page):
-            if ln["order_id"] in month_of and not ln["returned"]:
-                by_month[month_of[ln["order_id"]]] += (price[ln["product_state"]] - cost[ln["product_sku"]]) * int(ln["qty"])
+        for order_id, amount in _margin_lines(query, month_of, page):
+            by_month[month_of[order_id]] += amount
         points = [{"month": m, "value": round(v, 2)} for m, v in sorted(by_month.items())]
         return {"kpi": kpi, "segment": segment or {}, "kind": "counted", "points": points}
 
@@ -116,6 +113,16 @@ def kpi_series(query: Query, kpi: str, segment: dict | None = None, page: int = 
         revenue[o["month"]] += float(o["total_eur"])
     value = {"orders": lambda m: count[m], "revenue": lambda m: round(revenue[m], 2), "aov": lambda m: round(revenue[m] / count[m], 2)}[kpi]
     return {"kpi": kpi, "segment": segment or {}, "kind": "counted", "points": [{"month": m, "value": value(m)} for m in sorted(count)]}
+
+
+def _margin_lines(query: Query, orders: dict, page: int = PAGE) -> list[tuple[str, float]]:
+    """(order id, gross profit) of each kept line of the given orders: (the price of its product state − the unit cost) × qty; a returned line
+    has none. The one definition of margin, for the series and for why it moved."""
+    price = {s["product_state_id"]: float(s["price_eur"]) for s in read_rows(query, "product_states", ["product_state_id", "price_eur"], page)}
+    cost = {i["sku"]: float(i["unit_cost_eur"]) for i in read_rows(query, "inventory", ["sku", "unit_cost_eur"], page)}
+    return [(ln["order_id"], (price[ln["product_state"]] - cost[ln["product_sku"]]) * int(ln["qty"]))
+            for ln in read_rows(query, "order_lines", ["order_id", "product_sku", "qty", "returned", "product_state"], page)
+            if ln["order_id"] in orders and not ln["returned"]]
 
 
 # ── top drivers (CPO 23.12: built before why_moved, on the reused modules, unchanged) ──
@@ -256,3 +263,51 @@ def actions(client, kpi: str, segment: dict | None = None, top: int = 3) -> dict
             "n": len(shown), "enough": len(shown) >= MIN_ROWS,
             "evidence": (f"For the {len(shown)} likely leavers with the most spend at risk (the Retention page's list): Aito _predict of an order in "
                          "30 days after each action against no action, net of its cost, from the shop's recorded actions; not an experiment's measurement")}
+
+
+# ── why it moved (the exact split from aito_why, one implementation with the accounting demo's /cfo; the Aito lift waits for a month selector) ──
+
+SPLIT_KPIS = ("revenue", "margin", "orders")
+NO_SEGMENT_VALUE = "no value"
+UNUSUAL_NOT_YET = ("Aito's \"what is unusual this month\" (the shared aito_why lift) selects a month by a YYYY-MM-DD date field, and this shop's orders "
+                   "hold a YYYY-MM month; it waits for a month-field option in the package, requested from the accounting lane")
+
+
+def why_moved(query: Query, kpi: str, month: str, segment: dict | None = None, top: int = 3, page: int = PAGE) -> dict:
+    """The change of `month` from the month before, split exactly (whole cents) by each segment field not fixed by `segment`, with
+    aito_why.split_change, over the same rows kpi_series sums (so the parts add up to the series' own change). Each field's top moves by size;
+    `values` says how many values the field has, so a cut list is visible. Counted. AOV and churn are ratios, not sums: available false. The month
+    must have a month before it in the data; otherwise KpiChoiceError lists the months that do."""
+    from aito_why import cents, shift_month, split_change
+    customers = read_rows(query, "customers", ["customer_id", *SEGMENT_FIELDS.values()], page)
+    _check(kpi, segment, _choices(customers))
+    orders_all = read_rows(query, "orders", ["order_id", "customer_id", "month", "total_eur"], page)
+    months = sorted({o["month"] for o in orders_all})
+    answerable = [m for m in months if shift_month(m, -1) in months]
+    if month not in answerable:
+        raise KpiChoiceError(f"month {month!r} has no month before it in the data; one of: {', '.join(answerable)}")
+    base = {"kpi": kpi, "segment": segment or {}, "month": month, "previous_month": shift_month(month, -1), "kind": "counted",
+            "unusual": {"kind": "aito", "available": False, "reason": UNUSUAL_NOT_YET + "."}}
+    if kpi not in SPLIT_KPIS:
+        return {**base, "available": False, "by": {},
+                "reason": f"{kpi} is a ratio, not a sum of parts, so its change cannot be split exactly; "
+                          + ("see revenue and orders." if kpi == "aov" else "see its drivers.")}
+    attrs = {c["customer_id"]: {n: _value(c, n) or NO_SEGMENT_VALUE for n in SEGMENT_FIELDS} for c in customers}
+    keep = {c["customer_id"] for c in customers if all(_value(c, n) == str(v) for n, v in (segment or {}).items())}
+    orders = {o["order_id"]: o for o in orders_all if o["customer_id"] in keep}
+    if kpi == "margin":
+        amounts = _margin_lines(query, orders, page)
+    else:
+        amounts = [(oid, float(o["total_eur"]) if kpi == "revenue" else 1) for oid, o in orders.items()]
+    rows = [{"month": orders[oid]["month"], "amount": amount, **attrs[orders[oid]["customer_id"]]} for oid, amount in amounts]
+    total = {m: sum(cents(r["amount"]) for r in rows if r["month"] == m) / 100 for m in (month, base["previous_month"])}
+    by, values = {}, {}
+    for name in SEGMENT_FIELDS:
+        if name in (segment or {}):
+            continue
+        parts = split_change(rows, month, name, month_of=lambda r: r["month"], amount="amount")
+        by[name] = [{"value": d["key"], "this_month": d["this_month"], "previous_month": d["previous_month"], "change": d["change"]} for d in parts[:top]]
+        values[name] = len(parts)
+    return {**base, "available": True, "this_month": total[month], "previous": total[base["previous_month"]],
+            "change": round(total[month] - total[base["previous_month"]], 2), "by": by, "values": values,
+            "evidence": "the shop's own rows, summed in whole cents and split by each segment field (aito_why.split_change); the parts add up to the change"}

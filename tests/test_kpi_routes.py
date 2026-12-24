@@ -82,6 +82,10 @@ CANNED_REQUESTS = [
     ("GET", "/api/kpi/v1/forecast", {"kpi": "revenue"}),                       # available: false until aito_why.seasonal_range
     ("GET", "/api/kpi/v1/actions", {"kpi": "churn"}),                          # answered: the best action per likely leaver, counted
     ("GET", "/api/kpi/v1/actions", {"kpi": "revenue"}),                        # available: false (no recorded actions)
+    ("GET", "/api/kpi/v1/why-moved", {"kpi": "revenue", "month": "2025-12"}),  # answered: the exact split by channel and pets
+    ("GET", "/api/kpi/v1/why-moved", {"kpi": "margin", "month": "2025-12", "segment": "pets:dog"}),
+    ("GET", "/api/kpi/v1/why-moved", {"kpi": "aov", "month": "2025-12"}),      # available: false (a ratio)
+    ("GET", "/api/kpi/v1/why-moved", {"kpi": "revenue", "month": "2025-11"}),  # 400: no month before it, with the choices
 ]
 
 
@@ -111,3 +115,34 @@ def test_the_canned_api_responses_match_the_routes():
     from pathlib import Path
     canned = json.loads((Path(__file__).parent / "fixtures" / "kpi_api_canned.json").read_text())
     assert canned["responses"] == canned_responses(), "regenerate tests/fixtures/kpi_api_canned.json (see its `about`)"
+
+
+def response_shape(value):
+    """The shape of an answer: its keys and value types, not its values (a list by the union of its items' shapes). A field added, removed,
+    renamed or retyped changes it; a number changing does not."""
+    if isinstance(value, dict):
+        return {k: response_shape(v) for k, v in sorted(value.items())}
+    if isinstance(value, list):
+        shapes = {json_dumps(response_shape(v)) for v in value}
+        return ["list", sorted(shapes)]
+    return "number" if isinstance(value, (int, float)) and not isinstance(value, bool) else type(value).__name__
+
+
+def json_dumps(value):
+    import json
+    return json.dumps(value, sort_keys=True, ensure_ascii=False)
+
+
+def shape_sha256(responses):
+    import hashlib
+    return hashlib.sha256(json_dumps([[r["method"], r["path"], r["status"], response_shape(r["body"])] for r in responses]).encode()).hexdigest()
+
+
+def test_the_canned_fixture_is_versioned_by_its_shape():
+    """CPO 24.12: the shape is not frozen until Antti's OK of the BI set, so it is versioned. aito-agent-frame reads `schema_version`; a change
+    of shape without a new version fails here (bump `schema_version` and set `shape_sha256` to the printed value)."""
+    import json
+    from pathlib import Path
+    canned = json.loads((Path(__file__).parent / "fixtures" / "kpi_api_canned.json").read_text())
+    assert isinstance(canned["schema_version"], int) and canned["shape_frozen"] is False
+    assert canned["shape_sha256"] == shape_sha256(canned["responses"]), f"the shape changed: bump schema_version; shape_sha256 = {shape_sha256(canned['responses'])}"
