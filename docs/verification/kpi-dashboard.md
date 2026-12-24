@@ -123,11 +123,15 @@ No console errors other than the stub's 404s.
   change once Antti decides (verdict, option a). The earlier screenshots in `live/` show the old sentence.
 - The side panel's text no longer says "Aito's expected leavers for churn" (`lib/panel-content.ts`).
 
-### Found, not fixed here
+### Found
 
-1. **The page fetches its first screen twice.** A cold `/kpis/` sends every `/series`, plus revenue's `/drivers`, `/forecast` and
+1. **The page fetched its first screen twice.** A cold `/kpis/` sent every `/series`, plus revenue's `/drivers`, `/forecast` and
    `/actions`, twice, about 80 ms apart (a browser request log). The answers are the same, but the engine gets double the first-screen reads.
-   It also flickers: in `3-churn.png` "Why it moved" is back to its loading placeholder after it had answered (the walk read it as "Not available: Churn is a ratio…" a moment before). That is in #249's page, not #250. Ticketed.
+   It also flickers: in `3-churn.png` "Why it moved" is back to its loading placeholder after it had answered (the walk read it as "Not available: Churn is a ratio…" a moment before). It was in #249's page.
+   **Fixed (8ef38b1):** the series depended on `/choices` arriving, and the panel's effect on the latest month, so each re-ran. Now the series
+   depend on the segment only, and why it moved has its own effect. Answers that arrive after the choice has changed are dropped. Test,
+   written failing first: `kpi-dashboard-verify.cjs` "a cold load asks each answer once". It failed with every series and revenue's drivers,
+   forecast and actions ×2, and passes after the fix (10 requests, down from 18). The fixture run: 63 checks, 0 failed.
 2. **The web fonts come from fonts.googleapis.com.** The walker first measured the cards at 6.8–10.5 s, because Playwright's default
    navigation waits for the load event, and so for the fonts, while the data had arrived by 1.2 s. Timed from the first response instead,
    the cards are ready in about 0.9 s, with one outlier at 5.8 s. A slow network in the room could hold the first screen the same way; the
