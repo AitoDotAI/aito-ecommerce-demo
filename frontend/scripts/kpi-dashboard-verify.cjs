@@ -15,11 +15,13 @@ const http = require("http");
 const path = require("path");
 
 const OUT = path.resolve(__dirname, "../out");
-const SHOTS = path.resolve(__dirname, "../../docs/verification/kpi-dashboard");
+// KPI_SHOTS: another folder for a run against a live engine (kpi_verify_server.py --live-aito), so the fixture run's screenshots stay.
+const SHOTS = path.resolve(__dirname, "../../docs/verification", process.env.KPI_SHOTS ?? "kpi-dashboard");
 const PORT = 8613;
 const API = process.env.KPI_API ?? "http://127.0.0.1:8612";
 const BASE = `http://localhost:${PORT}`;
-const TIMEOUT = 15000;
+// A live engine scores every active customer for the churn forecast and again for the actions: allow it longer (KPI_TIMEOUT_MS).
+const TIMEOUT = Number(process.env.KPI_TIMEOUT_MS ?? 15000);
 const KPIS = ["revenue", "margin", "orders", "aov", "churn"];
 
 function findChrome() {
@@ -126,9 +128,12 @@ const shot = (page, name) => page.screenshot({ path: path.join(SHOTS, `${name}.p
 
     // 2. Each KPI: the panel shows each API answer, or the API's own reason when it has none.
     for (const k of KPIS) {
+      const started = Date.now();
       const { context, page } = await open(browser, `/kpis/?kpi=${k}`);
       await cardsReady(page);
       await panelReady(page);
+      const readyMs = Date.now() - started;
+      check(`${k} · the panel is ready (measured, not a bar)`, true, `${(readyMs / 1000).toFixed(1)} s from a cold load`);
       const unavailable = await page.$$eval("section[data-block]", (els) => els.map((e) => [e.dataset.block, e.querySelector("[data-unavailable=block]")?.innerText ?? null]));
       const latest = (await api(`/api/kpi/v1/series?kpi=${k}`)).body.points.at(-1).month;
       const want = {
