@@ -1,4 +1,5 @@
 import "./globals.css";
+import { JetBrains_Mono, Nunito, Source_Code_Pro } from "next/font/google";
 import Script from "next/script";
 import AppShell from "@/components/shell/AppShell";
 import Analytics from "@/components/shell/Analytics";
@@ -8,6 +9,14 @@ import Analytics from "@/components/shell/Analytics";
 // — measurement ID is public anyway (visible in the deployed bundle
 // since GA4 was launched).
 const GA_MEASUREMENT_ID = "G-FDTBRCMZWJ";
+
+// The fonts are downloaded at BUILD time and served from our own origin (next/font): a visitor's browser never contacts Google (an EU privacy
+// problem for a product partners resell; and a slow network to Google held the first screen in the KPI dry run, 24.12).
+// tests/no-third-party-fonts.test.mts keeps it so.
+const nunito = Nunito({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600", "700", "800"], style: ["normal", "italic"],
+                        display: "swap", variable: "--font-nunito" });
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin", "latin-ext"], weight: ["400", "500"], display: "swap", variable: "--font-jetbrains-mono" });
+const sourceCodePro = Source_Code_Pro({ subsets: ["latin", "latin-ext"], weight: ["400", "500"], display: "swap", variable: "--font-source-code-pro" });
 
 export const metadata = {
   title: "Predictive E-commerce — by Aito",
@@ -25,15 +34,7 @@ export const viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&family=Source+Code+Pro:wght@400;500&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`${nunito.variable} ${jetbrainsMono.variable} ${sourceCodePro.variable}`}>
       <body>
         <AppShell>{children}</AppShell>
         <Analytics />

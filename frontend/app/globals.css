@@ -68,8 +68,8 @@
   --aito-w:     280px;
 
   /* ── Fonts ──────────────────────────────────────────────── */
-  --font:  'Nunito', sans-serif;
-  --mono:  'JetBrains Mono', monospace;
+  --font:  var(--font-nunito), 'Nunito', sans-serif;
+  --mono:  var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -503,7 +503,7 @@ a { color: inherit; text-decoration: none; }
   border-radius: 6px; padding: 10px; margin-bottom: 14px; overflow-x: auto;
 }
 .aito-query pre {
-  font-family: 'Source Code Pro', var(--mono); font-size: 11px; line-height: 1.5;
+  font-family: var(--font-source-code-pro), 'Source Code Pro', var(--mono); font-size: 11px; line-height: 1.5;
   color: var(--aito-text); white-space: pre;
 }
 .aito-query .k { color: var(--aito-teal); }
