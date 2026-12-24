@@ -10,7 +10,7 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from src import churn_risk, retention_actions, retention_service, kpi_answers as ka
+from src import cache, churn_risk, retention_actions, retention_service, kpi_answers as ka
 from src.kpi_routes import make_router
 from src.retention_actions import ActionOption, RankedActions
 from tests.test_kpi_answers import fake_query
@@ -39,9 +39,12 @@ def _ranked(client, ids):
 @pytest.fixture(autouse=True)
 def _fakes(monkeypatch):
     ASKED.clear()
+    cache.clear()                                  # the scores are kept once per release (ka._active_scores): each test fakes its own
     monkeypatch.setattr(churn_risk, "score_active_customers", lambda client: list(SCORED))
     monkeypatch.setattr(retention_service, "spend_last_12_months", lambda client, ids: {i: SPEND[i] for i in ids})
     monkeypatch.setattr(retention_actions, "ranked_actions_for", _ranked)
+    yield
+    cache.clear()
 
 
 def test_churn_actions_count_the_retention_pages_best_action_per_likely_leaver():

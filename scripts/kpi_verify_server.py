@@ -9,7 +9,11 @@ With --live-aito they come from a real engine instead, through the app's own Ait
 AITO_API_URL and AITO_ENV, which must be a LOOPBACK one holding the generated customers, customer_months, customer_actions and
 action_contexts (anything else is refused before the first request).
 
-    PYTHONPATH=. uv run python scripts/kpi_verify_server.py [--port 8612] [--live-aito]
+With --live-reads as well, the counted and arithmetic answers read that engine too, exactly as the app wires them (src/app.py: `_search`
+through the client), so a cold first screen is the app's own cold path; the engine must then also hold orders, order_lines, product_states
+and inventory.
+
+    PYTHONPATH=. uv run python scripts/kpi_verify_server.py [--port 8612] [--live-aito [--live-reads]]
 """
 
 from __future__ import annotations
@@ -43,7 +47,9 @@ def live_client():
     return AitoClient(config)
 
 
-def app(live_aito: bool = False) -> FastAPI:
+def app(live_aito: bool = False, live_reads: bool = False) -> FastAPI:
+    if live_reads and not live_aito:
+        raise SystemExit("--live-reads needs --live-aito")
     tables = {t: json.loads((DATA / f"{t}.json").read_text()) for t in TABLES}
     if live_aito:
         client = live_client()
@@ -54,7 +60,11 @@ def app(live_aito: bool = False) -> FastAPI:
         retention_actions.ranked_actions_for = _ranked
         factory = lambda: FakeClient()
     api = FastAPI()
-    api.include_router(make_router(lambda: fake_query(tables), client_factory=factory))
+    if live_reads:
+        query_factory = lambda: lambda op, body: client._request("POST", f"/{op}", json=body)   # as src/app.py
+    else:
+        query_factory = lambda: fake_query(tables)
+    api.include_router(make_router(query_factory, client_factory=factory))
     return api
 
 
@@ -62,5 +72,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=8612)
     parser.add_argument("--live-aito", action="store_true")
+    parser.add_argument("--live-reads", action="store_true")
     args = parser.parse_args()
-    uvicorn.run(app(args.live_aito), host="127.0.0.1", port=args.port, log_level="warning")
+    uvicorn.run(app(args.live_aito, args.live_reads), host="127.0.0.1", port=args.port, log_level="warning")

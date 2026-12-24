@@ -12,7 +12,7 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from src import churn_risk, kpi_answers as ka
+from src import cache, churn_risk, kpi_answers as ka
 from src.kpi_routes import make_router
 from tests.test_kpi_answers import fake_query
 
@@ -27,7 +27,10 @@ SCORED = [_scored("dog", 0.8, 1), _scored("dog", 0.2, 2), _scored(None, 0.6, 3),
 
 @pytest.fixture(autouse=True)
 def _scores(monkeypatch):
+    cache.clear()                                  # the scores are kept once per release (ka._active_scores): each test fakes its own
     monkeypatch.setattr(churn_risk, "score_active_customers", lambda client: list(SCORED))
+    yield
+    cache.clear()
 
 
 def test_churn_forecast_is_aitos_expected_leavers_with_an_interval_and_the_likely_count():
