@@ -98,7 +98,7 @@ row's p was identical to the full load's in all three test months (Σp 157.69245
 times). So on this engine the subset changes no answer, and the backtest can be repeated on a free v2.14.1 image. **Not yet run on v2.14.1:**
 the container start was not approved at the terminal; the finding above is from 2.12.2-dev+095f0b600935, two releases old.
 
-## Session dry run (2026-12-24, 18:50–18:54Z)
+## Session dry run (2026-12-24, 18:50–19:07Z)
 
 The session script (`docs/kpi-dashboard-script.md`) walked in headless Chrome 158 by `frontend/scripts/kpi-session-dryrun.cjs`.
 - **Engine:** the local source engine `2.12.2-dev+095f0b600935`, loopback, env `ecommerce-rnd`, holding the 8 generated tables (counts read
@@ -109,12 +109,15 @@ The session script (`docs/kpi-dashboard-script.md`) walked in headless Chrome 15
 
 | Step | Ready (3 walks) | What the page said |
 |---|---|---|
-| Cards, cold tab | 0.97 / 5.79 / 0.91 s | five cards, each **Counted**: revenue €90,843 (April 2026), margin €23,775, orders 1,201, average order €75.64, churn 23.9 % (January 2026, of 896 buyers) |
+| Cards, cold tab | 0.88 / 0.77 / 0.75 s | five cards, each **Counted**: revenue €90,843 (April 2026), margin €23,775, orders 1,201, average order €75.64, churn 23.9 % (January 2026, of 896 buyers) |
 | Revenue panel | with the cards | why it moved **Counted** (−€4,906 from March, split by channel and pet household); drivers and actions **Not available** with their reasons; next month **Arithmetic** (about €106,976, range €90,920–€137,958) |
-| Churn panel, after a click | 0.13 / 0.03 / 0.02 s | drivers: tenure 18+ 60 % against 32 % (n 635), under 6 months 10 % (n 1,052); next month: "55 of 2,034 active customers are more likely than not to stop ordering in the next three months"; actions: personalised ad best for 10 of 20 (€128.00 over no action), €10 voucher 6 (€70.58), apology and €5 credit 3 (€61.45) |
-| `?kpi=churn&segment=pets:dog`, cold tab | 0.53 / 0.52 / 0.53 s | next month 0 of 335; actions "No customer in this selection is more likely to leave than not"; drivers by segment not available, said so |
+| Churn panel, after a click | 0.16 / 0.11 / 0.15 s | drivers: tenure 18+ 60 % against 32 % (n 635), under 6 months 10 % (n 1,052); next month: "55 of 2,034 active customers are more likely than not to stop ordering in the next three months"; actions: personalised ad best for 10 of 20 (€128.00 over no action), €10 voucher 6 (€70.58), apology and €5 credit 3 (€61.45) |
+| `?kpi=churn&segment=pets:dog`, cold tab | 0.50 / 0.49 / 0.48 s | next month 0 of 335; actions "No customer in this selection is more likely to leave than not"; drivers by segment not available, said so |
 
-No console errors other than the stub's 404s.
+No console errors other than the stub's 404s. The timings are from the last three walks (19:06Z: the fixed page, and a walker that waits for each
+block to hold the chosen KPI's OWN answer, `data-answer-kpi`). An earlier walker read the churn panel as ready in 0.03 s, because for one
+frame after the click the blocks still held revenue's answers. Earlier walks also gave cold-tab outliers of 5.5–5.8 s, consistent with the
+Google-hosted fonts (finding 2).
 
 ### Changed for the session
 

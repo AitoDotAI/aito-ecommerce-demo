@@ -45,8 +45,8 @@ function serve() {
 const panelReadyFor = (page, word) => page.waitForFunction((w) => {
   const aside = document.querySelector("aside[aria-label]");
   const blocks = [...document.querySelectorAll("section[data-block]")];
-  return aside && aside.getAttribute("aria-label").toLowerCase().includes(w) && blocks.length === 4
-    && blocks.every((b) => !b.querySelector("div[style*='border-light']") && (b.querySelector("[data-kind]") || b.querySelector("[role=alert]")));
+  // every block holds the chosen KPI's own answer (data-answer-kpi), not the previous KPI's still on screen for a frame after a click
+  return aside && blocks.length === 4 && blocks.every((b) => b.querySelector("[role=alert]") || (b.dataset.answerKpi === w && b.querySelector("[data-kind]")));
 }, word, { timeout: TIMEOUT });
 
 const cardsReady = (page) => page.waitForFunction(() => document.querySelectorAll("button[data-kpi] [data-kind]").length === 5, null, { timeout: TIMEOUT });

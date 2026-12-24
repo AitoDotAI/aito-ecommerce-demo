@@ -21,7 +21,7 @@ function Block({ n, title, kind, answer, error, children }: {
   n: number; title: string; kind?: Kind; answer: { available: boolean; reason?: unknown } | undefined; error?: string; children: () => ReactNode;
 }) {
   return (
-    <section className="card" data-block={title} style={{ marginBottom: 12 }}>
+    <section className="card" data-block={title} data-answer-kpi={(answer as { kpi?: string } | undefined)?.kpi ?? ""} style={{ marginBottom: 12 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 6 }}>
         <div className="card-title" style={{ margin: 0 }}>{n}. {title}</div>
         {kind && <KindBadge kind={kind} />}
