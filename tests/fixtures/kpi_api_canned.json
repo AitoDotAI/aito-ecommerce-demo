@@ -1,5 +1,5 @@
 {
- "about": "Canned responses of the KPI API (/api/kpi/v1, td-20261222084704024462) over the tables in tests/fixtures/kpi_answers_canned.json, keyed by method, path and query, for aito-agent-frame's offline test. Pinned by tests/test_kpi_routes.py::test_the_canned_api_responses_match_the_routes; regenerate with `canned_responses()` from that file.",
+ "about": "Canned responses of the KPI API (/api/kpi/v1, td-20261222084704024462) over the tables in tests/fixtures/kpi_answers_canned.json (and, for drivers, the FakeClient in tests/test_kpi_drivers.py), keyed by method, path and query, for aito-agent-frame's offline test. Pinned by tests/test_kpi_routes.py::test_the_canned_api_responses_match_the_routes; regenerate with `canned_responses()` from that file.",
  "responses": [
   {
    "method": "GET",
@@ -224,6 +224,88 @@
      "code": "choice",
      "message": "channel 'tv' is not one of: email, paid_search"
     }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/kpi/v1/drivers",
+   "query": {
+    "kpi": "churn"
+   },
+   "status": 200,
+   "body": {
+    "kpi": "churn",
+    "segment": {},
+    "kind": "aito",
+    "available": true,
+    "drivers": [
+     {
+      "field": "pets",
+      "value": "aquarium",
+      "lift": 1.9,
+      "churn_rate": 0.575,
+      "churn_rate_overall": 0.3,
+      "n": 40,
+      "enough": true
+     },
+     {
+      "field": "region",
+      "value": "lapland",
+      "lift": 0.45,
+      "churn_rate": 0.15,
+      "churn_rate_overall": 0.3,
+      "n": 120,
+      "enough": true
+     },
+     {
+      "field": "tenure",
+      "value": "under 6 months",
+      "lift": 1.5,
+      "churn_rate": 0.45,
+      "churn_rate_overall": 0.3,
+      "n": 200,
+      "enough": true
+     }
+    ],
+    "fields_without_effect": [
+     "diet"
+    ],
+    "evidence": "Aito _relate of churned customers to each profile field (lift = the value's churn rate / the shop's), and churn counted per tenure band"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/kpi/v1/drivers",
+   "query": {
+    "kpi": "revenue"
+   },
+   "status": 200,
+   "body": {
+    "kpi": "revenue",
+    "segment": {},
+    "kind": "aito",
+    "available": false,
+    "reason": "Drivers of revenue comes with \"why it moved\" (the change split by field, and what is unusual this month), which is built next.",
+    "drivers": []
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/kpi/v1/drivers",
+   "query": {
+    "kpi": "churn",
+    "segment": "channel:email"
+   },
+   "status": 200,
+   "body": {
+    "kpi": "churn",
+    "segment": {
+     "channel": "email"
+    },
+    "kind": "aito",
+    "available": false,
+    "reason": "Churn drivers are measured over the whole shop; by segment they are not built yet.",
+    "drivers": []
    }
   }
  ]

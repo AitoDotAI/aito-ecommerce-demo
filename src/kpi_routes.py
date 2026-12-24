@@ -46,8 +46,9 @@ def _segment(segment: str | None) -> dict | None:
     return {field: value}
 
 
-def make_router(query_factory: Callable[[], ka.Query], page: int = ka.PAGE) -> APIRouter:
-    """The routes over `query_factory()`, the injected `query(op, body)` (the app's read-only Aito client in production, a fake in tests)."""
+def make_router(query_factory: Callable[[], ka.Query], page: int = ka.PAGE, client_factory: Callable[[], object] | None = None) -> APIRouter:
+    """The routes over `query_factory()`, the injected `query(op, body)` (the app's read-only Aito client in production, a fake in tests), and
+    `client_factory()`, the app's AitoClient for the answers that reuse this repo's modules as they are (drivers)."""
     router = APIRouter(prefix=PREFIX)
 
     @router.get("/choices")
@@ -57,5 +58,11 @@ def make_router(query_factory: Callable[[], ka.Query], page: int = ka.PAGE) -> A
     @router.get("/series")
     def series(kpi: str = "", segment: str | None = None):
         return _answer(lambda: ka.kpi_series(query_factory(), kpi, _segment(segment), page))
+
+    @router.get("/drivers")
+    def drivers(kpi: str = "", segment: str | None = None, top: int = 3):
+        if client_factory is None:
+            return _error(503, "read", "drivers need the app's Aito client, which this server was not given")
+        return _answer(lambda: ka.drivers(client_factory(), kpi, _segment(segment), top))
 
     return router

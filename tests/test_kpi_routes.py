@@ -16,8 +16,9 @@ from tests.test_kpi_answers import fake_query
 
 
 def client_for(query):
+    from tests.test_kpi_drivers import FakeClient
     app = FastAPI()
-    app.include_router(make_router(lambda: query))
+    app.include_router(make_router(lambda: query, client_factory=lambda: FakeClient()))
     return TestClient(app)
 
 
@@ -73,6 +74,9 @@ CANNED_REQUESTS = [
     ("GET", "/api/kpi/v1/series", {"kpi": "churn", "segment": "pets:dog"}),
     ("GET", "/api/kpi/v1/series", {"kpi": "profit"}),                          # a 400 "choice", for the tool's teaching-error path
     ("GET", "/api/kpi/v1/series", {"kpi": "revenue", "segment": "channel:tv"}),
+    ("GET", "/api/kpi/v1/drivers", {"kpi": "churn"}),                          # answered (churn, shop-wide)
+    ("GET", "/api/kpi/v1/drivers", {"kpi": "revenue"}),                        # available: false, a known gap (200)
+    ("GET", "/api/kpi/v1/drivers", {"kpi": "churn", "segment": "channel:email"}),
 ]
 
 
