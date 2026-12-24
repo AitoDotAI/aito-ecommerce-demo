@@ -99,6 +99,8 @@ def canned_responses() -> list[dict]:
     churn_risk.score_active_customers = lambda client: list(SCORED)
     retention_service.spend_last_12_months = lambda client, ids: {i: SPEND[i] for i in ids}
     retention_actions.ranked_actions_for = _ranked
+    from src import cache
+    cache.clear()                                  # the scores are kept once per release (ka._active_scores): only the fakes' may answer
     try:
         c = client_for(fake_query())
         out = []
@@ -108,6 +110,7 @@ def canned_responses() -> list[dict]:
         return out
     finally:
         churn_risk.score_active_customers, retention_service.spend_last_12_months, retention_actions.ranked_actions_for = real
+        cache.clear()
 
 
 def test_the_canned_api_responses_match_the_routes():

@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { cardFacts, changeText, formatKpi, probabilityText, segmentParam, parseSegment } from "../lib/kpi.ts";
+import { cardFacts, changeText, churnForecastText, formatKpi, probabilityText, segmentParam, parseSegment, type ChurnForecast } from "../lib/kpi.ts";
 
 const POINTS = [
   { month: "2025-04", value: 90000 }, { month: "2025-05", value: 95000 },
@@ -53,4 +53,15 @@ test("a segment travels as field:value and back", () => {
   assert.deepEqual(parseSegment("channel:paid_search"), { field: "channel", value: "paid_search" });
   assert.equal(parseSegment(""), null);
   assert.equal(parseSegment("nonsense"), null);
+});
+
+// The expected leavers (Σp) undercounted 1.07-1.36× in the held-out backtest; showing it is Antti's call (verdict option a). Until then the
+// page says only the count more likely to leave than not (option b), and no Σp or its interval is on screen.
+test("the churn forecast sentence shows the likely count and not the expected leavers", () => {
+  const f = { available: true, kind: "aito", horizon: "the next three months", active_customers: 2034, expected_to_leave: 107.1, likely_to_leave: 55,
+              interval: [90.3, 124.0], interval_note: "a 95 % range if customers leave independently of each other", risk_deciles: [], n: 2034, enough: true,
+              evidence: "x" } as const;
+  const text = churnForecastText(f as unknown as ChurnForecast);
+  assert.match(text, /55 of 2,034 active customers are more likely than not to stop ordering in the next three months/);
+  assert.doesNotMatch(text, /107|90|124|expected/);
 });

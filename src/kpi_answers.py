@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import math
 from collections import defaultdict
+from dataclasses import asdict
 from typing import Callable
 
 from src.churn_risk import LABEL_KNOWN_UNTIL
@@ -190,9 +191,60 @@ def _seasonal(query: Query, kpi: str, segment: dict | None, base: dict) -> dict:
             "n": got["errors_replayed"], "enough": got["errors_replayed"] >= 6}
 
 
+# ── the churn scores, once per data release (td-20261224134954634400) ──
+#
+# The forecast and the actions each need every active customer's score (2,034 `_predict`s in ~21 batches); on a cold engine the two scoring
+# at once made the churn panel 11-34 s (24.12). Kept like the analytics sections: src/cache scopes the key to the backend's namespace, and the
+# release gate drops the memory layer when the data changes; the label month in the key is the code's side of a release. Stored as plain
+# dicts, so a row from the persistent layer (JSON) gives the same ScoredCustomers.
+
+CHURN_SCORES_TTL = 6 * 3600
+# A request that finds the warm-up scoring waits for it (half the engine work, never slower) but at most this long, then scores on its own:
+# a hung background job must never hang a visitor (CPO 24.12). A cold scoring measured 11.5-12.7 s on a quiet 4-CPU box.
+CHURN_SCORES_WAIT_S = 20.0
+
+
+def churn_scores_key(release=None) -> str:
+    """The key carries the release (data/release-env.json): the gate drops only the MEMORY layer on a new release, so without it the warm-up
+    after a release could read the previous release's scores back from the persistent layer."""
+    from src import churn_risk
+    return f"kpi:churn-scores:{churn_risk.LATEST_MONTH}:{_release_fingerprint(release)}"
+
+
+def _release_fingerprint(release=None) -> str:
+    import hashlib
+    import json
+
+    from src.release_file import load_release
+    release = release or load_release()
+    return hashlib.sha256(json.dumps(release.to_dict(), sort_keys=True).encode()).hexdigest()[:12]
+
+
+def churn_actions_key(pets: str | None, top: int, release=None) -> str:
+    """The churn actions answer (the 20 shown customers' rankings, 2-3 s) per pets segment and top, kept like the scores it is built from."""
+    from src import churn_risk
+    return f"kpi:churn-actions:{churn_risk.LATEST_MONTH}:{_release_fingerprint(release)}:{pets or '*'}:{top}"
+
+
+def warm_churn_scores(client) -> int:
+    """Score the active customers into the cache (src/cache_warmup.warm_all, in its background thread when the release gate turns ready), and
+    rank the whole shop's churn actions from them, so the first visitor of the churn panel after a start or a release pays neither. Returns how
+    many customers were scored."""
+    n = len(_active_scores(client))
+    actions(client, "churn")
+    return n
+
+
+def _active_scores(client) -> list:
+    from src import cache, churn_risk
+    rows = cache.get_or_compute(churn_scores_key(), lambda: [asdict(s) for s in churn_risk.score_active_customers(client)], ttl=CHURN_SCORES_TTL,
+                                wait_s=CHURN_SCORES_WAIT_S)
+    return [churn_risk.ScoredCustomer(**r) for r in rows]
+
+
 def forecast(client, kpi: str, segment: dict | None = None, query: Query | None = None) -> dict:
     """The KPI's next-period forecast. Churn: each active customer's own P(no order in the three months after their latest order) from Aito
-    (churn_risk.score_active_customers, unchanged), summed by retention_service.risk_summary (unchanged) into the expected number of leavers, with a
+    (churn_risk.score_active_customers, unchanged, once per release: _active_scores), summed by retention_service.risk_summary (unchanged) into the expected number of leavers, with a
     95 % interval from Σp(1−p) under independence. By pets (no declared pets is a value). Not built yet, and said so: by channel, and revenue,
     margin, orders and AOV: the seasonal range of aito_why (see _seasonal)."""
     if kpi not in KPIS:
@@ -209,7 +261,7 @@ def forecast(client, kpi: str, segment: dict | None = None, query: Query | None 
         return {**base, "kind": "aito", "available": False, "reason": "The churn forecast by channel is not built yet; by pets it is."}
     from src import churn_risk
     from src.retention_service import risk_summary
-    scored = churn_risk.score_active_customers(client)
+    scored = _active_scores(client)
     want = (segment or {}).get("pets")
     ps = [s.risk_p for s in scored if want is None or (s.pets if s.pets not in (None, "") else MISSING_VALUE["pets"]) == want]
     summary = risk_summary(ps)
@@ -243,23 +295,28 @@ def actions(client, kpi: str, segment: dict | None = None, top: int = 3) -> dict
         if any(n not in SEGMENT_FIELDS for n in unknown):
             raise KpiChoiceError(f"segment {unknown[0]!r} is not one of: {', '.join(SEGMENT_FIELDS)}")
         return {**base, "kind": "aito", "available": False, "reason": "Churn actions by channel are not built yet; by pets they are."}
-    from src import churn_risk, retention_actions, retention_service
+    from src import cache, churn_risk, retention_actions, retention_service
     want = (segment or {}).get("pets")
-    likely = [c for c in churn_risk.score_active_customers(client) if c.risk_p >= churn_risk.LIKELY
-              and (want is None or (c.pets if c.pets not in (None, "") else MISSING_VALUE["pets"]) == want)]
-    _, shown = retention_service.at_risk_shown(client, likely)
-    ranked = retention_actions.ranked_actions_for(client, [c.customer_id for c in shown]) if shown else {}
-    best: dict[str, list] = {}
-    for c in shown:
-        first = ranked[c.customer_id].options[0]
-        best.setdefault(first.label, []).append(first)
-    rows = [{"label": label, "best_for": len(opts), "net_vs_none_eur": round(sum(sorted(o.net_vs_none_eur for o in opts)), 2),
-             "mean_purchase_lift_p": round(sum(sorted(o.purchase_lift_p for o in opts)) / len(opts), 3)} for label, opts in best.items()]
-    rows.sort(key=lambda r: (-r["best_for"], -r["net_vs_none_eur"], r["label"]))
-    return {**base, "kind": "aito", "available": True, "actions": rows[:top], "customers_ranked": len(shown), "likely_to_leave": len(likely),
-            "n": len(shown), "enough": len(shown) >= MIN_ROWS,
-            "evidence": (f"For the {len(shown)} likely leavers with the most spend at risk (the Retention page's list): Aito _predict of an order in "
-                         "30 days after each action against no action, net of its cost, from the shop's recorded actions; not an experiment's measurement")}
+
+    def compute() -> dict:
+        likely = [c for c in _active_scores(client) if c.risk_p >= churn_risk.LIKELY
+                  and (want is None or (c.pets if c.pets not in (None, "") else MISSING_VALUE["pets"]) == want)]
+        _, shown = retention_service.at_risk_shown(client, likely)
+        ranked = retention_actions.ranked_actions_for(client, [c.customer_id for c in shown]) if shown else {}
+        best: dict[str, list] = {}
+        for c in shown:
+            first = ranked[c.customer_id].options[0]
+            best.setdefault(first.label, []).append(first)
+        rows = [{"label": label, "best_for": len(opts), "net_vs_none_eur": round(sum(sorted(o.net_vs_none_eur for o in opts)), 2),
+                 "mean_purchase_lift_p": round(sum(sorted(o.purchase_lift_p for o in opts)) / len(opts), 3)} for label, opts in best.items()]
+        rows.sort(key=lambda r: (-r["best_for"], -r["net_vs_none_eur"], r["label"]))
+        return {**base, "kind": "aito", "available": True, "actions": rows[:top], "customers_ranked": len(shown), "likely_to_leave": len(likely),
+                "n": len(shown), "enough": len(shown) >= MIN_ROWS,
+                "evidence": (f"For the {len(shown)} likely leavers with the most spend at risk (the Retention page's list): Aito _predict of an order "
+                             "in 30 days after each action against no action, net of its cost, from the shop's recorded actions; not an experiment's "
+                             "measurement")}
+
+    return cache.get_or_compute(churn_actions_key(want, top), compute, ttl=CHURN_SCORES_TTL, wait_s=CHURN_SCORES_WAIT_S)
 
 
 # ── why it moved (the exact split from aito_why, one implementation with the accounting demo's /cfo; the Aito lift waits for a month selector) ──

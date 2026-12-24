@@ -103,3 +103,10 @@ export function parseSegment(raw: string): Segment | null {
   const i = raw.indexOf(":");
   return i > 0 ? { field: raw.slice(0, i), value: raw.slice(i + 1) } : null;
 }
+
+/** The churn forecast's sentence. The expected leavers (Σp) undercounted 1.07-1.36× in the held-out backtest
+ *  (docs/verification/kpi-dashboard.md) and showing it is Antti's call (the verdict's option a); until then only the count more likely to
+ *  leave than not is shown (option b), and neither Σp nor its interval reaches the screen. */
+export function churnForecastText(f: ChurnForecast): string {
+  return `${f.likely_to_leave.toLocaleString("en-GB")} of ${f.active_customers.toLocaleString("en-GB")} active customers are more likely than not to stop ordering in ${f.horizon}`;
+}

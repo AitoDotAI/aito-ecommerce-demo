@@ -12,6 +12,7 @@ import KpiPanel, { type PanelAnswers } from "@/components/kpi/KpiPanel";
 import { cardFacts, KPI_LABEL, parseSegment, segmentParam, type Choices, type Kpi, type Series } from "@/lib/kpi";
 
 const API = "/api/kpi/v1";
+const KPI_ORDER: Kpi[] = ["revenue", "margin", "orders", "aov", "churn"];
 const SEGMENT_LABEL: Record<string, string> = { channel: "Channel", pets: "Pet household" };
 
 function query(params: Record<string, string>): string {
@@ -37,37 +38,49 @@ function KpiDashboard() {
   const [error, setError] = useState<string | null>(null);
   const [panel, setPanelAnswers] = useState<PanelAnswers>({ errors: {} });
 
-  const kpis = choices?.kpis ?? (["revenue", "margin", "orders", "aov", "churn"] as Kpi[]);
+  const kpis = choices?.kpis ?? KPI_ORDER;
   const kpi = (kpis as string[]).includes(kpiRaw) ? (kpiRaw as Kpi) : "revenue";
 
   useEffect(() => {
     apiFetch<Choices>(`${API}/choices`).then(setChoices).catch((e) => setError(`${API}/choices: ${e}`));
   }, []);
 
+  // Each answer is asked once per choice (verified by scripts/kpi-dashboard-verify.cjs): the series depend on the segment only (the five KPIs
+  // are fixed; /choices does not change which are asked), and why it moved, which needs the latest month, has its own effect, so the series
+  // arriving does not reset and re-ask the other three blocks.
   useEffect(() => {
     setSeries({});
     setError(null);
-    for (const k of kpis) {
+    for (const k of KPI_ORDER) {
       apiFetch<Series>(`${API}/series${query({ kpi: k, segment: segmentRaw })}`)
         .then((s) => setSeries((prev) => ({ ...prev, [k]: s })))
         .catch((e) => setError(`${API}/series (${k}): ${e}`));
     }
-  }, [segmentRaw, choices]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [segmentRaw]);
 
   const latest = series[kpi] ? cardFacts(series[kpi]!.points).latest?.month : undefined;
 
+  const loadInto = <K extends keyof Omit<PanelAnswers, "errors">>(key: K, path: string, current: () => boolean) =>
+    apiFetch<NonNullable<PanelAnswers[K]>>(path)
+      .then((a) => { if (current()) setPanelAnswers((p) => ({ ...p, [key]: a })); })
+      .catch((e) => { if (current()) setPanelAnswers((p) => ({ ...p, errors: { ...p.errors, [key]: `${path.split("?")[0]}: ${e}` } })); });
+
   useEffect(() => {
+    let live = true;
     setPanelAnswers({ errors: {} });
-    const seg = segmentRaw;
-    const load = <K extends keyof Omit<PanelAnswers, "errors">>(key: K, path: string) =>
-      apiFetch<NonNullable<PanelAnswers[K]>>(path)
-        .then((a) => setPanelAnswers((p) => ({ ...p, [key]: a })))
-        .catch((e) => setPanelAnswers((p) => ({ ...p, errors: { ...p.errors, [key]: `${path.split("?")[0]}: ${e}` } })));
-    load("drivers", `${API}/drivers${query({ kpi, segment: seg })}`);
-    load("forecast", `${API}/forecast${query({ kpi, segment: seg })}`);
-    load("actions", `${API}/actions${query({ kpi, segment: seg })}`);
-    if (latest) load("whyMoved", `${API}/why-moved${query({ kpi, month: latest, segment: seg })}`);
-  }, [kpi, segmentRaw, latest]);
+    loadInto("drivers", `${API}/drivers${query({ kpi, segment: segmentRaw })}`, () => live);
+    loadInto("forecast", `${API}/forecast${query({ kpi, segment: segmentRaw })}`, () => live);
+    loadInto("actions", `${API}/actions${query({ kpi, segment: segmentRaw })}`, () => live);
+    return () => { live = false; };
+  }, [kpi, segmentRaw]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!latest) return;
+    let live = true;
+    setPanelAnswers((p) => ({ ...p, whyMoved: undefined, errors: { ...p.errors, whyMoved: undefined } }));
+    loadInto("whyMoved", `${API}/why-moved${query({ kpi, month: latest, segment: segmentRaw })}`, () => live);
+    return () => { live = false; };
+  }, [kpi, segmentRaw, latest]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="fade-in">

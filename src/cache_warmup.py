@@ -29,6 +29,7 @@ every visitor would feel.
 
 from __future__ import annotations
 
+import logging
 import time
 
 from src.aito_client import AitoClient
@@ -37,6 +38,9 @@ from src.recommend_service import get_for_you
 from src.filling_service import get_filling
 from src import analytics_sections
 from src.review_triage_service import get_review_triage
+from src.kpi_answers import warm_churn_scores
+
+logger = logging.getLogger(__name__)
 
 
 def warm_all(client: AitoClient, *, verbose: bool = True) -> None:
@@ -98,6 +102,17 @@ def warm_all(client: AitoClient, *, verbose: bool = True) -> None:
     ]
     for name, fn in endpoints:
         warm_or_skip(name, fn)
+
+    # The KPI dashboard's churn scores (td-20261224134954634400): the forecast and the actions share them, 2,034 `_predict`s. A failure is
+    # LOGGED whatever `verbose` says and nothing is cached, so the first visitor scores as without the warm-up.
+    try:
+        t0 = time.perf_counter()
+        n = warm_churn_scores(client)
+        if verbose:
+            print(f"  warm: {'kpi churn scores':32s} ({int((time.perf_counter() - t0) * 1000)} ms, {n} customers)")
+    except Exception as exc:
+        logger.warning("Cache warm-up of the KPI churn scores failed (%s: %s); the churn panel scores on its first request instead.",
+                       type(exc).__name__, exc)
 
     # The Patterns, Reviews and Acquisition sections (kept for hours; the release gate drops them on a new release).
     analytics_sections.warm(client, verbose=verbose)
