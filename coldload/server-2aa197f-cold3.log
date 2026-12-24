@@ -1,0 +1,30 @@
+=== cold3 2026-12-24T18:29:02Z
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+aito call overhead dominates (network/backend) /_search wall=1079ms aito=88ms overhead=991ms
+aito call overhead dominates (network/backend) /_search wall=1094ms aito=136ms overhead=958ms
+aito call overhead dominates (network/backend) /_search wall=1093ms aito=144ms overhead=949ms
+aito call SLOW (cold slice?) /_batch wall=4363ms aito=4355ms overhead=7ms
+aito call SLOW (cold slice?) /_batch wall=4375ms aito=4348ms overhead=27ms
+aito call SLOW (cold slice?) /_batch wall=4438ms aito=4414ms overhead=24ms
+aito call SLOW (cold slice?) /_batch wall=4939ms aito=4928ms overhead=10ms
+aito call SLOW (cold slice?) /_batch wall=1459ms aito=1438ms overhead=20ms
+aito call SLOW (cold slice?) /_batch wall=1864ms aito=1857ms overhead=7ms
+aito call SLOW (cold slice?) /_batch wall=2223ms aito=2214ms overhead=9ms
+aito call SLOW (cold slice?) /_batch wall=2097ms aito=2080ms overhead=17ms
+aito call SLOW (cold slice?) /_batch wall=1850ms aito=1836ms overhead=14ms
+aito call SLOW (cold slice?) /_batch wall=1838ms aito=1820ms overhead=19ms
+aito call SLOW (cold slice?) /_batch wall=1935ms aito=1918ms overhead=17ms
+aito call SLOW (cold slice?) /_batch wall=1974ms aito=1957ms overhead=17ms
+aito call SLOW (cold slice?) /_batch wall=1763ms aito=1747ms overhead=16ms
+aito call SLOW (cold slice?) /_batch wall=1884ms aito=1870ms overhead=14ms
+aito call SLOW (cold slice?) /_batch wall=1627ms aito=1614ms overhead=13ms
+aito call SLOW (cold slice?) /_batch wall=1567ms aito=1546ms overhead=20ms
+aito call SLOW (cold slice?) /_batch wall=1485ms aito=1475ms overhead=10ms
+aito call SLOW (cold slice?) /_batch wall=1396ms aito=1373ms overhead=23ms
+aito call SLOW (cold slice?) /_batch wall=1489ms aito=1480ms overhead=9ms
+aito call SLOW (cold slice?) /_batch wall=1347ms aito=1332ms overhead=15ms
+aito call SLOW (cold slice?) /_batch wall=1197ms aito=1189ms overhead=8ms
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.

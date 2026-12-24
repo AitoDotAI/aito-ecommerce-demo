@@ -1,0 +1,47 @@
+=== cold1 2026-12-24T18:25:51Z
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+aito call overhead dominates (network/backend) /_search wall=1106ms aito=80ms overhead=1027ms
+aito call overhead dominates (network/backend) /_search wall=1103ms aito=129ms overhead=974ms
+aito call overhead dominates (network/backend) /_search wall=1118ms aito=151ms overhead=967ms
+aito call SLOW (cold slice?) /_batch wall=6098ms aito=4594ms overhead=1504ms
+aito call SLOW (cold slice?) /_batch wall=6091ms aito=4527ms overhead=1563ms
+aito call SLOW (cold slice?) /_batch wall=6066ms aito=1547ms overhead=4518ms
+aito call SLOW (cold slice?) /_batch wall=6096ms aito=5164ms overhead=932ms
+aito call SLOW (cold slice?) /_batch wall=6106ms aito=4560ms overhead=1546ms
+aito call SLOW (cold slice?) /_batch wall=8097ms aito=1856ms overhead=6241ms
+aito call SLOW (cold slice?) /_batch wall=2039ms aito=1691ms overhead=348ms
+aito call SLOW (cold slice?) /_batch wall=8101ms aito=2185ms overhead=5916ms
+aito call SLOW (cold slice?) /_batch wall=8112ms aito=2132ms overhead=5981ms
+aito call SLOW (cold slice?) /_batch wall=2042ms aito=1567ms overhead=475ms
+aito call SLOW (cold slice?) /_batch wall=1743ms aito=1417ms overhead=326ms
+aito call SLOW (cold slice?) /_batch wall=3796ms aito=1487ms overhead=2309ms
+aito call SLOW (cold slice?) /_batch wall=1754ms aito=1470ms overhead=284ms
+aito call SLOW (cold slice?) /_batch wall=3795ms aito=1595ms overhead=2200ms
+aito call SLOW (cold slice?) /_batch wall=3797ms aito=1504ms overhead=2293ms
+aito call SLOW (cold slice?) /_batch wall=3489ms aito=1335ms overhead=2153ms
+aito call SLOW (cold slice?) /_batch wall=1737ms aito=1339ms overhead=398ms
+aito call SLOW (cold slice?) /_batch wall=1738ms aito=1337ms overhead=401ms
+aito call SLOW (cold slice?) /_batch wall=3487ms aito=1377ms overhead=2110ms
+aito call SLOW (cold slice?) /_batch wall=3492ms aito=1475ms overhead=2017ms
+aito call SLOW (cold slice?) /_batch wall=1634ms aito=1328ms overhead=306ms
+aito call SLOW (cold slice?) /_batch wall=3376ms aito=1410ms overhead=1966ms
+aito call SLOW (cold slice?) /_batch wall=1634ms aito=1283ms overhead=351ms
+aito call SLOW (cold slice?) /_batch wall=3378ms aito=1350ms overhead=2028ms
+aito call SLOW (cold slice?) /_batch wall=3380ms aito=1498ms overhead=1882ms
+aito call SLOW (cold slice?) /_batch wall=3286ms aito=1359ms overhead=1927ms
+aito call SLOW (cold slice?) /_batch wall=1642ms aito=1223ms overhead=419ms
+aito call SLOW (cold slice?) /_batch wall=1645ms aito=1329ms overhead=316ms
+aito call SLOW (cold slice?) /_batch wall=3294ms aito=1346ms overhead=1949ms
+aito call SLOW (cold slice?) /_batch wall=3297ms aito=1285ms overhead=2012ms
+aito call SLOW (cold slice?) /_batch wall=3467ms aito=1444ms overhead=2023ms
+aito call SLOW (cold slice?) /_batch wall=3470ms aito=1294ms overhead=2177ms
+aito call SLOW (cold slice?) /_batch wall=1823ms aito=1501ms overhead=322ms
+aito call SLOW (cold slice?) /_batch wall=1829ms aito=1408ms overhead=422ms
+aito call SLOW (cold slice?) /_batch wall=3486ms aito=1282ms overhead=2204ms
+aito call SLOW (cold slice?) /_batch wall=2790ms aito=1511ms overhead=1279ms
+aito call SLOW (cold slice?) /_batch wall=2787ms aito=1586ms overhead=1202ms
+aito call SLOW (cold slice?) /_batch wall=3211ms aito=1642ms overhead=1570ms
+aito call SLOW (cold slice?) /_batch wall=1799ms aito=1249ms overhead=550ms
+aito call SLOW (cold slice?) /_batch wall=2215ms aito=1379ms overhead=836ms
+aito call SLOW (cold slice?) /_batch wall=1322ms aito=1315ms overhead=7ms

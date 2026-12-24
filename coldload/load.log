@@ -1,0 +1,145 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Connected to http://127.0.0.1:9171
+Resetting — deleting existing tables...
+  Deleting table 'prediction_cache'...
+  Table 'prediction_cache' does not exist, skipping.
+  Deleting table 'customer_months'...
+  Table 'customer_months' does not exist, skipping.
+  Deleting table 'action_contexts'...
+  Table 'action_contexts' does not exist, skipping.
+  Deleting table 'customer_actions'...
+  Table 'customer_actions' does not exist, skipping.
+  Deleting table 'inventory'...
+  Table 'inventory' does not exist, skipping.
+  Deleting table 'order_lines'...
+  Table 'order_lines' does not exist, skipping.
+  Deleting table 'orders'...
+  Table 'orders' does not exist, skipping.
+  Deleting table 'product_states'...
+  Table 'product_states' does not exist, skipping.
+  Deleting table 'customers'...
+  Table 'customers' does not exist, skipping.
+Creating schemas...
+  Creating schema for 'customers'...
+  Creating schema for 'product_states'...
+  Creating schema for 'orders'...
+  Creating schema for 'order_lines'...
+  Creating schema for 'inventory'...
+  Creating schema for 'customer_actions'...
+  Creating schema for 'action_contexts'...
+  Creating schema for 'customer_months'...
+Uploading rows...
+  Uploaded 1000/3000 rows to 'customers'
+  Uploaded 2000/3000 rows to 'customers'
+  Uploaded 3000/3000 rows to 'customers'
+  Uploaded 1000/15157 rows to 'product_states'
+  Uploaded 2000/15157 rows to 'product_states'
+  Uploaded 3000/15157 rows to 'product_states'
+  Uploaded 4000/15157 rows to 'product_states'
+  Uploaded 5000/15157 rows to 'product_states'
+  Uploaded 6000/15157 rows to 'product_states'
+  Uploaded 7000/15157 rows to 'product_states'
+  Uploaded 8000/15157 rows to 'product_states'
+  Uploaded 9000/15157 rows to 'product_states'
+  Uploaded 10000/15157 rows to 'product_states'
+  Uploaded 11000/15157 rows to 'product_states'
+  Uploaded 12000/15157 rows to 'product_states'
+  Uploaded 13000/15157 rows to 'product_states'
+  Uploaded 14000/15157 rows to 'product_states'
+  Uploaded 15000/15157 rows to 'product_states'
+  Uploaded 15157/15157 rows to 'product_states'
+  Uploaded 1000/10539 rows to 'orders'
+  Uploaded 2000/10539 rows to 'orders'
+  Uploaded 3000/10539 rows to 'orders'
+  Uploaded 4000/10539 rows to 'orders'
+  Uploaded 5000/10539 rows to 'orders'
+  Uploaded 6000/10539 rows to 'orders'
+  Uploaded 7000/10539 rows to 'orders'
+  Uploaded 8000/10539 rows to 'orders'
+  Uploaded 9000/10539 rows to 'orders'
+  Uploaded 10000/10539 rows to 'orders'
+  Uploaded 10539/10539 rows to 'orders'
+  Uploaded 1000/35972 rows to 'order_lines'
+  Uploaded 2000/35972 rows to 'order_lines'
+  Uploaded 3000/35972 rows to 'order_lines'
+  Uploaded 4000/35972 rows to 'order_lines'
+  Uploaded 5000/35972 rows to 'order_lines'
+  Uploaded 6000/35972 rows to 'order_lines'
+  Uploaded 7000/35972 rows to 'order_lines'
+  Uploaded 8000/35972 rows to 'order_lines'
+  Uploaded 9000/35972 rows to 'order_lines'
+  Uploaded 10000/35972 rows to 'order_lines'
+  Uploaded 11000/35972 rows to 'order_lines'
+  Uploaded 12000/35972 rows to 'order_lines'
+  Uploaded 13000/35972 rows to 'order_lines'
+  Uploaded 14000/35972 rows to 'order_lines'
+  Uploaded 15000/35972 rows to 'order_lines'
+  Uploaded 16000/35972 rows to 'order_lines'
+  Uploaded 17000/35972 rows to 'order_lines'
+  Uploaded 18000/35972 rows to 'order_lines'
+  Uploaded 19000/35972 rows to 'order_lines'
+  Uploaded 20000/35972 rows to 'order_lines'
+  Uploaded 21000/35972 rows to 'order_lines'
+  Uploaded 22000/35972 rows to 'order_lines'
+  Uploaded 23000/35972 rows to 'order_lines'
+  Uploaded 24000/35972 rows to 'order_lines'
+  Uploaded 25000/35972 rows to 'order_lines'
+  Uploaded 26000/35972 rows to 'order_lines'
+  Uploaded 27000/35972 rows to 'order_lines'
+  Uploaded 28000/35972 rows to 'order_lines'
+  Uploaded 29000/35972 rows to 'order_lines'
+  Uploaded 30000/35972 rows to 'order_lines'
+  Uploaded 31000/35972 rows to 'order_lines'
+  Uploaded 32000/35972 rows to 'order_lines'
+  Uploaded 33000/35972 rows to 'order_lines'
+  Uploaded 34000/35972 rows to 'order_lines'
+  Uploaded 35000/35972 rows to 'order_lines'
+  Uploaded 35972/35972 rows to 'order_lines'
+  Uploaded 658/658 rows to 'inventory'
+  Uploaded 1000/5651 rows to 'customer_actions'
+  Uploaded 2000/5651 rows to 'customer_actions'
+  Uploaded 3000/5651 rows to 'customer_actions'
+  Uploaded 4000/5651 rows to 'customer_actions'
+  Uploaded 5000/5651 rows to 'customer_actions'
+  Uploaded 5651/5651 rows to 'customer_actions'
+  Uploaded 1000/2999 rows to 'action_contexts'
+  Uploaded 2000/2999 rows to 'action_contexts'
+  Uploaded 2999/2999 rows to 'action_contexts'
+  Uploaded 1000/27003 rows to 'customer_months'
+  Uploaded 2000/27003 rows to 'customer_months'
+  Uploaded 3000/27003 rows to 'customer_months'
+  Uploaded 4000/27003 rows to 'customer_months'
+  Uploaded 5000/27003 rows to 'customer_months'
+  Uploaded 6000/27003 rows to 'customer_months'
+  Uploaded 7000/27003 rows to 'customer_months'
+  Uploaded 8000/27003 rows to 'customer_months'
+  Uploaded 9000/27003 rows to 'customer_months'
+  Uploaded 10000/27003 rows to 'customer_months'
+  Uploaded 11000/27003 rows to 'customer_months'
+  Uploaded 12000/27003 rows to 'customer_months'
+  Uploaded 13000/27003 rows to 'customer_months'
+  Uploaded 14000/27003 rows to 'customer_months'
+  Uploaded 15000/27003 rows to 'customer_months'
+  Uploaded 16000/27003 rows to 'customer_months'
+  Uploaded 17000/27003 rows to 'customer_months'
+  Uploaded 18000/27003 rows to 'customer_months'
+  Uploaded 19000/27003 rows to 'customer_months'
+  Uploaded 20000/27003 rows to 'customer_months'
+  Uploaded 21000/27003 rows to 'customer_months'
+  Uploaded 22000/27003 rows to 'customer_months'
+  Uploaded 23000/27003 rows to 'customer_months'
+  Uploaded 24000/27003 rows to 'customer_months'
+  Uploaded 25000/27003 rows to 'customer_months'
+  Uploaded 26000/27003 rows to 'customer_months'
+  Uploaded 27000/27003 rows to 'customer_months'
+  Uploaded 27003/27003 rows to 'customer_months'
+Optimizing (merge batch segments for faster reads)...
+  Optimizing 'customers'...
+  Optimizing 'product_states'...
+  Optimizing 'orders'...
+  Optimizing 'order_lines'...
+  Optimizing 'inventory'...
+  Optimizing 'customer_actions'...
+  Optimizing 'action_contexts'...
+  Optimizing 'customer_months'...
+Done. Loaded 100979 rows across 8 table(s).

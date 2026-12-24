@@ -1,0 +1,78 @@
+{
+ "first_screen_s": 2.404,
+ "phase1_wall_s": 2.248,
+ "phase2_wall_s": 0.155,
+ "churn_panel_wall_s": 14.076,
+ "requests": [
+  {
+   "path": "/choices",
+   "status": 200,
+   "s": 1.096
+  },
+  {
+   "path": "/series?kpi=revenue",
+   "status": 200,
+   "s": 1.69
+  },
+  {
+   "path": "/series?kpi=margin",
+   "status": 200,
+   "s": 2.245
+  },
+  {
+   "path": "/series?kpi=orders",
+   "status": 200,
+   "s": 1.766
+  },
+  {
+   "path": "/series?kpi=aov",
+   "status": 200,
+   "s": 1.708
+  },
+  {
+   "path": "/series?kpi=churn",
+   "status": 200,
+   "s": 1.819
+  },
+  {
+   "path": "/drivers?kpi=revenue",
+   "status": 200,
+   "s": 0.044
+  },
+  {
+   "path": "/forecast?kpi=revenue",
+   "status": 200,
+   "s": 1.693
+  },
+  {
+   "path": "/actions?kpi=revenue",
+   "status": 200,
+   "s": 0.032
+  },
+  {
+   "path": "/why-moved?kpi=revenue&month=2026-04",
+   "status": 200,
+   "s": 0.154
+  },
+  {
+   "path": "/drivers?kpi=churn",
+   "status": 200,
+   "s": 0.311
+  },
+  {
+   "path": "/forecast?kpi=churn",
+   "status": 200,
+   "s": 11.506
+  },
+  {
+   "path": "/actions?kpi=churn",
+   "status": 200,
+   "s": 14.074
+  },
+  {
+   "path": "/why-moved?kpi=churn&month=2026-01",
+   "status": 200,
+   "s": 0.31
+  }
+ ]
+}

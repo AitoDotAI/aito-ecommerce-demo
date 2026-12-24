@@ -1,0 +1,8 @@
+customers 3000
+orders 10539
+order_lines 35972
+product_states 15157
+inventory 658
+customer_months 27003
+customer_actions 5651
+action_contexts 2999
