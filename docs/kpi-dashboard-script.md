@@ -1,6 +1,7 @@
 # Session script: the KPI dashboard with an Aito layer (DRAFT, about 6 minutes)
 
-**Status:** draft, held with the BI stack (#244–#250) for Antti's OK; td-20261222084704024462. The centre of a one-hour session: a recap
+**Status:** draft, merged with the BI stack (#244–#250, Antti 24.12); td-20261222084704024462. The expected number of leavers stays off
+screen (Antti 24.12, item 85 (b)). The centre of a one-hour session: a recap
 before it, the audience's questions and the ask after it. Written for a BI audience whose question is *what does Aito add to the dashboard
 a shop already has, and how much setup does it take?* The verdict behind it: `docs/notes/2026-12-24-bi-dashboard-verdict.md`. Dry-run
 24.12 on the generated shop (`docs/verification/kpi-dashboard.md`, section "Session dry run"); read the page's numbers aloud, not the ones
@@ -12,8 +13,7 @@ here.
 
 - **Start the app well ahead**, at least a few minutes before the room opens it. The start warms the churn scores and actions in the
   background (7.5–14 s measured); reads in the ~15 s after a start are slow. Open `/kpis/` once yourself after that.
-- **The fonts come from Google.** A slow network can hold the first screen several seconds (one dry run: 5.8 s against 0.9 s). Load the
-  page once on the room's network.
+- The fonts are served by the app itself (#251), so the room's network no longer holds the first screen. Still load the page once on it.
 - Tabs: `/kpis/?kpi=churn`, `/kpis/`, `/kpis/?kpi=churn&segment=pets:dog`.
 - **No expected-leavers number on screen.** The page shows only the count of customers more likely to leave than not; the expected number
   undercounted in its backtest, and showing it waits for Antti's decision. Do not read one out.
@@ -88,4 +88,4 @@ aito-accounting-demo #143); any number as an experiment's measurement; an expect
 - **A block says "Couldn't load"**: the other blocks still answer; reload once.
 - **The churn blocks take more than a few seconds**: the warm-up has not run (the app was just started). Say "it is scoring 2,000
   customers" and go to step 3 meanwhile.
-- **The first screen is blank for seconds**: the fonts; it fills in. Load once beforehand on the room's network.
+- **The first screen is blank for seconds**: the app was just started (see the churn line above); it fills in.
