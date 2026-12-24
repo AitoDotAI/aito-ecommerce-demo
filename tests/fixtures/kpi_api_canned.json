@@ -288,7 +288,7 @@
     "segment": {},
     "kind": "aito",
     "available": false,
-    "reason": "Drivers of revenue comes with \"why it moved\" (the change split by field, and what is unusual this month), which is built next.",
+    "reason": "Drivers of revenue are not measured yet; how the latest month's change splits by channel and pet household is under \"why it moved\".",
     "drivers": []
    }
   },
@@ -478,7 +478,7 @@
     "unusual": {
      "kind": "aito",
      "available": false,
-     "reason": "Aito's \"what is unusual this month\" (the shared aito_why lift) selects a month by a YYYY-MM-DD date field, and this shop's orders hold a YYYY-MM month; it waits for a month-field option in the package, requested from the accounting lane."
+     "reason": "Aito's view of what is unusual this month is not built for this shop's orders yet."
     },
     "available": true,
     "this_month": 60.0,
@@ -541,7 +541,7 @@
     "unusual": {
      "kind": "aito",
      "available": false,
-     "reason": "Aito's \"what is unusual this month\" (the shared aito_why lift) selects a month by a YYYY-MM-DD date field, and this shop's orders hold a YYYY-MM month; it waits for a month-field option in the package, requested from the accounting lane."
+     "reason": "Aito's view of what is unusual this month is not built for this shop's orders yet."
     },
     "available": true,
     "this_month": 5.0,
@@ -586,11 +586,11 @@
     "unusual": {
      "kind": "aito",
      "available": false,
-     "reason": "Aito's \"what is unusual this month\" (the shared aito_why lift) selects a month by a YYYY-MM-DD date field, and this shop's orders hold a YYYY-MM month; it waits for a month-field option in the package, requested from the accounting lane."
+     "reason": "Aito's view of what is unusual this month is not built for this shop's orders yet."
     },
     "available": false,
     "by": {},
-    "reason": "aov is a ratio, not a sum of parts, so its change cannot be split exactly; see revenue and orders."
+    "reason": "The average order is a ratio, not a sum of parts, so its change cannot be split exactly; see revenue and orders."
    }
   },
   {
