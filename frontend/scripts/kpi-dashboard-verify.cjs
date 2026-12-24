@@ -104,9 +104,14 @@ const shot = (page, name) => page.screenshot({ path: path.join(SHOTS, `${name}.p
 
     // 1. A cold load: five cards, each with a number, a month, a kind and a line; the default KPI's panel with four labelled blocks.
     {
-      const { context, page, consoleErrors } = await open(browser, "/kpis/");
+      const { context, page, consoleErrors, requests } = await open(browser, "/kpis/");
       await cardsReady(page);
       await panelReady(page);
+      await page.waitForTimeout(1000);                       // let any second round of requests show up
+      const seen = {};
+      for (const u of requests) { const k = new URL(u).pathname + new URL(u).search; seen[k] = (seen[k] ?? 0) + 1; }
+      const twice = Object.entries(seen).filter(([, n]) => n > 1).map(([k, n]) => `${k} ×${n}`);
+      check("a cold load asks each answer once", twice.length === 0, twice.join("; ").slice(0, 300) || `${requests.length} requests`);
       const cards = await page.$$eval("button[data-kpi]", (els) => els.map((e) => ({ kpi: e.dataset.kpi, text: e.innerText, line: !!e.querySelector("svg path") })));
       check("five KPI cards, in the plan's order", JSON.stringify(cards.map((c) => c.kpi)) === JSON.stringify(KPIS));
       check("every card has a sparkline", cards.every((c) => c.line));
