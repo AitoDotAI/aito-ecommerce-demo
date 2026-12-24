@@ -201,9 +201,23 @@ def _seasonal(query: Query, kpi: str, segment: dict | None, base: dict) -> dict:
 CHURN_SCORES_TTL = 6 * 3600
 
 
-def churn_scores_key() -> str:
+def churn_scores_key(release=None) -> str:
+    """The key carries the release (data/release-env.json): the gate drops only the MEMORY layer on a new release, so without it the warm-up
+    after a release could read the previous release's scores back from the persistent layer."""
+    import hashlib
+    import json
+
     from src import churn_risk
-    return f"kpi:churn-scores:{churn_risk.LATEST_MONTH}"
+    from src.release_file import load_release
+    release = release or load_release()
+    fingerprint = hashlib.sha256(json.dumps(release.to_dict(), sort_keys=True).encode()).hexdigest()[:12]
+    return f"kpi:churn-scores:{churn_risk.LATEST_MONTH}:{fingerprint}"
+
+
+def warm_churn_scores(client) -> int:
+    """Score the active customers into the cache (src/cache_warmup.warm_all, in its background thread when the release gate turns ready), so the
+    first visitor of the churn panel after a start or a release pays no scoring. Returns how many were scored."""
+    return len(_active_scores(client))
 
 
 def _active_scores(client) -> list:
