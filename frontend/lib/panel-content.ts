@@ -406,3 +406,21 @@ ${k('"queries"')}: ${s('"none: see Retention"')}`,
     links: LEARN_MORE_LINKS,
   };
 }
+
+export function kpiPanel(): AitoPanelConfig {
+  return {
+    operation: "KPI dashboard",
+    endpoints: ["_search", "_relate", "_predict", "_estimate"],
+    description:
+      `Each KPI is <strong>counted</strong> from the shop's rows with ` +
+      `<code style="color:var(--aito-teal);">_search</code>. Beside it: why it moved (an exact split, counted), ` +
+      `next month (an <strong>arithmetic</strong> seasonal range, or Aito's expected leavers for churn), and churn's drivers ` +
+      `(<code style="color:var(--aito-teal);">_relate</code>) and actions ` +
+      `(<code style="color:var(--aito-teal);">_predict</code> against no action). Every block says which kind it is. ` +
+      `The same answers serve the agent tool, from <code>/api/kpi/v1</code>.`,
+    query:
+`${k('"from"')}: ${s('"customers"')},
+${k('"where"')}: { ${n('"churned"')}: ${s('true')} },
+${k('"relate"')}: ${s('"pets"')}`,
+  };
+}

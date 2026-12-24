@@ -13,6 +13,7 @@
  *     reused across views.
  */
 
+import { serverErrorMessage } from "@/lib/api-error";
 import { SANDBOX_HEADER, sandboxEnv } from "@/lib/sandbox";
 
 const API_BASE = typeof window !== "undefined"
@@ -128,7 +129,7 @@ export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> 
     // The endpoints answer errors as JSON `{"error": …}`; anything else
     // (a proxy's HTML page) has no message to show.
     const isJson = res.headers.get("Content-Type")?.includes("application/json");
-    const serverMessage = isJson ? (await res.json()).error ?? null : null;
+    const serverMessage = isJson ? serverErrorMessage(await res.json()) : null;
     throw new ApiError(res.status, path, serverMessage);
   }
   return res.json();

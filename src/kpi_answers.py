@@ -25,6 +25,7 @@ from src.churn_risk import LABEL_KNOWN_UNTIL
 Query = Callable[[str, dict], dict]
 
 KPIS = ["revenue", "margin", "orders", "aov", "churn"]
+KPI_WORD = {"revenue": "revenue", "margin": "margin", "orders": "orders", "aov": "the average order", "churn": "churn"}
 SEGMENT_FIELDS = {"channel": "first_source", "pets": "pets"}   # the segment's name -> the customers column
 PAGE = 5_000
 # `customers.pets` is nullable: a household that declared no pets has no value. It is a segment value of its own (the name ADR 0033 and
@@ -128,7 +129,7 @@ def _margin_lines(query: Query, orders: dict, page: int = PAGE) -> list[tuple[st
 # ── top drivers (CPO 23.12: built before why_moved, on the reused modules, unchanged) ──
 
 MIN_ROWS = 20   # aito-why's floor: a driver from fewer customers is shown as not enough, never as a finding
-NOT_YET = "comes with \"why it moved\" (the change split by field, and what is unusual this month), which is built next"
+NOT_YET = "are not measured yet; how the latest month's change splits by channel and pet household is under \"why it moved\""
 
 
 def drivers(client, kpi: str, segment: dict | None = None, top: int = 3) -> dict:
@@ -139,7 +140,7 @@ def drivers(client, kpi: str, segment: dict | None = None, top: int = 3) -> dict
         raise KpiChoiceError(f"kpi {kpi!r} is not one of: {', '.join(KPIS)}")
     base = {"kpi": kpi, "segment": segment or {}, "kind": "aito"}
     if kpi != "churn":
-        return {**base, "available": False, "reason": f"Drivers of {kpi} {NOT_YET}.", "drivers": []}
+        return {**base, "available": False, "reason": f"Drivers of {KPI_WORD[kpi]} {NOT_YET}.", "drivers": []}
     if segment:
         return {**base, "available": False, "reason": "Churn drivers are measured over the whole shop; by segment they are not built yet.", "drivers": []}
     from src.churn_drivers import get_churn_drivers   # the reused module, unchanged
@@ -189,15 +190,11 @@ def _seasonal(query: Query, kpi: str, segment: dict | None, base: dict) -> dict:
             "n": got["errors_replayed"], "enough": got["errors_replayed"] >= 6}
 
 
-FORECAST_NOT_YET = ("comes with the seasonal range (the same month a year earlier, scaled by the recent trend, with the method's own past errors), "
-                    "which the accounting lane is adding to the shared aito_why package so it is implemented once")
-
-
 def forecast(client, kpi: str, segment: dict | None = None, query: Query | None = None) -> dict:
     """The KPI's next-period forecast. Churn: each active customer's own P(no order in the three months after their latest order) from Aito
     (churn_risk.score_active_customers, unchanged), summed by retention_service.risk_summary (unchanged) into the expected number of leavers, with a
     95 % interval from Σp(1−p) under independence. By pets (no declared pets is a value). Not built yet, and said so: by channel, and revenue,
-    margin, orders and AOV (see FORECAST_NOT_YET)."""
+    margin, orders and AOV: the seasonal range of aito_why (see _seasonal)."""
     if kpi not in KPIS:
         raise KpiChoiceError(f"kpi {kpi!r} is not one of: {', '.join(KPIS)}")
     base = {"kpi": kpi, "segment": segment or {}}
@@ -240,7 +237,7 @@ def actions(client, kpi: str, segment: dict | None = None, top: int = 3) -> dict
     base = {"kpi": kpi, "segment": segment or {}, "actions": []}
     if kpi != "churn":
         return {**base, "kind": "aito", "available": False,
-                "reason": f"No action has been recorded for {kpi}: the shop's recorded actions are the ones for bringing customers back, so actions are answered for churn."}
+                "reason": f"No action has been recorded for {KPI_WORD[kpi]}: the shop's recorded actions are the ones for bringing customers back, so actions are answered for churn."}
     unknown = [n for n in (segment or {}) if n != "pets"]
     if unknown:
         if any(n not in SEGMENT_FIELDS for n in unknown):
@@ -269,8 +266,10 @@ def actions(client, kpi: str, segment: dict | None = None, top: int = 3) -> dict
 
 SPLIT_KPIS = ("revenue", "margin", "orders")
 NO_SEGMENT_VALUE = "no value"
-UNUSUAL_NOT_YET = ("Aito's \"what is unusual this month\" (the shared aito_why lift) selects a month by a YYYY-MM-DD date field, and this shop's orders "
-                   "hold a YYYY-MM month; it waits for a month-field option in the package, requested from the accounting lane")
+# Why not yet (for the code's reader, not the page): aito_why's lift selects a month by a YYYY-MM-DD date field, and on this shop's YYYY-MM month
+# field that range selects the FOLLOWING month's rows, silently (measured by the accounting lane on v2.14.1, 24.12). It waits for the package's
+# month-field option (aito-accounting-demo #143, held for Antti).
+UNUSUAL_NOT_YET = "Aito's view of what is unusual this month is not built for this shop's orders yet"
 
 
 def why_moved(query: Query, kpi: str, month: str, segment: dict | None = None, top: int = 3, page: int = PAGE) -> dict:
@@ -290,7 +289,7 @@ def why_moved(query: Query, kpi: str, month: str, segment: dict | None = None, t
             "unusual": {"kind": "aito", "available": False, "reason": UNUSUAL_NOT_YET + "."}}
     if kpi not in SPLIT_KPIS:
         return {**base, "available": False, "by": {},
-                "reason": f"{kpi} is a ratio, not a sum of parts, so its change cannot be split exactly; "
+                "reason": f"{KPI_WORD[kpi][0].upper()}{KPI_WORD[kpi][1:]} is a ratio, not a sum of parts, so its change cannot be split exactly; "
                           + ("see revenue and orders." if kpi == "aov" else "see its drivers.")}
     attrs = {c["customer_id"]: {n: _value(c, n) or NO_SEGMENT_VALUE for n in SEGMENT_FIELDS} for c in customers}
     keep = {c["customer_id"] for c in customers if all(_value(c, n) == str(v) for n, v in (segment or {}).items())}

@@ -188,6 +188,7 @@ Quality
   demo-check        Timing check before a demo: DNS, connect, TLS, wait and transfer per call, read-only
   verify-mobile     Mobile sweep of every view: screenshots, then an overflow check that fails on any overflow
   test-urls         Build the static export; check every view's link opens as shared
+  verify-kpis       The KPI dashboard's adversary check (ADR 0065): real KPI routes on loopback, no Aito; screenshots
   planted-incidents Generate fixtures with the planted incidents (ADR 0056) and one null each, 3 seeds; judge them (~1 h)
   planted-effects   Generate planted and null fixtures for 3 seeds; judge every planted effect (~30 min)
   pooled-effects    The impression-side checks over 10 seeds, pooled with intervals (~45 min)
@@ -797,6 +798,20 @@ cmd_test_urls() {
   node scripts/deeplink-test.cjs
 }
 
+cmd_verify_kpis() {
+  # ADR 0065. The real /api/kpi/v1 routes over the generated data files on loopback (Aito's three answers are the test fakes:
+  # scripts/kpi_verify_server.py), the static export, and frontend/scripts/kpi-dashboard-verify.cjs. Never touches Aito.
+  # Writes docs/verification/kpi-dashboard/*.png. CHROME_PATH names a Chrome (on NixOS the system one).
+  cd "$SCRIPT_DIR"
+  PYTHONPATH=. uv run python scripts/kpi_verify_server.py --port 8612 &
+  local server=$!
+  trap "kill $server 2>/dev/null" RETURN
+  for _ in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:8612/api/kpi/v1/choices && break; sleep 1; done
+  cd "$SCRIPT_DIR/frontend"
+  npx next build --webpack
+  node scripts/kpi-dashboard-verify.cjs
+}
+
 cmd_planted_incidents() {
   # ADR 0056: the four planted incidents against nulls, pooled over three seeds. Writes
   # docs/verification/planted-incidents-data.md; leaves data/ alone.
@@ -1008,6 +1023,7 @@ case "${1:-help}" in
   demo-check)        shift; cmd_demo_check "$@" ;;
   verify-mobile)     cmd_verify_mobile ;;
   test-urls)         cmd_test_urls ;;
+  verify-kpis)       cmd_verify_kpis ;;
   planted-incidents) cmd_planted_incidents ;;
   planted-effects)   cmd_planted_effects ;;
   pooled-effects)    cmd_pooled_effects ;;
