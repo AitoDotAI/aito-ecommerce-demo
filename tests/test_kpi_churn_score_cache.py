@@ -123,3 +123,62 @@ def test_a_failed_warm_up_is_logged_and_the_first_visitor_scores_as_before(_quie
     monkeypatch.setattr(churn_risk, "score_active_customers", lambda client: CALLS.append(client) or list(acts.SCORED))
     out = ka.forecast(client, "churn")
     assert out["available"] and len(CALLS) == 1                # nothing was cached by the failed warm-up
+
+
+# ── a hung warm-up never hangs a visitor (CPO 24.12): the request waits for the in-flight scoring at most CHURN_SCORES_WAIT_S, then scores ──
+
+def test_a_request_during_a_hung_warm_up_still_answers(monkeypatch):
+    import threading
+    import time
+
+    release_warmup = threading.Event()
+    started = threading.Event()
+
+    def hung_then_fine(client):
+        if not started.is_set():                       # the warm-up's call: it hangs until the test lets it go
+            started.set()
+            release_warmup.wait(10)
+        CALLS.append(client)
+        return list(acts.SCORED)
+
+    monkeypatch.setattr(churn_risk, "score_active_customers", hung_then_fine)
+    monkeypatch.setattr(ka, "CHURN_SCORES_WAIT_S", 0.2)
+    client = object()
+    warmup = threading.Thread(target=ka.warm_churn_scores, args=(client,), daemon=True)
+    warmup.start()
+    assert started.wait(5)
+    t0 = time.perf_counter()
+    out = ka.forecast(client, "churn")
+    took = time.perf_counter() - t0
+    release_warmup.set()
+    warmup.join(5)
+    assert out["available"] and out["active_customers"] == len(acts.SCORED)
+    assert took < 2, f"the visitor waited {took:.1f} s on a hung warm-up"
+
+
+def test_a_request_during_a_quick_warm_up_waits_for_it_instead_of_scoring_again(monkeypatch):
+    import threading
+
+    go = threading.Event()
+    started = threading.Event()
+
+    def slowish(client):
+        started.set()
+        go.wait(5)
+        CALLS.append(client)
+        return list(acts.SCORED)
+
+    monkeypatch.setattr(churn_risk, "score_active_customers", slowish)
+    client = object()
+    warmup = threading.Thread(target=ka.warm_churn_scores, args=(client,), daemon=True)
+    warmup.start()
+    assert started.wait(5)
+    threading.Timer(0.1, go.set).start()
+    ka.forecast(client, "churn")
+    warmup.join(5)
+    assert len(CALLS) == 1
+
+
+def test_get_or_compute_without_a_wait_bound_is_unchanged():
+    import inspect
+    assert inspect.signature(cache.get_or_compute).parameters["wait_s"].default is None

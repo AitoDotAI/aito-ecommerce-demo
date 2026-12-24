@@ -199,6 +199,9 @@ def _seasonal(query: Query, kpi: str, segment: dict | None, base: dict) -> dict:
 # dicts, so a row from the persistent layer (JSON) gives the same ScoredCustomers.
 
 CHURN_SCORES_TTL = 6 * 3600
+# A request that finds the warm-up scoring waits for it (half the engine work, never slower) but at most this long, then scores on its own:
+# a hung background job must never hang a visitor (CPO 24.12). A cold scoring measured 11.5-12.7 s on a quiet 4-CPU box.
+CHURN_SCORES_WAIT_S = 20.0
 
 
 def churn_scores_key(release=None) -> str:
@@ -222,7 +225,8 @@ def warm_churn_scores(client) -> int:
 
 def _active_scores(client) -> list:
     from src import cache, churn_risk
-    rows = cache.get_or_compute(churn_scores_key(), lambda: [asdict(s) for s in churn_risk.score_active_customers(client)], ttl=CHURN_SCORES_TTL)
+    rows = cache.get_or_compute(churn_scores_key(), lambda: [asdict(s) for s in churn_risk.score_active_customers(client)], ttl=CHURN_SCORES_TTL,
+                                wait_s=CHURN_SCORES_WAIT_S)
     return [churn_risk.ScoredCustomer(**r) for r in rows]
 
 

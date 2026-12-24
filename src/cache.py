@@ -136,20 +136,31 @@ def _scoped(key: str) -> str:
     return f"{_current_namespace()}|{key}"
 
 
-def get_or_compute(key: str, compute_fn, ttl: int = DEFAULT_TTL) -> Any:
+def get_or_compute(key: str, compute_fn, ttl: int = DEFAULT_TTL, wait_s: float | None = None) -> Any:
     """Cache-aware compute: return cached value if present, otherwise
-    serialise concurrent computations under a per-key lock."""
+    serialise concurrent computations under a per-key lock.
+
+    `wait_s` bounds the wait for a computation already in flight (a
+    background warm-up): after it, the caller computes on its own, so a
+    hung warm-up never hangs a request. None waits as long as it takes."""
     cached = get(key)
     if cached is not None:
         return cached
     lock = _lock_for(_scoped(key))
-    with lock:
+    if not lock.acquire(timeout=-1 if wait_s is None else wait_s):
+        logger.warning("Waited %.1f s for the in-flight computation of %s; computing it for this request instead.", wait_s, key.split(":", 1)[0])
+        value = compute_fn()
+        set(key, value, ttl=ttl)
+        return value
+    try:
         cached = get(key)
         if cached is not None:
             return cached
         value = compute_fn()
         set(key, value, ttl=ttl)
         return value
+    finally:
+        lock.release()
 
 
 # ── Layer 2: Aito persistent cache ────────────────────────────────
