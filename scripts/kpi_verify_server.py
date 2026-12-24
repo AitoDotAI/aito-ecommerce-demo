@@ -13,7 +13,11 @@ With --live-reads as well, the counted and arithmetic answers read that engine t
 through the client), so a cold first screen is the app's own cold path; the engine must then also hold orders, order_lines, product_states
 and inventory.
 
-    PYTHONPATH=. uv run python scripts/kpi_verify_server.py [--port 8612] [--live-aito [--live-reads]]
+With --warm as well, the churn scores are warmed in a background thread at start, as src/cache_warmup.warm_all does in the app when the
+release gate turns ready (only that step: the app's other warm-ups need tables this server does not read). It prints
+"warm: kpi churn scores (<ms> ms, <n> customers)" when done, or the failure.
+
+    PYTHONPATH=. uv run python scripts/kpi_verify_server.py [--port 8612] [--live-aito [--live-reads] [--warm]]
 """
 
 from __future__ import annotations
@@ -47,9 +51,27 @@ def live_client():
     return AitoClient(config)
 
 
-def app(live_aito: bool = False, live_reads: bool = False) -> FastAPI:
+def warm_in_background(client) -> None:
+    import threading
+    import time
+
+    from src.kpi_answers import warm_churn_scores
+
+    def run():
+        t0 = time.perf_counter()
+        try:
+            n = warm_churn_scores(client)
+            print(f"warm: kpi churn scores ({int((time.perf_counter() - t0) * 1000)} ms, {n} customers)", flush=True)
+        except Exception as exc:
+            print(f"warm ERR kpi churn scores: {type(exc).__name__}: {exc}", flush=True)
+    threading.Thread(target=run, daemon=True).start()
+
+
+def app(live_aito: bool = False, live_reads: bool = False, warm: bool = False) -> FastAPI:
     if live_reads and not live_aito:
         raise SystemExit("--live-reads needs --live-aito")
+    if warm and not live_aito:
+        raise SystemExit("--warm needs --live-aito")
     tables = {t: json.loads((DATA / f"{t}.json").read_text()) for t in TABLES}
     if live_aito:
         client = live_client()
@@ -65,6 +87,8 @@ def app(live_aito: bool = False, live_reads: bool = False) -> FastAPI:
     else:
         query_factory = lambda: fake_query(tables)
     api.include_router(make_router(query_factory, client_factory=factory))
+    if warm:
+        warm_in_background(client)
     return api
 
 
@@ -73,5 +97,6 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=8612)
     parser.add_argument("--live-aito", action="store_true")
     parser.add_argument("--live-reads", action="store_true")
+    parser.add_argument("--warm", action="store_true")
     args = parser.parse_args()
-    uvicorn.run(app(args.live_aito, args.live_reads), host="127.0.0.1", port=args.port, log_level="warning")
+    uvicorn.run(app(args.live_aito, args.live_reads, args.warm), host="127.0.0.1", port=args.port, log_level="warning")
