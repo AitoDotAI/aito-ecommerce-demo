@@ -46,9 +46,6 @@ def test_a_pets_segment_takes_its_customers_including_no_declared_pets():
 
 
 def test_what_is_not_built_says_so():
-    for kpi in ("revenue", "margin", "orders", "aov"):
-        out = ka.forecast(object(), kpi)
-        assert out["available"] is False and "seasonal" in out["reason"]
     assert ka.forecast(object(), "churn", {"channel": "email"})["available"] is False
     with pytest.raises(ka.KpiChoiceError):
         ka.forecast(object(), "profit")
@@ -59,4 +56,48 @@ def test_the_forecast_route():
     app.include_router(make_router(lambda: fake_query(), client_factory=lambda: object()))
     c = TestClient(app)
     assert c.get("/api/kpi/v1/forecast", params={"kpi": "churn"}).json() == ka.forecast(object(), "churn")
+    assert c.get("/api/kpi/v1/forecast", params={"kpi": "revenue"}).json() == ka.forecast(object(), "revenue", query=fake_query())
     assert c.get("/api/kpi/v1/forecast", params={"kpi": "profit"}).status_code == 400
+
+
+# ── revenue, margin, orders, AOV: aito_why.seasonal_range (the /cfo method, one implementation), labelled arithmetic ──
+
+def _history(months=24, gap=None):
+    """24 months of orders with a season and a trend; `gap` drops one month's orders (a month with none)."""
+    from tests.test_kpi_answers import TABLES
+    orders, k = [], 0
+    for i in range(months):
+        y, m = 2024 + (4 + i) // 12, (4 + i) % 12 + 1
+        month = f"{y:04d}-{m:02d}"
+        if month == gap:
+            continue
+        for j in range(10 + i // 3 + (5 if m in (11, 12) else 0)):
+            orders.append({"order_id": f"O{k}", "customer_id": "C1" if j % 2 else "C2", "month": month, "total_eur": 20.0 + j}); k += 1
+    return {**TABLES, "orders": orders, "order_lines": [], "product_states": [], "inventory": []}
+
+
+def test_revenue_forecast_is_the_seasonal_range_labelled_arithmetic_with_p_above_this_month():
+    from aito_why import seasonal_range
+    q = fake_query(_history())
+    out = ka.forecast(object(), "revenue", query=q)
+    series = {p["month"]: p["value"] for p in ka.kpi_series(q, "revenue")["points"]}
+    want = seasonal_range(series, max(series))
+    assert out["kind"] == "arithmetic" and out["available"] is True
+    assert out["months"] == want["months"] and out["errors_replayed"] == want["errors_replayed"]
+    first, this = want["months"][0], series[max(series)]
+    p = sum(first["point"] * r > this for r in want["ratios_replayed"]) / len(want["ratios_replayed"])
+    assert out["p_next_above_this_month"] == round(p, 3)
+    above = sum(first["point"] * r > this for r in want["ratios_replayed"])
+    assert out["p_basis"] == f"{above} of {len(want['ratios_replayed'])} replayed months"     # the count travels with the share
+    assert "not an Aito prediction" in out["method_note"]
+
+
+def test_too_little_history_says_the_packages_reason():
+    out = ka.forecast(object(), "revenue", query=fake_query())          # the small fixture: two months
+    assert out["available"] is False and "year and a quarter" in out["reason"]
+
+
+def test_aov_is_forecast_only_when_every_month_has_orders():
+    assert ka.forecast(object(), "aov", query=fake_query(_history()))["available"] is True
+    out = ka.forecast(object(), "aov", query=fake_query(_history(gap="2025-06")))
+    assert out["available"] is False and "every month" in out["reason"]
