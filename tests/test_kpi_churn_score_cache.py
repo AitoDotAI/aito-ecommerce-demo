@@ -65,7 +65,61 @@ def test_scores_read_back_from_the_persistent_layer_give_the_same_answers(monkey
     assert len(CALLS) == calls                                # nothing scored again
 
 
-def test_the_scores_are_kept_per_label_month():
-    # a release that moves the latest known month is new data: its key is new even before the gate drops the memory layer
+def test_the_scores_are_kept_per_label_month_and_per_release():
+    # the persistent layer outlives the memory one (the gate drops only memory on a new release): a key without the release would let the
+    # warm-up after a release read the previous release's scores back from Aito
+    from src.release_file import Release
     key = ka.churn_scores_key()
     assert churn_risk.LATEST_MONTH in key and key.startswith("kpi:churn-scores:")
+    a = ka.churn_scores_key(Release(env="r1", counts={"customers": 3000}))
+    b = ka.churn_scores_key(Release(env="r1", counts={"customers": 3001}))
+    assert a != b and a == ka.churn_scores_key(Release(env="r1", counts={"customers": 3000}))
+
+
+# ── the warm-up (src/cache_warmup.warm_all, run in a background thread when the release gate turns ready) ──
+
+class _Up:
+    def check_connectivity(self):
+        return True
+
+
+@pytest.fixture
+def _quiet_warmup(monkeypatch):
+    from src import cache_warmup
+    for name in ("get_for_you", "smart_search", "get_filling", "get_review_triage"):
+        monkeypatch.setattr(cache_warmup, name, lambda *a, **k: None)
+    monkeypatch.setattr(cache_warmup.analytics_sections, "warm", lambda *a, **k: None)
+    return cache_warmup
+
+
+def test_after_the_warm_up_the_first_visitor_scores_nothing(_quiet_warmup):
+    client = _Up()
+    _quiet_warmup.warm_all(client, verbose=False)
+    assert len(CALLS) == 1
+    ka.forecast(client, "churn")
+    ka.actions(client, "churn")
+    assert len(CALLS) == 1
+
+
+def test_warmed_answers_equal_unwarmed_ones(_quiet_warmup):
+    client = _Up()
+    unwarmed = (ka.forecast(client, "churn"), ka.actions(client, "churn"))
+    cache.clear()
+    _quiet_warmup.warm_all(client, verbose=False)
+    assert (ka.forecast(client, "churn"), ka.actions(client, "churn")) == unwarmed
+
+
+def test_a_failed_warm_up_is_logged_and_the_first_visitor_scores_as_before(_quiet_warmup, monkeypatch, caplog):
+    import logging
+    from src.aito_client import AitoError
+    client = _Up()
+
+    def broken(client):
+        raise AitoError("engine down")
+    monkeypatch.setattr(churn_risk, "score_active_customers", broken)
+    with caplog.at_level(logging.WARNING):
+        _quiet_warmup.warm_all(client, verbose=False)          # does not raise, and is logged even when not verbose
+    assert any("churn scores" in r.getMessage() and "engine down" in r.getMessage() and r.levelno == logging.WARNING for r in caplog.records)
+    monkeypatch.setattr(churn_risk, "score_active_customers", lambda client: CALLS.append(client) or list(acts.SCORED))
+    out = ka.forecast(client, "churn")
+    assert out["available"] and len(CALLS) == 1                # nothing was cached by the failed warm-up
