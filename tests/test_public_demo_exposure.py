@@ -74,9 +74,13 @@ def search_failing_in_aito(app_module, monkeypatch) -> TestClient:
 
 def unmapped_aito_failure(app_module) -> TestClient:
     """A route that leaves AitoError to the app's exception handler."""
-    @app_module.app.get("/raises-aito-error")
     def raises():
         raise AitoError(AITO_DETAIL, status_code=400, body="the response body")
+    app_module.app.add_api_route("/raises-aito-error", raises, methods=["GET"])
+    # Routes match in order, and when frontend/out/ is built src/app.py mounts it at "/", which would answer this path with a 404 first
+    # (td-20261224201111526797). Put the test's route ahead of that mount.
+    routes = app_module.app.router.routes
+    routes.insert(0, routes.pop())
     return TestClient(app_module.app)
 
 
