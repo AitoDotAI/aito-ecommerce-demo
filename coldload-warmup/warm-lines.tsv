@@ -1,0 +1,4 @@
+warmed-cold1	listen_s=1.24	warm_line_after_s=14.94	warm: kpi churn scores (13783 ms, 2034 customers)
+warmed-cold2	listen_s=0.77	warm_line_after_s=14.31	warm: kpi churn scores (13534 ms, 2034 customers)
+warmed-cold3	listen_s=0.76	warm_line_after_s=14.91	warm: kpi churn scores (14175 ms, 2034 customers)
+during-warmup	listen_s=0.78	warm_line_after_s=17.51	warm: kpi churn scores (13977 ms, 2034 customers)

@@ -1,0 +1,24 @@
+2026-12-24T18:41:09Z machine: nproc 4, RAM 16087 MB, engine 2.13.3-dev+6834d9174a46 -Xmx1536m JDK 17, code b6695da
+2026-12-24T18:41:17Z warmed-cold1 server listening after 1.24 s
+2026-12-24T18:41:31Z warmed-cold1 warm line after 14.94 s from server start: warm: kpi churn scores (13783 ms, 2034 customers)
+2026-12-24T18:41:31Z warmed-cold1 start, load 2.09 0.98 1.92
+2026-12-24T18:41:36Z warmed-cold1 end rc=0, load 2.41 1.07 1.94
+2026-12-24T18:41:46Z warmed-cold2 server listening after 0.77 s
+2026-12-24T18:42:00Z warmed-cold2 warm line after 14.31 s from server start: warm: kpi churn scores (13534 ms, 2034 customers)
+2026-12-24T18:42:00Z warmed-cold2 start, load 3.25 1.33 2.00
+2026-12-24T18:42:04Z warmed-cold2 end rc=0, load 3.63 1.44 2.04
+2026-12-24T18:42:15Z warmed-cold3 server listening after 0.76 s
+2026-12-24T18:42:29Z warmed-cold3 warm line after 14.91 s from server start: warm: kpi churn scores (14175 ms, 2034 customers)
+2026-12-24T18:42:29Z warmed-cold3 start, load 4.23 1.73 2.12
+2026-12-24T18:42:34Z warmed-cold3 end rc=0, load 4.45 1.82 2.14
+2026-12-24T18:42:44Z during-warmup server listening after 0.78 s; timing starts now, load 4.08 1.83 2.14
+2026-12-24T18:43:01Z during-warmup end rc=0, load 4.80 2.13 2.23
+2026-12-24T18:43:01Z during-warmup warm line after 17.51 s from server start: warm: kpi churn scores (13977 ms, 2034 customers)
+2026-12-24T18:43:01Z during-warmup 'Waited' warnings: 0
+2026-12-24T18:43:01Z warm1 start, load 4.80 2.13 2.23
+2026-12-24T18:43:04Z warm1 end rc=0, load 4.80 2.13 2.23
+2026-12-24T18:43:04Z warm2 start, load 4.80 2.13 2.23
+2026-12-24T18:43:07Z warm2 end rc=0, load 4.90 2.19 2.25
+2026-12-24T18:43:07Z warm3 start, load 4.90 2.19 2.25
+2026-12-24T18:43:10Z warm3 end rc=0, load 4.91 2.24 2.27
+2026-12-24T18:43:14Z engine stopped; java left: 0

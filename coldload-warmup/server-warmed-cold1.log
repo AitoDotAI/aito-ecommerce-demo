@@ -1,0 +1,26 @@
+=== warmed-cold1 2026-12-24T18:41:16Z
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+aito call SLOW (cold slice?) /_search wall=1104ms aito=1017ms overhead=87ms
+aito call SLOW (cold slice?) /_batch wall=4736ms aito=4705ms overhead=32ms
+aito call SLOW (cold slice?) /_batch wall=4826ms aito=4800ms overhead=26ms
+aito call SLOW (cold slice?) /_batch wall=4910ms aito=4866ms overhead=44ms
+aito call SLOW (cold slice?) /_batch wall=5411ms aito=5390ms overhead=21ms
+aito call SLOW (cold slice?) /_batch wall=1485ms aito=1473ms overhead=12ms
+aito call SLOW (cold slice?) /_batch wall=1849ms aito=1840ms overhead=9ms
+aito call SLOW (cold slice?) /_batch wall=2112ms aito=2084ms overhead=28ms
+aito call SLOW (cold slice?) /_batch wall=2097ms aito=2020ms overhead=77ms
+aito call SLOW (cold slice?) /_batch wall=1927ms aito=1908ms overhead=19ms
+aito call SLOW (cold slice?) /_batch wall=1776ms aito=1752ms overhead=24ms
+aito call SLOW (cold slice?) /_batch wall=1815ms aito=1797ms overhead=18ms
+aito call SLOW (cold slice?) /_batch wall=1768ms aito=1749ms overhead=18ms
+aito call SLOW (cold slice?) /_batch wall=1565ms aito=1545ms overhead=20ms
+aito call SLOW (cold slice?) /_batch wall=1731ms aito=1714ms overhead=17ms
+aito call SLOW (cold slice?) /_batch wall=1705ms aito=1680ms overhead=25ms
+aito call SLOW (cold slice?) /_batch wall=1787ms aito=1776ms overhead=11ms
+aito call SLOW (cold slice?) /_batch wall=1442ms aito=1425ms overhead=17ms
+aito call SLOW (cold slice?) /_batch wall=1514ms aito=1486ms overhead=28ms
+aito call SLOW (cold slice?) /_batch wall=1531ms aito=1512ms overhead=19ms
+aito call SLOW (cold slice?) /_batch wall=1180ms aito=1169ms overhead=11ms
+warm: kpi churn scores (13783 ms, 2034 customers)
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+aito call SLOW (cold slice?) /_batch wall=1206ms aito=1199ms overhead=7ms
