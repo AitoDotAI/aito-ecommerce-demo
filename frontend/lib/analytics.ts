@@ -5,13 +5,19 @@
  * shared Amplitude workspace can slice cross-surface funnels
  * (landing → demo → console).
  *
- * API key and GA4 measurement ID are provisioned at build time via
- * aito-demo-server's `env_secrets` (sourced from Azure Key Vault);
- * they reach this bundle as `NEXT_PUBLIC_*` env vars baked in by
- * `next build`. Never read or commit literals here.
+ * The Amplitude key is provisioned at build time via aito-demo-server's
+ * `env_secrets` (sourced from Azure Key Vault) and reaches this bundle as
+ * a `NEXT_PUBLIC_*` env var baked in by `next build`; never commit it.
+ * The GA4 measurement ID below is public.
+ *
+ * Nothing runs until the visitor has said yes on a production host
+ * (`lib/analytics-gate.ts`, Antti 24.12): no GA4 script, no Amplitude,
+ * no events.
  */
 
 import * as amplitude from "@amplitude/analytics-browser";
+
+import { type Choice, analyticsAllowed, loadGtag, rememberChoice, showConsentPrompt } from "@/lib/analytics-gate";
 
 const SURFACE = "ecommerce-demo";
 
@@ -30,39 +36,60 @@ declare global {
 }
 
 let initialized = false;
+/** The choice made on this page when storage refused to keep it (rememberChoice returned false). */
+let pageChoice: Choice | null = null;
 
-function isProductionHost(): boolean {
-  if (typeof window === "undefined") return false;
-  const host = window.location.hostname;
-  return host !== "localhost" && host !== "127.0.0.1" && !host.endsWith(".local");
+// Same GA4 property as the other Aito demos so cohorts can be split across demos via the `surface` property. The measurement ID is public
+// (it is in any page that loads GA4).
+const GA_MEASUREMENT_ID = "G-FDTBRCMZWJ";
+
+function visitor() {
+  let storage: Storage | null = null;
+  try { storage = window.localStorage; } catch (e) { console.warn("[analytics] localStorage unavailable:", e); }
+  const stored = pageChoice ? { getItem: () => pageChoice, setItem: () => {} } : storage;
+  return { host: window.location.hostname, userAgent: navigator.userAgent, storage: stored };
 }
 
-function isBotUserAgent(): boolean {
-  if (typeof navigator === "undefined") return false;
-  return /bot|crawler|spider|crawling|preview|headless/i.test(navigator.userAgent);
+/** Whether the consent prompt should show: a production host and no choice made yet. */
+export function needsConsent(): boolean {
+  if (typeof window === "undefined") return false;
+  return showConsentPrompt(visitor());
+}
+
+/** The visitor's answer in the consent prompt. A yes starts analytics at once (and counts the page they are on). */
+export function chooseAnalytics(choice: Choice): void {
+  if (typeof window === "undefined") return;
+  let storage: Storage | null = null;
+  try { storage = window.localStorage; } catch (e) { console.warn("[analytics] localStorage unavailable:", e); }
+  if (!rememberChoice(storage, choice)) pageChoice = choice;
+  if (choice === "granted") {
+    initAnalytics();
+    trackPage(window.location.pathname);
+  }
 }
 
 function gtagSafe(...args: unknown[]): void {
-  if (typeof window !== "undefined" && window.gtag) {
+  if (initialized && typeof window !== "undefined" && window.gtag) {
     window.gtag(...args);
   }
 }
 
-/** Initialize Amplitude. Idempotent — safe to call from multiple
- *  components or React strict-mode double effects. */
+/** Initialize GA4 and Amplitude, only on a production host, for a non-bot, after the visitor said yes (lib/analytics-gate.ts). Idempotent:
+ *  safe to call from multiple components or React strict-mode double effects. Until it has run, nothing is loaded or sent. */
 export function initAnalytics(): void {
   if (initialized) return;
   if (typeof window === "undefined") return;
-  if (!isProductionHost()) return;
-  if (isBotUserAgent()) return;
+  if (!analyticsAllowed(visitor())) return;
+
+  loadGtag(document as unknown as Parameters<typeof loadGtag>[0], window, GA_MEASUREMENT_ID);   // the DOM types are wider than the gate's minimal ones
+  initialized = true;
 
   const amplitudeKey = process.env.NEXT_PUBLIC_AMPLITUDE_KEY;
   if (!amplitudeKey) {
     console.warn("[analytics] NEXT_PUBLIC_AMPLITUDE_KEY not set; Amplitude disabled.");
-    initialized = true;
     return;
   }
-
+  amplitudeOn = true;
   amplitude.init(amplitudeKey, {
     serverZone: "EU",
     cookieOptions: { domain: ".aito.ai" },
@@ -77,30 +104,32 @@ export function initAnalytics(): void {
       fileDownloads: false,
     },
   });
-
-  initialized = true;
 }
 
+let amplitudeOn = false;
+
 export function trackPage(pageName: string, properties: Props = {}): void {
-  if (typeof window === "undefined") return;
+  if (!initialized) return;
   const withSurface = { ...properties, surface: SURFACE, device: device() };
-  amplitude.track(`Page View: ${pageName}`, withSurface);
+  if (amplitudeOn) amplitude.track(`Page View: ${pageName}`, withSurface);
   gtagSafe("event", "page_view", { page_title: pageName, ...withSurface });
 }
 
 export function trackEvent(event: string, properties: Props = {}): void {
-  if (typeof window === "undefined") return;
+  if (!initialized) return;
   const withSurface = { ...properties, surface: SURFACE, device: device() };
-  amplitude.track(event, withSurface);
+  if (amplitudeOn) amplitude.track(event, withSurface);
   gtagSafe("event", event, withSurface);
 }
 
 export function identifyUser(userId: string, traits: Traits = {}): void {
   if (!userId) return;
-  if (typeof window === "undefined") return;
-  amplitude.setUserId(userId);
-  const id = new amplitude.Identify();
-  Object.entries(traits).forEach(([k, v]) => id.set(k, v as never));
-  amplitude.identify(id);
+  if (!initialized) return;
+  if (amplitudeOn) {
+    amplitude.setUserId(userId);
+    const id = new amplitude.Identify();
+    Object.entries(traits).forEach(([k, v]) => id.set(k, v as never));
+    amplitude.identify(id);
+  }
   gtagSafe("set", { user_id: userId, ...traits });
 }
