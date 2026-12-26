@@ -7,6 +7,8 @@ import { highlightQuery } from "@/lib/highlight-query";
 import { reviewsPanel } from "@/lib/panel-content";
 import { usePagePanel, useShell } from "@/components/shell/ShellState";
 import ErrorState from "@/components/shell/ErrorState";
+import DecisionCard from "@/components/owner/DecisionCard";
+import { reviewsDecision } from "@/lib/reviews-decision";
 import { Card, LiftList, NoClearEffect, Threshold, fmt, useSection } from "@/components/shop-analytics/LiftParts";
 import type { ReviewsReplyEffect, ShopLiftRow, ShopLiftSection } from "@/lib/types";
 
@@ -49,6 +51,17 @@ export default function ReviewsPage() {
       </div>
 
       {error && <ErrorState title="Couldn't load Reviews" message={`Aito returned an error. ${error}`} command="./do load-data" />}
+      {/* the decision this view supports (docs/notes/decision-per-screen-proposals.md): which bad experiences to answer first */}
+      {reply.data && churn.data && (() => {
+        const d = reviewsDecision(churn.data.rows, reply.data);
+        return (
+          <div style={{ marginBottom: 16 }}>
+            <DecisionCard decision={d.decision} impact={d.impact} tone={d.kind === "act" ? "act" : "warn"}
+              note="Read from the churn comparison below: customer-months with a negative review, with and without the shop's reply."
+              {...(d.href ? { action: { label: "Open Review triage →", href: d.href } } : {})} />
+          </div>
+        );
+      })()}
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(380px, 100%), 1fr))", gap: 16 }}>
         <Card title="Stars and clicks" sub="Over- or under-represented among clicks, by the stars the product had when it was shown">
