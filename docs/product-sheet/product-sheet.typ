@@ -230,7 +230,7 @@ dominates. Splitting the constraint gives every persona a sharp result.
     == Bought Together
 
     Anchor a product, see four cross-sell tiles with live lift scores.
-    Dog dry-food → dental treats at *2.72×* baseline. The Aito panel
+    Dog dry-food → dental treats at *3.17×* baseline (95 % interval 2.75–3.66; generated PetNord data, release 3a). The Aito panel
     shows the live `_relate` body that drove it.
 
     #shot("04-bought-together-dog-dryfood")
