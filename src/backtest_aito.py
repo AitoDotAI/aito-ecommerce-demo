@@ -22,6 +22,7 @@ from collections.abc import Callable
 
 from src.aito_client import AitoClient, AitoError
 from src.uci_reorder_service import predicted_codes
+from src.lift_numbers import lift_text
 from src.why_processor import process_why
 
 K = 10
@@ -79,6 +80,6 @@ def why_line(why: dict, strongest: int = 3) -> str:
             for p in lift["propositions"])
         if not conditions:
             raise AitoError(f"A $why lift of {lift['lift']} came with no conditions: {lift}")
-        parts.append(f"×{lift['lift']:.2f} when {conditions}")
+        parts.append(f"×{lift_text(lift['lift'])} when {conditions}")
     parts.append(f"p {why['final_p']:.1%}")
     return "; ".join(parts)

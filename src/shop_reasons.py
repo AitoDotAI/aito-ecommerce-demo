@@ -30,10 +30,16 @@ from __future__ import annotations
 
 import calendar
 import json
+import logging
 from dataclasses import dataclass
 
 from src.aito_client import AitoError
-from src.why_sentence import PREDICATES
+from src.why_sentence import COMPARISONS, PREDICATES
+
+logger = logging.getLogger(__name__)
+
+PRESENT = {"$and", "$or", "$group", *PREDICATES}   # operators that say something is there
+KNOWN = {*PRESENT, *COMPARISONS, "$not", "$on"}
 
 # A reason smaller than this isn't worth a chip: ×1.1 is noise in a demo.
 MIN_REASON_LIFT = 1.15
@@ -52,8 +58,12 @@ class Reason:
     lift: float   # how much it multiplies this product's odds of a purchase
 
 
-def reasons_for(why: dict, sku: str, cart_label: str = CART) -> list[Reason]:
-    """The largest lifts behind `sku`'s probability, each at least MIN_REASON_LIFT."""
+def reasons_for(why: dict, sku: str, cart_label: str = CART, unknown: set[str] | None = None) -> list[Reason]:
+    """The largest lifts behind `sku`'s probability, each at least MIN_REASON_LIFT.
+
+    `unknown`: the caller's set of the operators this app doesn't know, which give no reason (it logs them,
+    once per grid); without it, they are logged here."""
+    log_here, unknown = unknown is None, set() if unknown is None else unknown
     own = [f for f in why["factors"]
            if f["type"] == "hitPropositionLift" and f["proposition"] == {"product_sku": {"$has": sku}}]
     if not own:
@@ -63,24 +73,34 @@ def reasons_for(why: dict, sku: str, cart_label: str = CART) -> list[Reason]:
                         f"{json.dumps(why)[:300]}")
     lifts: dict[str, float] = {}
     for factor in own[0].get("factors", []):
-        label = _label(factor["proposition"])
+        label = _label(factor["proposition"], unknown)
         if label == CART:
             label = cart_label
         if label is not None:
             lifts[label] = lifts.get(label, 1.0) * float(factor["value"])
+    if log_here:
+        log_unknown_operators(unknown)
     reasons = [Reason(label, round(lift, 2)) for label, lift in lifts.items() if lift >= MIN_REASON_LIFT]
     return sorted(reasons, key=lambda r: -r.lift)
 
 
-def _label(proposition: dict) -> str | None:
+def log_unknown_operators(unknown: set[str]) -> None:
+    """One ERROR, if there are any: no reason is shown for them, but someone should teach this app what they mean."""
+    if unknown:
+        logger.error("Shop reasons: $why holds operators this app doesn't know, shown as no reason: %s", ", ".join(sorted(unknown)))
+
+
+def _label(proposition: dict, unknown: set[str]) -> str | None:
     """A reason's label, or None for a part of the `where` that isn't a reason
     to show (`just_bought: false`: the grid asks every product that way), or
     for a `$group`: Aito's joint estimate of several conditions, which can rest
     on no rows at all; until `$why` reports support
     (td-20261020210945585150), a card shows only single-condition lifts. Nor is anything a reason
     but what is there: "no litter in the cart" is not "Goes with your cart" (`_is_a_plain_presence`).
-    The ? popover says those conditions in full (src/why_sentence.py)."""
+    The ? popover says those conditions in full (src/why_sentence.py).
+    Operators this app doesn't know are added to `unknown`."""
     if "$group" in proposition or not _is_a_plain_presence(proposition):
+        unknown.update(_operators(proposition) - KNOWN)
         return None
     if _names_the_customers_own_fields(proposition):
         return None
@@ -116,8 +136,17 @@ def _is_a_plain_presence(proposition: object) -> bool:
         return all(_is_a_plain_presence(p) for p in proposition)
     if not isinstance(proposition, dict):
         return True
-    return all((not key.startswith("$") or key in {"$and", "$or", "$group", *PREDICATES}) and _is_a_plain_presence(value)
+    return all((not key.startswith("$") or key in PRESENT) and _is_a_plain_presence(value)
                for key, value in proposition.items())
+
+
+def _operators(proposition: object) -> set[str]:
+    """Every `$` key in `proposition`, at any depth."""
+    if isinstance(proposition, list):
+        return set().union(*map(_operators, proposition))
+    if not isinstance(proposition, dict):
+        return set()
+    return {key for key in proposition if key.startswith("$")}.union(*map(_operators, proposition.values()))
 
 
 def has_own_lift(why: dict, sku: str) -> bool:

@@ -27,6 +27,12 @@ The browser's console held no error in any of the four.
 
 ## Known limits (not failures)
 
-- A lift under 0.05 is printed as "0.0×", so the line of factors does not visibly multiply out. Older than this change.
 - `{"tenure_months": {"$gte": 6}}` on its own still reads "is 6". Older than this change.
 - A sentence uses the field's path ("product_state.stock is not low"), not its label on the page.
+
+## Later the same day: very small lifts
+
+A lift under 0.05 was printed as "0.0×", so the line of factors was false on its face, and one under
+0.0005 (or exactly 0) raised a `ValueError` on the Shop. Checked in the same way, with a lift of 0.0052:
+[the popover](why-given/small-lift-popover.png) and [the KPI panel](why-given/small-lift-kpi-panel.png).
+Lifts of 0.0004 and 0 are covered by tests.

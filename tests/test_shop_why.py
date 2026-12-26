@@ -98,3 +98,11 @@ def test_a_sentence_inside_a_group_is_not_hidden_by_the_marked_words():
     assert entry["highlight"] is None
     assert [p["value"] for p in entry["propositions"]] == [
         "small_animal_hideout", "context.month is not 2026-04, although just_bought is false"]
+
+
+@pytest.mark.parametrize("lift", [0.0004, 0.0])
+def test_a_very_small_lift_is_kept_and_comes_first(lift):
+    small = {"type": "relatedPropositionLift", "proposition": {"context.month": "2026-04"}, "value": lift}
+    lifts = shop_why({**WHY, "factors": [*WHY["factors"], small]}, 0.001, CONTEXT)["lifts"]
+
+    assert lifts[0]["lift"] == lift

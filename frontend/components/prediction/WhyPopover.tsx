@@ -4,6 +4,7 @@ import React, { type CSSProperties, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import EstimateWhyBody from "@/components/prediction/EstimateWhyBody";
+import { liftText, shownChain } from "@/lib/lift-text";
 import { popoverStyle } from "@/lib/popover-placement";
 import type { WhyEstimatePayload } from "@/lib/types";
 
@@ -178,11 +179,7 @@ function renderPredictBody(why: WhyExplanationPayload, entryDetail?: (detail: st
   // Derive it from the ROUNDED figures actually on screen, not the raw
   // ones — otherwise multiplying what the reader sees still misses the
   // stated result, which defeats the point of showing the term at all.
-  const shownBase = Math.round(why.base_p * 100) / 100;
-  const shownLifts = why.lifts.map((e) => Number(e.lift.toFixed(1)));
-  const chainProduct = shownLifts.reduce((acc, l) => acc * l, shownBase);
-  const normalizer =
-    why.final_p !== null && chainProduct > 0 ? why.final_p / chainProduct : 1;
+  const { lifts: shownLifts, normalizer } = shownChain(why.base_p, why.lifts.map((e) => e.lift), why.final_p);
   const showNormalizer = Math.abs(normalizer - 1) > 0.1;
   return (
     <>
@@ -242,12 +239,12 @@ function renderPredictBody(why: WhyExplanationPayload, entryDetail?: (detail: st
             color: "var(--text-2)",
           }}>
             {pctOf(why.base_p)}%
-            {why.lifts.map((entry, i) => (
-              <span key={i}> × {entry.lift.toFixed(1)}</span>
+            {shownLifts.map((lift, i) => (
+              <span key={i}> × {lift}</span>
             ))}
             {showNormalizer && (
               <span style={{ color: "var(--green)" }}>
-                {" × "}{normalizer.toFixed(2)}
+                {" × "}{liftText(normalizer, 2)}
               </span>
             )}
             {" = "}
@@ -261,7 +258,7 @@ function renderPredictBody(why: WhyExplanationPayload, entryDetail?: (detail: st
               color: "var(--text-muted)", marginTop: -2, marginBottom: 2,
               lineHeight: 1.45,
             }}>
-              <strong>× {normalizer.toFixed(2)}</strong>{" "}
+              <strong>× {liftText(normalizer, 2)}</strong>{" "}
               is Aito&apos;s
               normalising constant — evidence that overlaps is not counted
               twice, so the result is not the raw product of the lifts.
@@ -359,7 +356,7 @@ function PatternMatchCard({ entry, entryDetail }: { entry: WhyLiftEntry; entryDe
         color: up ? "var(--cta)" : "var(--green)",
         flexShrink: 0,
       }}>
-        {up ? "↑" : "↓"} {entry.lift.toFixed(1)}×
+        {up ? "↑" : "↓"} {liftText(entry.lift, 1)}×
       </div>
     </div>
   );
@@ -412,14 +409,14 @@ function Conditions({ entry, up }: { entry: WhyLiftEntry; up: boolean }) {
 function Parts({ entry, members }: { entry: WhyLiftEntry; members: WhyLiftEntry[] }) {
   const part = (m: WhyLiftEntry) => m.propositions.map((p) => p.sentence ? p.value : `${p.field} ${p.negate ? "not " : ""}${p.value}`).join(" and ");
   const joint = entry.joint_lift;   // absent when the parts are all there is to the lift
-  const hover = [...(joint === undefined ? [] : [`together ×${joint.toFixed(2)}`]),
-                 ...members.map((m) => `${part(m)} ×${m.lift.toFixed(2)}`)].join("\n");
+  const hover = [...(joint === undefined ? [] : [`together ×${liftText(joint, 2)}`]),
+                 ...members.map((m) => `${part(m)} ×${liftText(m.lift, 2)}`)].join("\n");
   return (
     <details style={{ marginTop: 6, fontSize: 11.5 }}>
       <summary title={hover} style={{ cursor: "pointer", color: "var(--text-muted)" }}>
         {joint === undefined
-          ? `${members.length} parts multiplied:${members.map((m, i) => `${i ? " ×" : ""} ${m.lift.toFixed(2)}`).join("")}`
-          : `${members.length + 1} parts multiplied: ×${joint.toFixed(2)} together${members.map((m) => ` × ${m.lift.toFixed(2)}`).join("")}`}
+          ? `${members.length} parts multiplied:${members.map((m, i) => `${i ? " ×" : ""} ${liftText(m.lift, 2)}`).join("")}`
+          : `${members.length + 1} parts multiplied: ×${liftText(joint, 2)} together${members.map((m) => ` × ${liftText(m.lift, 2)}`).join("")}`}
       </summary>
       <div style={{ marginTop: 4, display: "grid", gap: 3 }}>
         {joint !== undefined && <PartLine label={<span>All of them together</span>} lift={joint} />}
@@ -436,7 +433,7 @@ function PartLine({ label, lift }: { label: React.ReactNode; lift: number }) {
   return (
     <div style={{ display: "flex", justifyContent: "space-between", gap: 10, color: "var(--text-2)" }}>
       <span style={{ minWidth: 0 }}>{label}</span>
-      <span style={{ fontFamily: "var(--mono)", flexShrink: 0 }}>×{lift.toFixed(2)}</span>
+      <span style={{ fontFamily: "var(--mono)", flexShrink: 0 }}>×{liftText(lift, 2)}</span>
     </div>
   );
 }
