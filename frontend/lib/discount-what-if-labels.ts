@@ -3,6 +3,8 @@
 // the estimate rests on the shop-wide band lift and the priors alone, so the row says so
 // and the view de-emphasises it. Words only: the estimates themselves are unchanged.
 
+import { liftText } from "./lift-text.ts";
+
 export const DISCOUNT_WHAT_IF_SUBTITLE =
   "Discount what-if · Aito's estimate per discount band, from every product's showings · click a row to see how it is worked out";
 
@@ -33,5 +35,5 @@ export function inTheData(row: BandCounts): string {
 
 /** The normaliser factor in the worked-out chain. */
 export function normaliserLabel(value: number): string {
-  return `${value.toFixed(3)} (overall adjustment)`;
+  return `${liftText(value, 3)} (overall adjustment)`;
 }

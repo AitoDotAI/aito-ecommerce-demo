@@ -24,6 +24,7 @@ test("a band with showings states its own counts and is not an estimate-only row
 test("FAIL FIRST: the chain's normaliser factor is named in merchant words", () => {
   assert.doesNotMatch(normaliserLabel(0.995), INTERNAL);
   assert.equal(normaliserLabel(0.995), "0.995 (overall adjustment)");
+  assert.equal(normaliserLabel(0.0004), "0.00040 (overall adjustment)");
 });
 
 test("impossible counts are logged and said, never shown as data, and do not throw (the Product view stays up)", (t) => {

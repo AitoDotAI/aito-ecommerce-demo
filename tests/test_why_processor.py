@@ -320,4 +320,4 @@ def test_the_chain_still_multiplies_out_with_a_sentence_in_it():
         {"type": "relatedPropositionLift", "value": 0.0052, "proposition": RESET_LINK_GIVEN_PASSWORD},
         {"type": "relatedPropositionLift", "value": 2.0, "proposition": {"text": {"$match": "password"}}}]}
 
-    assert [r["lift"] for r in process_why(tree, predicted_value="it")["lifts"]] == [0.005, 2.0]
+    assert [r["lift"] for r in process_why(tree, predicted_value="it")["lifts"]] == [0.0052, 2.0]

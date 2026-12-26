@@ -32,6 +32,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from src.lift_numbers import round_lift
 from src.why_groups import arrange_lifts
 from src.why_sentence import COMPARISONS, PREDICATES, describe
 
@@ -89,7 +90,7 @@ def process_why(
                 # alone cannot say "although": a condition said as a sentence is shown as one.
                 said = any(p.get("sentence") for p in propositions)
                 lifts.append({
-                    "lift": round(float(v), 3),
+                    "lift": round_lift(float(v)),
                     "propositions": propositions,
                     # `highlight` is per-factor on `_predict` responses
                     # (despite what some Aito guides say about a

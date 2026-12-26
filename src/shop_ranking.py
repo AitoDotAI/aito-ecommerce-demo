@@ -25,7 +25,7 @@ from src.shop_history import orders_before
 from src.shop_features import ProductFeature, product_features
 from src.shop_offers import offers_of, states_this_month
 from src.shop_personas import Shopper, shopper
-from src.shop_reasons import CART, LAST_ORDER, PETS, Reason, has_own_lift, reasons_for
+from src.shop_reasons import CART, LAST_ORDER, PETS, Reason, has_own_lift, log_unknown_operators, reasons_for
 from src.shop_rescore import ScoreAdjustment
 from src.shop_why import shop_why
 from src.timing import submit_in_request
@@ -195,9 +195,11 @@ def ranked_items(client: AitoClient, scope: ShopScope, where: dict, limit: int) 
         p_now = reask.result() if reask else {}
     offers = offers_of(states)
     unreadable: list[str] = []
+    unknown: set[str] = set()
     items = [_item(h, scope.context, states.get(h["sku"]), offers.get(h["sku"]), scope.rule is not None, scope.pets.split(),
-                   LAST_ORDER if scope.recent_basket == "cart" and not scope.cart else CART, unreadable)
+                   LAST_ORDER if scope.recent_basket == "cart" and not scope.cart else CART, unreadable, unknown)
              for h in hits]
+    log_unknown_operators(unknown)   # once per grid
     if unreadable:
         explainable = sum(1 for h in hits if has_own_lift(h["$why"], h["sku"]))
         detail = "; ".join(unreadable)[:2000]
@@ -240,12 +242,13 @@ def _p_true(answer: dict, sku: str) -> float:
 
 
 def _item(hit: dict, context: dict, state: dict | None, offer_pct: float | None, has_rule: bool, pets: list[str],
-          cart_label: str = CART, unreadable: list[str] | None = None) -> ShopItem:
+          cart_label: str = CART, unreadable: list[str] | None = None,
+          unknown: set[str] | None = None) -> ShopItem:
     """`unreadable`: the caller's list of cards whose reasons could not be read (it logs them, once per grid);
-    without it, such a card is logged here."""
+    without it, such a card is logged here. `unknown`: the same for operators this app doesn't know."""
     rating = hit.get("avg_rating")
     try:
-        reasons = reasons_for(hit["$why"], hit["sku"], cart_label)
+        reasons = reasons_for(hit["$why"], hit["sku"], cart_label, unknown)
     except AitoError as e:
         # One card's explanation must not fail the whole Shop: the card goes without chips, loudly logged.
         if unreadable is None:

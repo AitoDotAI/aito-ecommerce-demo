@@ -3,6 +3,7 @@
 import HelpPopover from "@/components/prediction/HelpPopover";
 import type { KpiFactor, KpiName, ProductKpis } from "@/lib/types";
 import { factorText } from "@/lib/kpi-factor-text";
+import { barReach, barShare, liftSize, liftText } from "@/lib/lift-text";
 import { pct } from "./labels";
 
 const COPY: Record<KpiName, { title: string; unit: string; done: string }> = {
@@ -28,10 +29,10 @@ export default function KpiPanel({ kpi, current, baseline, loading }: {
   const e = current.estimates[kpi];
   const before = baseline?.estimates[kpi];
   const changed = current.changed.length > 0 && before !== undefined;
-  const ranked = [...e.factors].sort((a, b) => Math.abs(Math.log(b.lift)) - Math.abs(Math.log(a.lift)));
+  const ranked = [...e.factors].sort((a, b) => liftSize(b.lift) - liftSize(a.lift));
   const strong = ranked.filter((f) => Math.abs(f.lift - 1) >= NEAR_ONE);
   const folded = ranked.length - strong.length;
-  const reach = Math.max(1.5, ...strong.map((f) => Math.max(f.lift, 1 / f.lift)));
+  const reach = barReach(strong.map((f) => f.lift));
 
   return (
     <div className="card" style={{ borderTop: "3px solid var(--cta)", opacity: loading ? 0.6 : 1, transition: "opacity .15s" }}>
@@ -100,8 +101,7 @@ function Fact({ label, value, sub }: { label: string; value: string; sub: string
 
 /** One property's lift as a bar from the middle (×1): to the right it raises the chance, to the left it lowers it. */
 function FactorRow({ factor, reach, edited }: { factor: KpiFactor; reach: number; edited: boolean }) {
-  const logLift = Math.log(factor.lift), span = Math.log(reach);
-  const half = Math.min(50, (Math.abs(logLift) / span) * 50);
+  const half = barShare(factor.lift, reach) * 50;
   const up = factor.lift >= 1;
   return (
     <div style={{ display: "grid", gridTemplateColumns: "minmax(110px, 1.2fr) 2fr 52px", alignItems: "center", gap: 8, fontSize: 13, padding: "3px 0" }}>
@@ -114,7 +114,7 @@ function FactorRow({ factor, reach, edited }: { factor: KpiFactor; reach: number
                       background: up ? "var(--accent)" : "var(--red)", borderRadius: 4 }} />
         <div style={{ position: "absolute", top: -2, bottom: -2, left: "50%", width: 1, background: "var(--text-muted)" }} />
       </div>
-      <span style={{ fontFamily: "var(--mono)", textAlign: "right", color: up ? "var(--green)" : "var(--red)" }}>×{factor.lift.toFixed(2)}</span>
+      <span style={{ fontFamily: "var(--mono)", textAlign: "right", color: up ? "var(--green)" : "var(--red)" }}>×{liftText(factor.lift, 2)}</span>
     </div>
   );
 }

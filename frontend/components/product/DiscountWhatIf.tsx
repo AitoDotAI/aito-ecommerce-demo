@@ -6,6 +6,7 @@ import { fmtEur } from "@/lib/api";
 import FinePrint from "@/components/shell/FinePrint";
 import { BAND_LABEL } from "./labels";
 import { DISCOUNT_WHAT_IF_SUBTITLE, inTheData, isUnobserved, normaliserLabel } from "@/lib/discount-what-if-labels";
+import { liftText } from "@/lib/lift-text";
 import type { BandMargin, DiscountBandEstimate, DiscountWhatIf as DiscountWhatIfResult } from "@/lib/types";
 
 
@@ -126,10 +127,10 @@ function BandRow({ b, maxP, month, margin, onClick }: {
       </td>
       <td style={{ textAlign: "right", fontFamily: "var(--mono)" }}
           title={b.band_lift === null ? "Aito leaves the band out of $why: every impression of this product was at this band" : undefined}>
-        {b.band_lift === null ? "not in $why" : `×${b.band_lift.toFixed(2)}`}
+        {b.band_lift === null ? "not in $why" : `×${liftText(b.band_lift, 2)}`}
       </td>
       <td style={{ textAlign: "right", fontFamily: "var(--mono)" }}>
-        {b.product_lift === null ? "not in $why" : `×${b.product_lift.toFixed(2)}`}
+        {b.product_lift === null ? "not in $why" : `×${liftText(b.product_lift, 2)}`}
       </td>
       <td style={{ textAlign: "right", fontFamily: "var(--mono)" }}
           title={margin ? `at ${fmtEur(margin.price_eur, 2)}, one unit per purchase` : undefined}>
@@ -147,8 +148,8 @@ function BandRow({ b, maxP, month, margin, onClick }: {
 function Chain({ b }: { b: DiscountBandEstimate }) {
   const parts = [
     `${(b.base_p * 100).toFixed(2)} % (all impressions)`,
-    ...(b.product_lift === null ? [] : [`${b.product_lift.toFixed(3)} (this product)`]),
-    ...(b.band_lift === null ? [] : [`${b.band_lift.toFixed(3)} (${BAND_LABEL[b.band].toLowerCase()})`]),
+    ...(b.product_lift === null ? [] : [`${liftText(b.product_lift, 3)} (this product)`]),
+    ...(b.band_lift === null ? [] : [`${liftText(b.band_lift, 3)} (${BAND_LABEL[b.band].toLowerCase()})`]),
     normaliserLabel(b.normaliser),
   ];
   return (

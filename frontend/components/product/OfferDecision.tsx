@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 
 import HelpPopover from "@/components/prediction/HelpPopover";
 import { fmtEur } from "@/lib/api";
+import { liftText } from "@/lib/lift-text";
 import type { BandMargin, DiscountBandEstimate, ProductView } from "@/lib/types";
 import { BAND_LABEL, monthLabel, pct } from "./labels";
 
@@ -96,9 +97,9 @@ function Chain({ b }: { b: DiscountBandEstimate }) {
   return (
     <div style={{ fontFamily: "var(--mono)", fontSize: 12 }}>
       {pct(b.base_p)} (all impressions)
-      {b.product_lift !== null && <> × {b.product_lift.toFixed(2)} (this product)</>}
-      {b.band_lift !== null && <> × {b.band_lift.toFixed(2)} ({BAND_LABEL[b.band].toLowerCase()}, shop-wide)</>}
-      {" "}× {b.normaliser.toFixed(2)} (Aito&apos;s normaliser) = <strong>{pct(b.p_purchase)}</strong>
+      {b.product_lift !== null && <> × {liftText(b.product_lift, 2)} (this product)</>}
+      {b.band_lift !== null && <> × {liftText(b.band_lift, 2)} ({BAND_LABEL[b.band].toLowerCase()}, shop-wide)</>}
+      {" "}× {liftText(b.normaliser, 2)} (Aito&apos;s normaliser) = <strong>{pct(b.p_purchase)}</strong>
     </div>
   );
 }
