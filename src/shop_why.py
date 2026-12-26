@@ -63,8 +63,10 @@ def by_impact(entries: list[dict]) -> list[dict]:
 
 def _entry(factor: dict, context: dict, label: str | None = None) -> dict:
     propositions = _flatten_proposition(factor["proposition"])
+    # The card prints a highlighted text in place of the conditions, which would hide a sentence among them.
+    said = any(p.get("sentence") for p in propositions)
     entry = {"lift": round(float(factor["value"]), 3), "propositions": propositions,
-             "highlight": _highlight(propositions, context)}
+             "highlight": None if said else _highlight(propositions, context)}
     if label is not None:
         entry["label"] = label
     return entry

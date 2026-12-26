@@ -75,7 +75,8 @@ def why_line(why: dict, strongest: int = 3) -> str:
     parts = [f"base {why['base_p']:.1%}"]
     for lift in lifts[:strongest]:
         conditions = " and ".join(
-            f"{p['field']} {'is not' if p.get('negate') else 'is'} {p['value']}" for p in lift["propositions"])
+            p["value"] if p.get("sentence") else f"{p['field']} {'is not' if p.get('negate') else 'is'} {p['value']}"
+            for p in lift["propositions"])
         if not conditions:
             raise AitoError(f"A $why lift of {lift['lift']} came with no conditions: {lift}")
         parts.append(f"×{lift['lift']:.2f} when {conditions}")

@@ -25,8 +25,10 @@ from dataclasses import asdict, dataclass
 
 from src.aito_client import AitoClient, AitoError
 from src.lookup_errors import UnknownProductError
+from src.why_sentence import PREDICATES, describe
 
 KPIS = ("clicked", "purchased")
+SENTENCE = "condition"   # the `fields` name of a factor whose value is a whole sentence; the page prints it as it is
 FIXED = {"brand": "product_sku.brand", "category": "product_sku.category", "pet_type": "product_sku.pet_type"}
 # What the owner can change: the columns of the product's state that month.
 EDITABLE = {"discount_band": "product_state.discount_band", "rating_band": "product_state.rating_band",
@@ -157,6 +159,18 @@ def get_product_kpis(client: AitoClient, sku: str, month: str, changes: dict[str
                        last_query={"endpoint": "_predict", "body": predict_body("clicked", where)})
 
 
+def _named(part: dict) -> tuple[str, object]:
+    """The property and value of one condition, or ("condition", <a sentence>) for one that is no property and value,
+    such as `$not` or `$on` ("A, given B")."""
+    if len(part) == 1:
+        [(path, value)] = part.items()
+        if isinstance(value, dict) and len(value) == 1 and next(iter(value)) in PREDICATES:
+            [value] = value.values()
+        if not path.startswith("$") and not isinstance(value, (dict, list)):
+            return path, value
+    return SENTENCE, describe(part)
+
+
 def kpi_estimate(kpi: str, answer: dict, **seen: int) -> KpiEstimate:
     """`$p` of the `true` answer and its `$why`, read into one estimate."""
     hit = next((h for h in answer.get("hits", []) if h.get("feature") is True), None)
@@ -179,7 +193,7 @@ def kpi_estimate(kpi: str, answer: dict, **seen: int) -> KpiEstimate:
             case "relatedPropositionLift":
                 proposition = factor["proposition"]
                 parts = proposition["$group"] if list(proposition) == ["$group"] else [proposition]
-                named = [next(iter(part.items())) for part in parts]
+                named = [_named(part) for part in parts]
                 factors.append(Factor(fields=[path.split(".")[-1] for path, _ in named],
                                       values=[value for _, value in named], lift=factor["value"]))
             case _:

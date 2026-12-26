@@ -2,16 +2,12 @@
 
 import HelpPopover from "@/components/prediction/HelpPopover";
 import type { KpiFactor, KpiName, ProductKpis } from "@/lib/types";
-import { BAND_LABEL, pct, words } from "./labels";
+import { factorText } from "@/lib/kpi-factor-text";
+import { pct } from "./labels";
 
 const COPY: Record<KpiName, { title: string; unit: string; done: string }> = {
   clicked: { title: "Clicks", unit: "click it", done: "clicked it" },
   purchased: { title: "Purchases", unit: "buy it", done: "bought it" },
-};
-const FIELD: Record<string, string> = {
-  brand: "Brand", category: "Category", pet_type: "Pet", discount_band: "Offer", rating_band: "Stars",
-  label: "Shop label", age: "Age", stock: "Stock", rival_launched: "Rival launched",
-  list_price_index: "List price", image_count: "Pictures", description_quality: "Description", ad_level: "Advertising",
 };
 /** Lifts this close to 1 say nothing; they are folded into one line, as on the Shop's cards. */
 const NEAR_ONE = 0.03;
@@ -77,7 +73,7 @@ export default function KpiPanel({ kpi, current, baseline, loading }: {
       </div>
 
       <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 6 }}>What it comes from</div>
-      {strong.map((f) => <FactorRow key={f.fields.join("+")} factor={f} reach={reach} edited={f.fields.some((n) => current.changed.includes(n))} />)}
+      {strong.map((f) => <FactorRow key={factorText(f)} factor={f} reach={reach} edited={f.fields.some((n) => current.changed.includes(n))} />)}
       {folded > 0 && (
         <div className="card-sub" style={{ marginTop: 6 }}>
           + {folded} more {folded === 1 ? "property" : "properties"} within ×{(1 - NEAR_ONE).toFixed(2)}–×{(1 + NEAR_ONE).toFixed(2)}: no effect to speak of.
@@ -111,7 +107,7 @@ function FactorRow({ factor, reach, edited }: { factor: KpiFactor; reach: number
     <div style={{ display: "grid", gridTemplateColumns: "minmax(110px, 1.2fr) 2fr 52px", alignItems: "center", gap: 8, fontSize: 13, padding: "3px 0" }}>
       <span style={{ fontWeight: edited ? 600 : 400 }}>
         {edited && <span title="You changed this" style={{ color: "var(--cta)" }}>● </span>}
-        {factor.fields.map((n, i) => `${FIELD[n] ?? n}: ${valueLabel(n, factor.values[i])}`).join(" · ")}
+        {factorText(factor)}
       </span>
       <div style={{ position: "relative", height: 8, background: "var(--border-light)", borderRadius: 4 }}>
         <div style={{ position: "absolute", top: 0, bottom: 0, left: up ? "50%" : `${50 - half}%`, width: `${half}%`,
@@ -121,12 +117,4 @@ function FactorRow({ factor, reach, edited }: { factor: KpiFactor; reach: number
       <span style={{ fontFamily: "var(--mono)", textAlign: "right", color: up ? "var(--green)" : "var(--red)" }}>×{factor.lift.toFixed(2)}</span>
     </div>
   );
-}
-
-function valueLabel(field: string, value: string | boolean): string {
-  if (typeof value === "boolean") return value ? "yes" : "no";
-  if (field === "discount_band") return BAND_LABEL[value]?.toLowerCase() ?? value;
-  if (field === "rating_band") return value === "unrated" ? "no stars yet" : `${value} stars`;
-  if (field === "list_price_index") return `${(Number(value) * 100).toFixed(0)} % of the first list price`;
-  return words(value);
 }

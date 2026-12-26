@@ -15,7 +15,13 @@ Pure functions — no live Aito needed, so they run in `./do test`.
 
 from __future__ import annotations
 
+import pytest
+
 from src.why_processor import _flatten_proposition, process_why
+
+RESET_LINK_GIVEN_PASSWORD = {"$on": [
+    {"$and": [{"$not": {"text": {"$match": "reset"}}}, {"$not": {"text": {"$match": "link"}}}]},
+    {"text": {"$match": "password"}}]}
 
 
 # ── Proposition flattening: the two API encodings ────────────────────
@@ -238,3 +244,80 @@ def test_a_multi_word_absence_is_one_negated_condition_per_word():
 
     assert out == [{"field": "text", "value": "link", "negate": True},
                    {"field": "text", "value": "i", "negate": True}]
+
+
+# ── "A, given B" and other conditions that are no field and value ────
+#
+# `$on` is the query language's "A, given B". As field-and-value pairs it had no form, so its
+# lift was shown without a text. It is said as one sentence instead (src/why_sentence.py).
+
+
+def test_an_absence_given_a_present_word_is_said_as_a_sentence():
+    assert _flatten_proposition(RESET_LINK_GIVEN_PASSWORD) == [
+        {"field": "", "value": "text contains neither reset nor link, although it contains password", "sentence": True}]
+
+
+def test_a_sentence_replaces_the_highlight_because_marked_words_cannot_say_although():
+    tree = _tree(RESET_LINK_GIVEN_PASSWORD)
+    tree["factors"][1]["highlight"] = [{"score": 1.0, "field": "$context.text", "highlight": "my «password» expired"}]
+
+    [lift] = process_why(tree, predicted_value="it", actual_p=0.01)["lifts"]
+
+    assert lift["lift"] == 1.48 and lift["highlight"] is None
+    assert lift["propositions"][0]["value"].endswith("although it contains password")
+
+
+def test_an_unknown_operator_is_shown_as_text_and_its_lift_is_kept():
+    out = process_why(_tree({"$near": [{"text": {"$match": "a"}}, 3]}), predicted_value="it", actual_p=0.5)
+
+    assert out["lifts"][0]["lift"] == 1.48
+    assert out["lifts"][0]["propositions"] == [
+        {"field": "", "value": '{"$near": [{"text": {"$match": "a"}}, 3]}', "sentence": True}]
+
+
+@pytest.mark.parametrize("operator", ["$has", "$is", "$match", "$numeric", "$startsWith", "$gt", "$gte", "$lt", "$lte"])
+def test_the_ordinary_operators_keep_their_chip_and_their_highlight_alone_and_in_a_group(operator):
+    single, group = {"text": {operator: 6}}, {"$group": [{"text": {operator: 6}}, {"rating": 1}]}
+    chip = {"field": "text", "value": "6"}
+    for proposition, chips in ((single, [chip]), (group, [chip, {"field": "rating", "value": "1"}])):
+        tree = _tree(proposition)
+        tree["factors"][1]["highlight"] = [{"score": 1.0, "field": "$context.text", "highlight": "a «6» here"}]
+
+        [lift] = process_why(tree, predicted_value="it")["lifts"]
+
+        assert lift["propositions"] == chips
+        assert lift["highlight"] == {"field": "text", "marked_text": "a «6» here"}
+
+
+@pytest.mark.parametrize("negated, sentence", [
+    ({"amount": {"$gte": 10, "$lt": 50}}, "not (amount >= 10 and amount < 50)"),
+    ({"text": {"$match": "a"}, "vendor": "X"}, "not (text contains a and vendor is X)"),
+    ({"$and": [{"text": {"$match": "a"}}, {"text": {"$match": "b"}}]}, "not (text contains a and b)"),
+    ({"$or": [{"text": {"$match": "a"}, "vendor": "X"}, {"rating": 1}]}, "not (text contains a and vendor is X) and rating is not 1"),
+])
+def test_not_over_several_conditions_is_never_one_negation_each(negated, sentence):
+    if "amount" in negated:   # a range is one chip on its own; under $not it is said whole
+        assert _flatten_proposition(negated) == [{"field": "amount", "value": "{'$gte': 10, '$lt': 50}"}]
+    assert _flatten_proposition({"$not": negated}) == [{"field": "", "value": sentence, "sentence": True}]
+
+
+def test_a_not_inside_the_field_is_a_negated_condition_and_two_nots_cancel():
+    # {"month": {"$not": v}} was shown as "month is v".
+    assert _flatten_proposition({"month": {"$not": "2026-04"}}) == [{"field": "month", "value": "2026-04", "negate": True}]
+    assert _flatten_proposition({"$not": {"$not": {"rating": 1}}}) == [{"field": "rating", "value": "1"}]
+
+
+def test_a_sentence_inside_a_group_stands_beside_the_groups_other_conditions():
+    out = _flatten_proposition({"$group": [{"rating": 1}, RESET_LINK_GIVEN_PASSWORD]})
+
+    assert out[0] == {"field": "rating", "value": "1"}
+    assert out[1]["sentence"] and out[1]["value"].startswith("text contains neither reset nor link")
+
+
+def test_the_chain_still_multiplies_out_with_a_sentence_in_it():
+    tree = {"type": "product", "factors": [
+        {"type": "baseP", "value": 0.5},
+        {"type": "relatedPropositionLift", "value": 0.0052, "proposition": RESET_LINK_GIVEN_PASSWORD},
+        {"type": "relatedPropositionLift", "value": 2.0, "proposition": {"text": {"$match": "password"}}}]}
+
+    assert [r["lift"] for r in process_why(tree, predicted_value="it")["lifts"]] == [0.005, 2.0]
