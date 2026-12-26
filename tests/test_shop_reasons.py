@@ -54,15 +54,38 @@ def test_a_joint_group_is_never_shown_as_a_reason():
     assert reasons_for(why((group, 3.4), ({"context.month": "2026-04"}, 1.3)), SKU) == [Reason("Sells in April", 1.3)]
 
 
-@pytest.mark.parametrize("given", [
-    {"$on": [{"$not": {"context.basket_categories": {"$match": "cat_litter"}}},
-             {"context.basket_categories": {"$match": "cat_dryfood"}}]},
+LITTER = {"context.basket_categories": {"$match": "cat_litter"}}
+CATS = {"context.customer.pets": {"$match": "cat"}}
+
+
+@pytest.mark.parametrize("condition", [
+    {"$not": LITTER},
+    {"$not": {"$or": [LITTER, {"context.basket_categories": {"$match": "cat_dryfood"}}]}},
+    {"$and": [{"$not": LITTER}]},
+    {"context.basket_categories": {"$not": {"$match": "cat_litter"}}},
+    {"context.last_order.basket_categories": {"$not": {"$match": "cat_litter"}}},
+    {"$not": CATS},
+    {"$and": [{"$not": CATS}]},
+    {"context.pets_from_orders": {"$not": {"$match": "cat"}}},
+    {"$not": {"context.month": "2026-04"}},
+    {"context.month": {"$not": "2026-04"}},
+    {"context.month": {"$gte": "2026-04"}},
+    {"$on": [{"$not": LITTER}, {"context.basket_categories": {"$match": "cat_dryfood"}}]},   # "A, given B"
     {"$on": [{"context.month": "2026-04"}, {"just_bought": False}]},
-    {"$and": [{"$on": [{"context.month": "2026-04"}, {"just_bought": False}]}]},
+    {"$near": [LITTER]},                                                                     # an operator we don't know
+    {"context.basket_categories": {"$near": "cat_litter"}},
 ])
-def test_a_condition_given_another_is_not_a_reason_and_does_not_fail_the_card(given):
-    # "No litter in the cart, although cat food is" is not "Goes with your cart".
-    assert reasons_for(why((given, 3.4), ({"context.month": "2026-04"}, 1.3)), SKU) == [Reason("Sells in April", 1.3)]
+def test_only_what_is_there_is_a_reason(condition):
+    # "No litter in the cart" is not "Goes with your cart", and it must not fail the card's other reasons.
+    assert reasons_for(why((condition, 3.4), ({"context.month": "2026-04"}, 1.3)), SKU) == [Reason("Sells in April", 1.3)]
+
+
+@pytest.mark.parametrize("condition, label", [
+    (LITTER, "Goes with your cart"), ({"$and": [LITTER]}, "Goes with your cart"), ({"$or": [LITTER]}, "Goes with your cart"),
+    (CATS, "Fits your pets"), ({"context.month": {"$has": "2026-04"}}, "Sells in April"),
+])
+def test_a_present_value_or_word_is_a_reason_in_each_encoding(condition, label):
+    assert reasons_for(why((condition, 2.0),), SKU) == [Reason(label, 2.0)]
 
 
 def test_just_bought_is_never_a_reason():

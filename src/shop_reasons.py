@@ -33,6 +33,7 @@ import json
 from dataclasses import dataclass
 
 from src.aito_client import AitoError
+from src.why_sentence import PREDICATES
 
 # A reason smaller than this isn't worth a chip: ×1.1 is noise in a demo.
 MIN_REASON_LIFT = 1.15
@@ -76,9 +77,10 @@ def _label(proposition: dict) -> str | None:
     to show (`just_bought: false`: the grid asks every product that way), or
     for a `$group`: Aito's joint estimate of several conditions, which can rest
     on no rows at all; until `$why` reports support
-    (td-20261020210945585150), a card shows only single-condition lifts. A `$on` ("A, given B")
-    is not a single condition either; the ? popover says it in full (src/why_sentence.py)."""
-    if "$group" in proposition or '"$on"' in json.dumps(proposition):
+    (td-20261020210945585150), a card shows only single-condition lifts. Nor is anything a reason
+    but what is there: "no litter in the cart" is not "Goes with your cart" (`_is_a_plain_presence`).
+    The ? popover says those conditions in full (src/why_sentence.py)."""
+    if "$group" in proposition or not _is_a_plain_presence(proposition):
         return None
     if _names_the_customers_own_fields(proposition):
         return None
@@ -98,11 +100,24 @@ def _label(proposition: dict) -> str | None:
     if len(proposition) != 1:
         raise AitoError(f"Unexpected $why proposition: {text[:200]}")
     [(field, value)] = proposition.items()
+    if isinstance(value, dict) and len(value) == 1:   # {"$has": "2026-04"}: the plain value in an operator
+        [value] = value.values()
     if field == "just_bought":
         return None
-    if field == "context.month":
+    if field == "context.month" and isinstance(value, str):
         return f"Sells in {calendar.month_name[int(value[5:7])]}"
     raise AitoError(f"Unexpected $why proposition: {text[:200]}")
+
+
+def _is_a_plain_presence(proposition: object) -> bool:
+    """Whether every operator in `proposition` says that something is there: a value, a word, and `$and`
+    or `$or` of those. `$not` says it is not there, `$on` is "A, given B", and one we don't know could be either."""
+    if isinstance(proposition, list):
+        return all(_is_a_plain_presence(p) for p in proposition)
+    if not isinstance(proposition, dict):
+        return True
+    return all((not key.startswith("$") or key in {"$and", "$or", "$group", *PREDICATES}) and _is_a_plain_presence(value)
+               for key, value in proposition.items())
 
 
 def has_own_lift(why: dict, sku: str) -> bool:

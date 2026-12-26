@@ -1006,8 +1006,8 @@ export interface AskAnswer { answer: string; tool_calls: AskToolCall[]; model: s
 export type KpiName = "clicked" | "purchased";
 
 export interface KpiFactor {
-  fields: string[];     // short property names; several when Aito gave one lift for a correlated group
-  values: Array<string | boolean>;
+  fields: string[];     // short property names; several when Aito gave one lift for a correlated group; "condition" for a sentence
+  values: Array<string | number | boolean | null>;
   lift: number;
 }
 

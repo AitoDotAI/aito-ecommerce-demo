@@ -87,3 +87,14 @@ def test_a_condition_given_another_is_said_as_a_sentence_and_never_marks_the_tex
     assert entry["lift"] == 0.4 and entry["highlight"] is None
     assert entry["propositions"][0]["value"] == (
         "context.basket_categories does not contain cat_litter, although it contains cat_dryfood")
+
+
+def test_a_sentence_inside_a_group_is_not_hidden_by_the_marked_words():
+    group = {"$group": [{"context.basket_categories": {"$match": "small_animal_hideout"}},
+                        {"$on": [{"$not": {"context.month": "2026-04"}}, {"just_bought": False}]}]}
+    [entry] = shop_why({**WHY, "factors": WHY["factors"][:1] + [
+        {"type": "relatedPropositionLift", "proposition": group, "value": 0.4}]}, 0.05, CONTEXT)["lifts"]
+
+    assert entry["highlight"] is None
+    assert [p["value"] for p in entry["propositions"]] == [
+        "small_animal_hideout", "context.month is not 2026-04, although just_bought is false"]
