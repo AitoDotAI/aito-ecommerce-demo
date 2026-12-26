@@ -2,6 +2,8 @@
 
 /** Below this a lift is shown with two significant digits: "0.0052", never "0.0". */
 const SMALL = 0.05;
+/** Below this a lift is as good as 0 on a bar chart: it fills its bar and does not set the scale. */
+const OFF_SCALE = 0.001;
 
 export function liftText(lift: number, decimals: number): string {
   if (!(lift > 0 && lift < SMALL)) return lift.toFixed(decimals);
@@ -26,7 +28,7 @@ export function barShare(lift: number, reach: number): number {
   return Math.min(1, liftSize(lift) / Math.log(reach));
 }
 
-/** The scale of the bars: the furthest lift either way, at least 1.5. A lift of 0 has no size and is left out. */
+/** The scale of the bars: the furthest lift either way, at least 1.5. A lift that is 0, or as good as 0, is left out. */
 export function barReach(lifts: number[]): number {
-  return Math.max(1.5, ...lifts.filter((lift) => lift > 0).map((lift) => Math.max(lift, 1 / lift)));
+  return Math.max(1.5, ...lifts.filter((lift) => lift >= OFF_SCALE).map((lift) => Math.max(lift, 1 / lift)));
 }

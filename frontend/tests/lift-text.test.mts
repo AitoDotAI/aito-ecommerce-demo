@@ -25,6 +25,7 @@ test("lifts order by how far they move the odds, with 0 first", () => {
 });
 
 test("a lift of 0 fills its bar and does not flatten the others", () => {
+  assert.equal(barReach([1e-7, 2, 0.5]), 2);   // as good as 0: it would press a ×2 bar down to 4 %
   const reach = barReach([0, 2, 0.5]);
   assert.equal(reach, 2);
   assert.deepEqual([0, 2, 0.5, 1].map((l) => barShare(l, reach)), [1, 1, 1, 0]);

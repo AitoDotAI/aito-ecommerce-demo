@@ -271,3 +271,19 @@ def test_a_grid_with_one_unreadable_card_logs_one_error_naming_it(caplog):
     assert {i.sku: [r.label for r in i.reasons] for i in grid.items} == {"SKU-A": [], "SKU-D": ["Sells in April"]}
     errors = [r.getMessage() for r in caplog.records if r.levelname == "ERROR"]
     assert len(errors) == 1 and "1/2 cards without reasons" in errors[0] and "SKU-A" in errors[0] and "every card" not in errors[0]
+
+
+def test_an_unknown_operator_on_many_cards_is_one_log_line_per_grid(caplog):
+    near = ("context.month", "2026-04", 2.0)
+    hits = [product(f"SKU-{n}", 0.5 - n / 100, reason=near) for n in range(4)]
+    for hit in hits:
+        for own in hit["$why"]["factors"]:
+            for factor in own.get("factors", []):
+                factor["proposition"] = {"context.month": {"$near": "2026-04"}}
+
+    with caplog.at_level("ERROR"):
+        grid = get_shop_grid(FakeAito(hits), "janne", "2026-04", [])
+
+    assert [i.reasons for i in grid.items] == [[]] * 4
+    errors = [r.getMessage() for r in caplog.records if r.levelname == "ERROR"]
+    assert len(errors) == 1 and "$near" in errors[0]

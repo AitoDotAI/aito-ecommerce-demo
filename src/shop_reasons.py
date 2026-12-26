@@ -58,8 +58,12 @@ class Reason:
     lift: float   # how much it multiplies this product's odds of a purchase
 
 
-def reasons_for(why: dict, sku: str, cart_label: str = CART) -> list[Reason]:
-    """The largest lifts behind `sku`'s probability, each at least MIN_REASON_LIFT."""
+def reasons_for(why: dict, sku: str, cart_label: str = CART, unknown: set[str] | None = None) -> list[Reason]:
+    """The largest lifts behind `sku`'s probability, each at least MIN_REASON_LIFT.
+
+    `unknown`: the caller's set of the operators this app doesn't know, which give no reason (it logs them,
+    once per grid); without it, they are logged here."""
+    log_here, unknown = unknown is None, set() if unknown is None else unknown
     own = [f for f in why["factors"]
            if f["type"] == "hitPropositionLift" and f["proposition"] == {"product_sku": {"$has": sku}}]
     if not own:
@@ -69,28 +73,34 @@ def reasons_for(why: dict, sku: str, cart_label: str = CART) -> list[Reason]:
                         f"{json.dumps(why)[:300]}")
     lifts: dict[str, float] = {}
     for factor in own[0].get("factors", []):
-        label = _label(factor["proposition"])
+        label = _label(factor["proposition"], unknown)
         if label == CART:
             label = cart_label
         if label is not None:
             lifts[label] = lifts.get(label, 1.0) * float(factor["value"])
+    if log_here:
+        log_unknown_operators(unknown)
     reasons = [Reason(label, round(lift, 2)) for label, lift in lifts.items() if lift >= MIN_REASON_LIFT]
     return sorted(reasons, key=lambda r: -r.lift)
 
 
-def _label(proposition: dict) -> str | None:
+def log_unknown_operators(unknown: set[str]) -> None:
+    """One ERROR, if there are any: no reason is shown for them, but someone should teach this app what they mean."""
+    if unknown:
+        logger.error("Shop reasons: $why holds operators this app doesn't know, shown as no reason: %s", ", ".join(sorted(unknown)))
+
+
+def _label(proposition: dict, unknown: set[str]) -> str | None:
     """A reason's label, or None for a part of the `where` that isn't a reason
     to show (`just_bought: false`: the grid asks every product that way), or
     for a `$group`: Aito's joint estimate of several conditions, which can rest
     on no rows at all; until `$why` reports support
     (td-20261020210945585150), a card shows only single-condition lifts. Nor is anything a reason
     but what is there: "no litter in the cart" is not "Goes with your cart" (`_is_a_plain_presence`).
-    The ? popover says those conditions in full (src/why_sentence.py)."""
+    The ? popover says those conditions in full (src/why_sentence.py).
+    Operators this app doesn't know are added to `unknown`."""
     if "$group" in proposition or not _is_a_plain_presence(proposition):
-        unknown = _operators(proposition) - KNOWN
-        if unknown:   # no reason is shown, but someone should teach this app what it means
-            logger.error("Shop reasons: unknown operator %s in $why, shown as no reason: %s",
-                         ", ".join(sorted(unknown)), json.dumps(proposition)[:200])
+        unknown.update(_operators(proposition) - KNOWN)
         return None
     if _names_the_customers_own_fields(proposition):
         return None

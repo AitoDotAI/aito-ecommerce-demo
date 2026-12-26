@@ -88,7 +88,7 @@ def test_an_unknown_operator_is_logged_and_a_known_one_is_not(caplog):
         reasons_for(why(({"$on": [{"$near": [LITTER]}, LITTER]}, 2.0),), SKU)
 
     [record] = caplog.records
-    assert "unknown operator $near" in record.getMessage()
+    assert "$near" in record.getMessage()
 
 
 @pytest.mark.parametrize("condition, label", [
