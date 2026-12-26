@@ -203,3 +203,14 @@ def test_a_number_in_its_operator_is_a_plain_value_and_a_group_can_hold_both_kin
     assert kpi_factor({"product_state.image_count": {"$numeric": 3}}).values == [3]
     factor = kpi_factor({"$group": [{"product_state.age": "new"}, {"$not": {"product_state.stock": "low"}}]})
     assert (factor.fields, factor.values) == (["age", "condition"], ["new", "product_state.stock is not low"])
+
+
+@pytest.mark.parametrize("part, said", [
+    ({"product.price": {"$gte": 6}}, "product.price >= 6"),
+    ({"product.price": {"$gt": 6, "$lte": 9}}, "product.price > 6 and product.price <= 9"),
+    ({"product.price": {"$near": 6}}, '{"product.price": {"$near": 6}}'),
+])
+def test_a_comparison_or_an_unknown_operator_is_a_sentence_and_not_a_property_with_a_value(part, said):
+    from src.product_kpi import SENTENCE, _named
+
+    assert _named(part) == (SENTENCE, said)
