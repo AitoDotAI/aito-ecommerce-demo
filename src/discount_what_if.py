@@ -109,7 +109,7 @@ def band_estimate(sku: str, band: str, answer: dict) -> dict:
     if not (isinstance(why, dict) and why.get("type") == "product"):
         raise AitoError(f"_predict purchased for {sku} at {band}: unexpected $why {str(why)[:300]}")
 
-    base_p, normaliser, calibrated, lifts = None, 1.0, False, {}
+    base_p, normaliser, calibrated, lifts, all_lifts = None, 1.0, False, {}, []
     for factor in why["factors"]:
         match factor["type"]:
             case "baseP":
@@ -121,6 +121,7 @@ def band_estimate(sku: str, band: str, answer: dict) -> dict:
                     normaliser *= inner["value"]
                     calibrated = calibrated or inner["type"] == "calibration"
             case "relatedPropositionLift":
+                all_lifts.append(factor["value"])   # two factors can share a key, such as `$on` ("A, given B")
                 [field] = factor["proposition"]
                 lifts[field] = factor["value"]
             case _:
@@ -128,7 +129,7 @@ def band_estimate(sku: str, band: str, answer: dict) -> dict:
     if base_p is None:
         raise AitoError(f"$why for {sku} at {band} has no base rate: {str(why)[:300]}")
 
-    chained = base_p * normaliser * math.prod(lifts.values())
+    chained = base_p * normaliser * math.prod(all_lifts)
     if not math.isclose(chained, hit["$p"], rel_tol=1e-6):
         raise AitoError(f"$why for {sku} at {band} multiplies to {chained}, but $p is {hit['$p']}")
     return {"band": band, "p_purchase": hit["$p"], "band_lift": lifts.get(BAND_FIELD),

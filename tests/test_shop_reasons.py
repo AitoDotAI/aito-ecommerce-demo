@@ -54,6 +54,17 @@ def test_a_joint_group_is_never_shown_as_a_reason():
     assert reasons_for(why((group, 3.4), ({"context.month": "2026-04"}, 1.3)), SKU) == [Reason("Sells in April", 1.3)]
 
 
+@pytest.mark.parametrize("given", [
+    {"$on": [{"$not": {"context.basket_categories": {"$match": "cat_litter"}}},
+             {"context.basket_categories": {"$match": "cat_dryfood"}}]},
+    {"$on": [{"context.month": "2026-04"}, {"just_bought": False}]},
+    {"$and": [{"$on": [{"context.month": "2026-04"}, {"just_bought": False}]}]},
+])
+def test_a_condition_given_another_is_not_a_reason_and_does_not_fail_the_card(given):
+    # "No litter in the cart, although cat food is" is not "Goes with your cart".
+    assert reasons_for(why((given, 3.4), ({"context.month": "2026-04"}, 1.3)), SKU) == [Reason("Sells in April", 1.3)]
+
+
 def test_just_bought_is_never_a_reason():
     # The grid asks every product as "not just bought"; that's how it asks, not why.
     reasons = reasons_for(why(({"just_bought": False}, 1.9), ({"context.month": "2026-04"}, 1.5)), SKU)

@@ -20,7 +20,7 @@ from pytest_httpx import HTTPXMock
 from src.aito_client import AitoClient, AitoError
 from src.config import Config
 from src.lookup_errors import UnknownProductError
-from src.product_kpi import get_product_kpis
+from src.product_kpi import get_product_kpis, kpi_estimate
 
 SKU = "SKU-PT-0143"
 API = "https://example.aito.app/api/v2"
@@ -167,3 +167,16 @@ def test_a_list_price_beyond_the_price_points_is_left_out_and_says_so(client, ht
     where = json.loads(httpx_mock.get_requests()[-1].read())[0]["where"]
     assert where["product_state.list_price_band"] == "100" and result.changed == []
     assert "beyond the price points" in result.no_data
+
+
+def test_a_condition_given_another_is_named_as_a_sentence():
+    answer = prediction(0.05, 1.1)
+    hit = answer["hits"][1]
+    hit["$why"]["factors"].append({"type": "relatedPropositionLift", "value": 0.5, "proposition": {
+        "$on": [{"$not": {"product_state.stock": "low"}}, {"product_state.age": "new"}]}})
+    hit["$p"] *= 0.5
+
+    factor = kpi_estimate("clicked", answer, similar_shown=10, similar_hits=1, product_shown=5, product_hits=1).factors[-1]
+
+    assert (factor.fields, factor.lift) == (["condition"], 0.5)
+    assert factor.values == ["product_state.stock is not low, although product_state.age is new"]

@@ -20,7 +20,7 @@ from pytest_httpx import HTTPXMock
 
 from src.aito_client import AitoClient, AitoError
 from src.config import Config
-from src.discount_what_if import BANDS, get_discount_what_if
+from src.discount_what_if import band_estimate, BANDS, get_discount_what_if
 from src.lookup_errors import UnknownProductError
 
 SKU = "SKU-PT-0143"
@@ -160,3 +160,17 @@ def test_the_current_band_is_the_one_in_the_month_asked_about(client, httpx_mock
     queries = json.loads(httpx_mock.get_requests()[-1].read())
     assert queries[-1]["where"] == {"product_sku": SKU, "month": "2025-11"}
     assert (result.month, result.current_band) == ("2025-11", "15-20")
+
+
+def test_conditions_given_another_stay_in_the_chain_even_when_two_share_the_key():
+    # `$on` is "A, given B". Two of them have the same single key, and neither may drop out of the product.
+    answer = prediction(1.5)
+    hit = answer["hits"][1]
+    given = [{"$on": [{"product_state.stock": stock}, {"product_sku": SKU}]} for stock in ("low", "in_stock")]
+    hit["$why"]["factors"] += [{"type": "relatedPropositionLift", "proposition": p, "value": v} for p, v in zip(given, (0.5, 0.8))]
+    hit["$p"] *= 0.5 * 0.8
+
+    row = band_estimate(SKU, "none", answer)
+
+    assert row["p_purchase"] == hit["$p"]
+    assert (row["band_lift"], row["product_lift"]) == (1.5, PRODUCT_LIFT)

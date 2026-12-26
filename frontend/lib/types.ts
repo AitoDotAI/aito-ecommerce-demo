@@ -60,7 +60,7 @@ export interface WhyExplanationPayload {
   predicted_value: string;
   lifts: Array<{
     lift: number;
-    propositions: Array<{ field: string; value: string; negate?: boolean }>;
+    propositions: Array<{ field: string; value: string; negate?: boolean; sentence?: boolean }>;
     /** Optional per-factor highlight from Aito. Present when the
      *  factor matched on a Text-typed column; `marked_text` is the
      *  full source string with `«…»` sentinels around the matched
@@ -70,7 +70,7 @@ export interface WhyExplanationPayload {
     joint_lift?: number;
     members?: Array<{
       lift: number;
-      propositions: Array<{ field: string; value: string; negate?: boolean }>;
+      propositions: Array<{ field: string; value: string; negate?: boolean; sentence?: boolean }>;
       highlight?: { field: string; marked_text: string } | null;
     }>;
     /** A sentence naming a term that has no conditions of its own. */

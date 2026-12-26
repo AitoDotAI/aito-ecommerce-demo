@@ -76,8 +76,9 @@ def _label(proposition: dict) -> str | None:
     to show (`just_bought: false`: the grid asks every product that way), or
     for a `$group`: Aito's joint estimate of several conditions, which can rest
     on no rows at all; until `$why` reports support
-    (td-20261020210945585150), a card shows only single-condition lifts."""
-    if "$group" in proposition:
+    (td-20261020210945585150), a card shows only single-condition lifts. A `$on` ("A, given B")
+    is not a single condition either; the ? popover says it in full (src/why_sentence.py)."""
+    if "$group" in proposition or '"$on"' in json.dumps(proposition):
         return None
     if _names_the_customers_own_fields(proposition):
         return None

@@ -25,6 +25,7 @@ from dataclasses import asdict, dataclass
 
 from src.aito_client import AitoClient, AitoError
 from src.lookup_errors import UnknownProductError
+from src.why_sentence import describe
 
 KPIS = ("clicked", "purchased")
 FIXED = {"brand": "product_sku.brand", "category": "product_sku.category", "pet_type": "product_sku.pet_type"}
@@ -179,7 +180,9 @@ def kpi_estimate(kpi: str, answer: dict, **seen: int) -> KpiEstimate:
             case "relatedPropositionLift":
                 proposition = factor["proposition"]
                 parts = proposition["$group"] if list(proposition) == ["$group"] else [proposition]
-                named = [next(iter(part.items())) for part in parts]
+                # An operator such as `$on` ("A, given B") names no single property: it is said as a sentence.
+                named = [("condition", describe(part)) if next(iter(part)).startswith("$") else next(iter(part.items()))
+                         for part in parts]
                 factors.append(Factor(fields=[path.split(".")[-1] for path, _ in named],
                                       values=[value for _, value in named], lift=factor["value"]))
             case _:

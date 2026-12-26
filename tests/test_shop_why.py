@@ -76,3 +76,14 @@ def test_the_products_features_term_offers_a_fold_out_for_the_page_to_fill():
     lifts = shop_why(WHY, 0.512, CONTEXT)["lifts"]
 
     assert [e["detail"] for e in lifts if "detail" in e] == ["features"]
+
+
+def test_a_condition_given_another_is_said_as_a_sentence_and_never_marks_the_text():
+    given = {"$on": [{"$not": {"context.basket_categories": {"$match": "cat_litter"}}},
+                     {"context.basket_categories": {"$match": "cat_dryfood"}}]}
+    [entry] = [e for e in shop_why({**WHY, "factors": WHY["factors"][:1] + [
+        {"type": "relatedPropositionLift", "proposition": given, "value": 0.4}]}, 0.05, CONTEXT)["lifts"]]
+
+    assert entry["lift"] == 0.4 and entry["highlight"] is None
+    assert entry["propositions"][0]["value"] == (
+        "context.basket_categories does not contain cat_litter, although it contains cat_dryfood")
