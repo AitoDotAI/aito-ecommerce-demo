@@ -12,6 +12,8 @@ export interface WhyProposition {
   field: string;
   value: string;
   negate?: boolean;
+  /** `value` is a whole sentence (src/why_sentence.py), printed as it is; `field` is empty. */
+  sentence?: boolean;
 }
 
 export interface WhyHighlight {
@@ -377,6 +379,7 @@ function Conditions({ entry, up }: { entry: WhyLiftEntry; up: boolean }) {
       {entry.propositions.map((p, i) => (
         <span key={i}>
           {i > 0 && <span style={{ color: "var(--text-muted)" }}> and </span>}
+          {p.sentence ? p.value : <>
           <code style={{ fontFamily: "var(--mono)", color: "var(--text-2)" }}>
             {p.field}
           </code>
@@ -393,6 +396,7 @@ function Conditions({ entry, up }: { entry: WhyLiftEntry; up: boolean }) {
           }}>
             {p.value}
           </span>
+          </>}
         </span>
       ))}
     </>
@@ -406,7 +410,7 @@ function Conditions({ entry, up }: { entry: WhyLiftEntry; up: boolean }) {
  * <details>, so it opens by tap or key as well as click; the title shows the same on hover.
  */
 function Parts({ entry, members }: { entry: WhyLiftEntry; members: WhyLiftEntry[] }) {
-  const part = (m: WhyLiftEntry) => m.propositions.map((p) => `${p.field} ${p.negate ? "not " : ""}${p.value}`).join(" and ");
+  const part = (m: WhyLiftEntry) => m.propositions.map((p) => p.sentence ? p.value : `${p.field} ${p.negate ? "not " : ""}${p.value}`).join(" and ");
   const joint = entry.joint_lift;   // absent when the parts are all there is to the lift
   const hover = [...(joint === undefined ? [] : [`together ×${joint.toFixed(2)}`]),
                  ...members.map((m) => `${part(m)} ×${m.lift.toFixed(2)}`)].join("\n");

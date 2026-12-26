@@ -835,6 +835,12 @@ Rendering rules (mirrors `aito-accounting-demo`'s
 - Numeric / String / Decimal columns have **no highlight** —
   fall back to "When field is value" rendering.
 
+- A proposition can be a `$on`, the query language's "A, given B":
+  `{"$on": [{"$not": {"text": {"$match": "link"}}}, {"text": {"$match": "password"}}]}`
+  reads "text does not contain link, although it contains password". It is no field and
+  value, so `src/why_sentence.py` says it as a sentence, and an operator it does not know
+  is shown as JSON text.
+
 **Gotcha**: `highlight` is expensive — Aito has to mark every
 candidate. With `limit: 20` and long text it can run > 30 s.
 Keep `limit ≤ 5` for highlighted predicts unless you're behind a

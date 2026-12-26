@@ -20,7 +20,7 @@ from pytest_httpx import HTTPXMock
 from src.aito_client import AitoClient, AitoError
 from src.config import Config
 from src.lookup_errors import UnknownProductError
-from src.product_kpi import get_product_kpis
+from src.product_kpi import get_product_kpis, kpi_estimate
 
 SKU = "SKU-PT-0143"
 API = "https://example.aito.app/api/v2"
@@ -167,3 +167,39 @@ def test_a_list_price_beyond_the_price_points_is_left_out_and_says_so(client, ht
     where = json.loads(httpx_mock.get_requests()[-1].read())[0]["where"]
     assert where["product_state.list_price_band"] == "100" and result.changed == []
     assert "beyond the price points" in result.no_data
+
+
+def kpi_factor(proposition: dict):
+    """The factor `kpi_estimate` reads from an answer whose `$why` also holds `proposition`."""
+    answer = prediction(0.05, 1.1)
+    hit = answer["hits"][1]
+    hit["$why"]["factors"].append({"type": "relatedPropositionLift", "value": 0.5, "proposition": proposition})
+    hit["$p"] *= 0.5
+    return kpi_estimate("clicked", answer, similar_shown=10, similar_hits=1, product_shown=5, product_hits=1).factors[-1]
+
+
+@pytest.mark.parametrize("proposition, sentence", [
+    ({"$on": [{"$not": {"product_state.stock": "low"}}, {"product_state.age": "new"}]},
+     "product_state.stock is not low, although product_state.age is new"),
+    ({"product_state.stock": {"$not": "low"}}, "product_state.stock is not low"),
+    ({"$not": {"product_state.stock": "low"}}, "product_state.stock is not low"),
+    ({"product_state.stock": {"$near": "low"}}, '{"product_state.stock": {"$near": "low"}}'),
+    ({"$near": [1, 2]}, '{"$near": [1, 2]}'),
+])
+def test_a_condition_that_is_no_property_and_value_is_named_as_a_sentence(proposition, sentence):
+    factor = kpi_factor(proposition)
+
+    assert (factor.fields, factor.values, factor.lift) == (["condition"], [sentence], 0.5)
+
+
+@pytest.mark.parametrize("predicate", ["low", {"$has": "low"}, {"$is": "low"}, {"$match": "low"}])
+def test_a_property_reaches_the_page_as_a_plain_value_in_each_encoding(predicate):
+    factor = kpi_factor({"product_state.stock": predicate})
+
+    assert (factor.fields, factor.values) == (["stock"], ["low"])
+
+
+def test_a_number_in_its_operator_is_a_plain_value_and_a_group_can_hold_both_kinds():
+    assert kpi_factor({"product_state.image_count": {"$numeric": 3}}).values == [3]
+    factor = kpi_factor({"$group": [{"product_state.age": "new"}, {"$not": {"product_state.stock": "low"}}]})
+    assert (factor.fields, factor.values) == (["age", "condition"], ["new", "product_state.stock is not low"])

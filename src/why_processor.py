@@ -33,6 +33,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.why_groups import arrange_lifts
+from src.why_sentence import COMPARISONS, PREDICATES, describe
 
 
 def process_why(
@@ -83,16 +84,20 @@ def process_why(
             v = node.get("value")
             prop = node.get("proposition")
             if isinstance(v, (int, float)) and prop is not None:
+                propositions = _flatten_proposition(prop)
+                # The card prints a highlighted text in place of the conditions, and marked words
+                # alone cannot say "although": a condition said as a sentence is shown as one.
+                said = any(p.get("sentence") for p in propositions)
                 lifts.append({
                     "lift": round(float(v), 3),
-                    "propositions": _flatten_proposition(prop),
+                    "propositions": propositions,
                     # `highlight` is per-factor on `_predict` responses
                     # (despite what some Aito guides say about a
                     # `$why.highlights` array — that shape is the older
                     # response form). When present it's a list of
                     # `{score, field, highlight}` — we surface the
                     # top-scoring entry for the popover to render.
-                    "highlight": _pick_highlight(node.get("highlight")),
+                    "highlight": None if said else _pick_highlight(node.get("highlight")),
                 })
             return
         # Recurse into product / sum / etc.
@@ -125,6 +130,8 @@ def _flatten_proposition(prop: Any) -> list[dict]:
     """`{field: {$has: value}}` → [{field, value}].
     A conjunction → recursively flattened list.
     `{$not: {...}}` → propagates with a `negate` flag (rendered as 'is not').
+    Anything else, such as `{$on: [A, B]}` ("A, given B") or an operator we don't know → one item
+    `{field: "", value: <the sentence>, sentence: True}` (src/why_sentence.py), printed as it is.
 
     Handles both API encodings, because the same `$why` tree comes back
     shaped differently on v1 and v2 (Rep2) and the popover must read
@@ -141,26 +148,37 @@ def _flatten_proposition(prop: Any) -> list[dict]:
     factor's conditions, so a lift card renders a bare multiplier with no
     "when field is value" text (CLAUDE.md prime directive #2).
     """
-    if not isinstance(prop, dict):
+    if not isinstance(prop, dict) or not prop:
         return []
     for conjunction in ("$and", "$group"):
-        if conjunction in prop:
+        if conjunction in prop and len(prop) == 1:
             out: list[dict] = []
             for sub in prop[conjunction] or []:
                 out.extend(_flatten_proposition(sub))
             return out
-    if "$not" in prop:
+    if "$not" in prop and len(prop) == 1:
         negated = prop["$not"]
         # "None of these words" is `$not` over `$or` (engine v2.13.2): not (a or b) is not a and
-        # not b, so the members flatten like a conjunction. A bare `$or` is not read this way.
-        inner = _flatten_proposition({"$and": negated["$or"]} if isinstance(negated, dict) and "$or" in negated else negated)
-        for item in inner:
-            item["negate"] = True
-        return inner
+        # not b, so each member is a negated condition of its own. A bare `$or` is not read this way.
+        if isinstance(negated, dict) and list(negated) == ["$or"] and isinstance(negated["$or"], list):
+            members = [item for sub in negated["$or"] for item in _flatten_proposition({"$not": sub})]
+            return [_as_sentence(prop)] if not members or any(m.get("sentence") for m in members) else members
+        inner = _flatten_proposition(negated)
+        is_range = isinstance(negated, dict) and any(isinstance(p, dict) and len(p) > 1 for p in negated.values())
+        if len(inner) != 1 or inner[0].get("sentence") or is_range:
+            return [_as_sentence(prop)]   # not (a and b) is not "not a and not b"
+        [item] = inner
+        if item.pop("negate", False):
+            return [item]
+        return [{**item, "negate": True}]
     # Plain `{field: {$has: value}}` / `{field: {$match: value}}` / `{field: value}`
     items: list[dict] = []
     for field, predicate in prop.items():
-        if field.startswith("$"):
+        if isinstance(predicate, dict) and list(predicate) == ["$not"]:
+            items.extend(_flatten_proposition({"$not": {field: predicate["$not"]}}))
+            continue
+        if field.startswith("$") or _is_operator_we_do_not_read(predicate):
+            items.append(_as_sentence({field: predicate}))
             continue
         items.append({
             "field": field,
@@ -169,23 +187,23 @@ def _flatten_proposition(prop: Any) -> list[dict]:
     return items
 
 
+def _as_sentence(prop: dict) -> dict:
+    return {"field": "", "value": describe(prop), "sentence": True}
+
+
+def _is_operator_we_do_not_read(predicate: Any) -> bool:
+    """The ordinary operators, comparisons among them, stay a field and a value; any other is said as a sentence."""
+    return isinstance(predicate, dict) and not (predicate and set(predicate) <= {*PREDICATES, *COMPARISONS})
+
+
 def _proposition_value(predicate: Any) -> Any:
     """Pull the value out of a proposition predicate, across encodings.
 
     v1 wraps it in an operator (`{$has: v}`, `{$is: v}`); v2 text matches
-    use `{$match: v}`; v2 non-text fields return the bare value. An
-    unrecognised single-operator wrapper still yields its inner value
-    rather than stringifying the whole dict into the popover.
+    use `{$match: v}`; v2 non-text fields return the bare value. A range
+    (`{$gte: 10, $lt: 50}`) has two values and is shown whole.
     """
-    if not isinstance(predicate, dict):
-        return predicate
-    for op in ("$has", "$is", "$match"):
-        if op in predicate:
-            return predicate[op]
-    operator_values = [v for k, v in predicate.items() if k.startswith("$")]
-    if len(operator_values) == 1:
-        return operator_values[0]
-    return predicate
+    return next(iter(predicate.values())) if isinstance(predicate, dict) and len(predicate) == 1 else predicate
 
 
 def _pick_highlight(raw: Any) -> dict | None:
