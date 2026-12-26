@@ -275,7 +275,7 @@ def test_an_unknown_operator_is_shown_as_text_and_its_lift_is_kept():
         {"field": "", "value": '{"$near": [{"text": {"$match": "a"}}, 3]}', "sentence": True}]
 
 
-@pytest.mark.parametrize("operator", ["$has", "$is", "$match", "$numeric", "$startsWith", "$gt", "$gte", "$lt", "$lte"])
+@pytest.mark.parametrize("operator", ["$has", "$is", "$match", "$numeric", "$startsWith"])
 def test_the_ordinary_operators_keep_their_chip_and_their_highlight_alone_and_in_a_group(operator):
     single, group = {"text": {operator: 6}}, {"$group": [{"text": {operator: 6}}, {"rating": 1}]}
     chip = {"field": "text", "value": "6"}
@@ -296,8 +296,6 @@ def test_the_ordinary_operators_keep_their_chip_and_their_highlight_alone_and_in
     ({"$or": [{"text": {"$match": "a"}, "vendor": "X"}, {"rating": 1}]}, "not (text contains a and vendor is X) and rating is not 1"),
 ])
 def test_not_over_several_conditions_is_never_one_negation_each(negated, sentence):
-    if "amount" in negated:   # a range is one chip on its own; under $not it is said whole
-        assert _flatten_proposition(negated) == [{"field": "amount", "value": "{'$gte': 10, '$lt': 50}"}]
     assert _flatten_proposition({"$not": negated}) == [{"field": "", "value": sentence, "sentence": True}]
 
 
@@ -321,3 +319,51 @@ def test_the_chain_still_multiplies_out_with_a_sentence_in_it():
         {"type": "relatedPropositionLift", "value": 2.0, "proposition": {"text": {"$match": "password"}}}]}
 
     assert [r["lift"] for r in process_why(tree, predicted_value="it")["lifts"]] == [0.0052, 2.0]
+
+
+@pytest.mark.parametrize("proposition, sentence", [
+    ({"tenure_months": {"$gt": 6}}, "tenure_months > 6"),
+    ({"tenure_months": {"$gte": 6}}, "tenure_months >= 6"),
+    ({"tenure_months": {"$lt": 6.5}}, "tenure_months < 6.5"),
+    ({"tenure_months": {"$lte": 6}}, "tenure_months <= 6"),
+    ({"tenure_months": {"$gte": 6, "$lt": 18}}, "tenure_months >= 6 and tenure_months < 18"),
+    ({"tenure_months": {"$lte": 18, "$gt": 6}}, "tenure_months <= 18 and tenure_months > 6"),
+    ({"$not": {"tenure_months": {"$gte": 6}}}, "not (tenure_months >= 6)"),
+    ({"tenure_months": {"$not": {"$gte": 6}}}, "not (tenure_months >= 6)"),
+    ({"$on": [{"tenure_months": {"$gte": 6}}, {"vendor": "X"}]}, "tenure_months >= 6, given that vendor is X"),
+    ({"$on": [{"vendor": "X"}, {"tenure_months": {"$gte": 6, "$lt": 18}}]},
+     "vendor is X, given that tenure_months >= 6 and tenure_months < 18"),
+])
+def test_a_comparison_says_its_direction_and_never_reads_is(proposition, sentence):
+    # The popover prints a field and a value as "tenure_months is 6", which is another condition.
+    assert _flatten_proposition(proposition) == [{"field": "", "value": sentence, "sentence": True}]
+
+
+def test_a_comparison_in_a_group_stands_beside_the_ordinary_conditions_and_drops_the_highlight():
+    tree = _tree({"$group": [{"rating": 1}, {"month": {"$gte": 6}}, {"month": {"$lt": 9}}]})
+    tree["factors"][1]["highlight"] = [{"score": 1.0, "field": "$context.month", "highlight": "«6»"}]
+
+    [lift] = process_why(tree, predicted_value="it")["lifts"]
+
+    assert lift["highlight"] is None
+    assert lift["propositions"] == [{"field": "rating", "value": "1"},
+                                    {"field": "", "value": "month >= 6", "sentence": True},
+                                    {"field": "", "value": "month < 9", "sentence": True}]
+
+
+@pytest.mark.parametrize("proposition", [
+    {"month": {"$near": 6}},
+    {"month": {"$gte": 6, "$near": 7}},
+    {"month": {"$gte": {"$near": 6}}},
+    {"text": {"$match": {"$near": "a"}}},
+    {"month": [6, 7]},
+    {"$near": [{"month": 6}, 3]},
+    {"$on": [{"month": {"$near": 6}}, {"month": {"$gte": 6}}]},
+])
+def test_what_has_no_words_is_shown_as_it_came_and_never_reads_is(proposition):
+    items = _flatten_proposition(proposition)
+
+    assert items and all(item.get("sentence") for item in items)
+    assert " is " not in " ".join(item["value"] for item in items)
+    if "$near" in str(proposition):
+        assert "$near" in str(items)

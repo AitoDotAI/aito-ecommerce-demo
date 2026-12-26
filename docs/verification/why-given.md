@@ -27,7 +27,6 @@ The browser's console held no error in any of the four.
 
 ## Known limits (not failures)
 
-- `{"tenure_months": {"$gte": 6}}` on its own still reads "is 6". Older than this change.
 - A sentence uses the field's path ("product_state.stock is not low"), not its label on the page.
 
 ## Later the same day: very small lifts
@@ -36,3 +35,10 @@ A lift under 0.05 was printed as "0.0×", so the line of factors was false on it
 0.0005 (or exactly 0) raised a `ValueError` on the Shop. Checked in the same way, with a lift of 0.0052:
 [the popover](why-given/small-lift-popover.png) and [the KPI panel](why-given/small-lift-kpi-panel.png).
 Lifts of 0.0004 and 0 are covered by tests.
+
+## Later the same day: comparisons
+
+`{"tenure_months": {"$gte": 6}}` read "is 6" in the popover. A comparison and a two-sided range are now said
+with their direction ("tenure_months >= 6 and tenure_months < 18"), alone, under `$not`, in a group and
+inside `$on`. An operator the app does not know is shown as it came. Only text the popover already prints as
+a sentence changed, so this was checked by tests of the reader and not looked at in a browser again.
