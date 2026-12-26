@@ -21,7 +21,7 @@ Rows, and members within a row, are ordered by how far their lift is from 1 eith
 
 from __future__ import annotations
 
-import math
+from src.lift_numbers import impact, round_lift
 
 
 def arrange_lifts(lifts: list[dict]) -> list[dict]:
@@ -52,7 +52,7 @@ def arrange_lifts(lifts: list[dict]) -> list[dict]:
         combined = group["lift"]
         for part in parts:
             combined *= part["lift"]
-        rows.append({**group, "lift": round(combined, 3), "joint_lift": group["lift"], "members": parts})
+        rows.append({**group, "lift": round_lift(combined), "joint_lift": group["lift"], "members": parts})
 
     return _strongest_first(rows)
 
@@ -70,4 +70,4 @@ def _largest_group_holding(groups: list[dict], condition: tuple[str, str, bool])
 
 def _strongest_first(rows: list[dict]) -> list[dict]:
     # sorted() is stable, so equal strengths keep Aito's order.
-    return sorted(rows, key=lambda row: -abs(math.log(max(row["lift"], 1e-9))))
+    return sorted(rows, key=lambda row: -impact(row["lift"]))

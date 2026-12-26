@@ -30,10 +30,16 @@ from __future__ import annotations
 
 import calendar
 import json
+import logging
 from dataclasses import dataclass
 
 from src.aito_client import AitoError
-from src.why_sentence import PREDICATES
+from src.why_sentence import COMPARISONS, PREDICATES
+
+logger = logging.getLogger(__name__)
+
+PRESENT = {"$and", "$or", "$group", *PREDICATES}   # operators that say something is there
+KNOWN = {*PRESENT, *COMPARISONS, "$not", "$on"}
 
 # A reason smaller than this isn't worth a chip: ×1.1 is noise in a demo.
 MIN_REASON_LIFT = 1.15
@@ -81,6 +87,10 @@ def _label(proposition: dict) -> str | None:
     but what is there: "no litter in the cart" is not "Goes with your cart" (`_is_a_plain_presence`).
     The ? popover says those conditions in full (src/why_sentence.py)."""
     if "$group" in proposition or not _is_a_plain_presence(proposition):
+        unknown = _operators(proposition) - KNOWN
+        if unknown:   # no reason is shown, but someone should teach this app what it means
+            logger.error("Shop reasons: unknown operator %s in $why, shown as no reason: %s",
+                         ", ".join(sorted(unknown)), json.dumps(proposition)[:200])
         return None
     if _names_the_customers_own_fields(proposition):
         return None
@@ -116,8 +126,17 @@ def _is_a_plain_presence(proposition: object) -> bool:
         return all(_is_a_plain_presence(p) for p in proposition)
     if not isinstance(proposition, dict):
         return True
-    return all((not key.startswith("$") or key in {"$and", "$or", "$group", *PREDICATES}) and _is_a_plain_presence(value)
+    return all((not key.startswith("$") or key in PRESENT) and _is_a_plain_presence(value)
                for key, value in proposition.items())
+
+
+def _operators(proposition: object) -> set[str]:
+    """Every `$` key in `proposition`, at any depth."""
+    if isinstance(proposition, list):
+        return set().union(*map(_operators, proposition))
+    if not isinstance(proposition, dict):
+        return set()
+    return {key for key in proposition if key.startswith("$")}.union(*map(_operators, proposition.values()))
 
 
 def has_own_lift(why: dict, sku: str) -> bool:

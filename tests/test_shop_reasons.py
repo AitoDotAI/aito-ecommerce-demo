@@ -80,6 +80,17 @@ def test_only_what_is_there_is_a_reason(condition):
     assert reasons_for(why((condition, 3.4), ({"context.month": "2026-04"}, 1.3)), SKU) == [Reason("Sells in April", 1.3)]
 
 
+def test_an_unknown_operator_is_logged_and_a_known_one_is_not(caplog):
+    with caplog.at_level("ERROR"):
+        reasons_for(why(({"$and": [{"$not": LITTER}, {"context.month": {"$gte": "2026-04"}}]}, 2.0),), SKU)
+        assert caplog.records == []
+
+        reasons_for(why(({"$on": [{"$near": [LITTER]}, LITTER]}, 2.0),), SKU)
+
+    [record] = caplog.records
+    assert "unknown operator $near" in record.getMessage()
+
+
 @pytest.mark.parametrize("condition, label", [
     (LITTER, "Goes with your cart"), ({"$and": [LITTER]}, "Goes with your cart"), ({"$or": [LITTER]}, "Goes with your cart"),
     (CATS, "Fits your pets"), ({"context.month": {"$has": "2026-04"}}, "Sells in April"),
