@@ -111,7 +111,7 @@ def test_the_book_runs_only_the_declared_sets_and_their_declared_seeds(monkeypat
     with pytest.raises(SystemExit):
         book.check_guards("42")
     assert book.SETS["dev"] == ([3101, 3112, 3113], 1)
-    assert book.SETS["judged"] == ([3102, 3106, 3107, 3108, 3109], 3)
+    assert book.SETS["judged"] == ([3102, 3106, 3107, 3108, 3109, 3114, 3117, 3118, 3119, 3120, 3122, 3123], 3)
     prereg = book.PREREG.read_text(encoding="utf-8")
     for seed in book.SETS["dev"][0] + book.SETS["judged"][0]:
         assert str(seed) in prereg, f"seed {seed} is not named in the prereg"

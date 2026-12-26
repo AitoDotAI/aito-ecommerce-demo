@@ -39,7 +39,7 @@ from src.retention_actions import _order_values, candidates_for, ranked_actions_
 
 PREREG = Path(__file__).resolve().parent.parent / "docs" / "verification" / "retention-euro-prereg.md"
 # (ordered candidates, how many to admit); the prereg names every one of them (section 3)
-SETS = {"dev": ([3101, 3112, 3113], 1), "judged": ([3102, 3106, 3107, 3108, 3109], 3)}
+SETS = {"dev": ([3101, 3112, 3113], 1), "judged": ([3102, 3106, 3107, 3108, 3109, 3114, 3117, 3118, 3119, 3120, 3122, 3123], 3)}
 TABLES = ["customers", "customer_actions", "action_contexts"]
 LOOPBACK = re.compile(r"^http://(127\.0\.0\.1|localhost|\[::1\]):\d+(/.*)?$")
 
