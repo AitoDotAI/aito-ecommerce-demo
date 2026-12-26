@@ -170,7 +170,7 @@ clicked or bought: relevant details, discounts, good reviews.
 
 - **`basedOn` is not used.** With `basedOn: [rating_band, dietary,
   category, tags, brand]` the `$why` gains a lift per product feature
-  (grain-free ×1.28, Whimzees ×1.31), but `$p` roughly doubles
+  (grain-free ×1.28, Chewbrite Twists ×1.31), but `$p` roughly doubles
   (0.46 → 0.87 for the same product and shopper) and the top 12 become
   one category. The plain `$why` already holds per-product reasons.
 - **Offers don't reach the impressions.** Promotions lift orders, but

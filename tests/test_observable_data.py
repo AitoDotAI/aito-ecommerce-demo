@@ -40,10 +40,10 @@ def test_o2_every_impressions_context_is_its_customers_and_months():
 
 
 def test_kit_status_reads_the_kit_from_the_basket_and_what_is_owned():
-    cage = {"pet_type": "small_animal", "name": "Trixie Cage", "brand": "Trixie"}
+    cage = {"pet_type": "small_animal", "name": "Tassuliini Cage", "brand": "Tassuliini"}
     bottle = {"pet_type": "small_animal", "name": "PetNord Water Bottle 500ml", "brand": "PetNord"}
-    hideout = {"pet_type": "small_animal", "name": "Trixie Hideout", "brand": "Trixie"}
-    wheel = {"pet_type": "small_animal", "name": "Trixie Exercise Wheel", "brand": "Trixie"}
+    hideout = {"pet_type": "small_animal", "name": "Tassuliini Hideout", "brand": "Tassuliini"}
+    wheel = {"pet_type": "small_animal", "name": "Tassuliini Exercise Wheel", "brand": "Tassuliini"}
 
     # A cage in the basket: the bottle is next; the cage itself is had.
     assert kit_status(bottle, {"small_animal_cage"}, set()) == "next"

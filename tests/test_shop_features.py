@@ -2,7 +2,7 @@
 
 from src.shop_features import product_features
 
-PRODUCT = {"name": "Trixie Hideout, small", "tags": "mass everyday outdoor", "brand": "Trixie",
+PRODUCT = {"name": "Tassuliini Hideout, small", "tags": "mass everyday outdoor", "brand": "Tassuliini",
            "category": "accessories", "pet_type": "small_animal"}
 STATE = {"discount_band": "none", "rating_band": "3", "age": "established", "label": "recommended",
          "stock": "in_stock", "review_count_band": "1-4", "price_change": "none",
@@ -16,14 +16,14 @@ def _tokens(features):
 def test_text_columns_are_split_into_the_words_their_analyzer_sees():
     tokens = _tokens(product_features(PRODUCT, STATE))
 
-    assert tokens["Name"] == ["Trixie", "Hideout,", "small"]    # the comma stays: it is the token
+    assert tokens["Name"] == ["Tassuliini", "Hideout,", "small"]    # the comma stays: it is the token
     assert tokens["Tags"] == ["mass", "everyday", "outdoor"]
 
 
 def test_product_and_state_columns_are_single_values():
     tokens = _tokens(product_features(PRODUCT, STATE))
 
-    assert tokens["Brand"] == ["Trixie"] and tokens["Category"] == ["accessories"]
+    assert tokens["Brand"] == ["Tassuliini"] and tokens["Category"] == ["accessories"]
     assert tokens["Offer"] == ["none"] and tokens["Stars"] == ["3"] and tokens["On offer"] == ["false"]
 
 

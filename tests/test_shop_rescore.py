@@ -43,7 +43,7 @@ def lifts_batch() -> dict:
 
 
 def item(sku: str, p: float) -> ShopItem:
-    return ShopItem(sku=sku, name=sku, brand="Trixie", pet_type="small_animal", category="accessories",
+    return ShopItem(sku=sku, name=sku, brand="Tassuliini", pet_type="small_animal", category="accessories",
                     price_eur=20.0, p=p, reasons=[], avg_rating=None, offer_pct=None, keeps_rule=False)
 
 

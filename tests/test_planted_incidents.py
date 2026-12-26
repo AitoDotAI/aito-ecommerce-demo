@@ -7,18 +7,18 @@ import pytest
 from data import incidents, planted_switches
 
 
-def product(sku, pet="dog", category="dry-food", brand="Acana", name="X Grain Free Salmon Dog Food 2kg", dietary="grain-free"):
+def product(sku, pet="dog", category="dry-food", brand="Tundrafield", name="X Grain Free Salmon Dog Food 2kg", dietary="grain-free"):
     return SimpleNamespace(sku=sku, pet_type=pet, category=category, brand=brand, name=name, dietary=dietary)
 
 
 @pytest.fixture
 def catalogue():
     return (
-        [product(f"D{i}", name=f"Acana Grain Free Salmon Dog Food {i}kg") for i in range(4)]
-        + [product(f"C{i}", pet="cat", category="wet-food", brand="Sheba", name="Sheba Sensitive Beef Cat Food", dietary=None) for i in range(3)]
+        [product(f"D{i}", name=f"Tundrafield Grain Free Salmon Dog Food {i}kg") for i in range(4)]
+        + [product(f"C{i}", pet="cat", category="wet-food", brand="Velvetbowl", name="Velvetbowl Sensitive Beef Cat Food", dietary=None) for i in range(3)]
         + [product(f"T{i}", category="treats", brand="PetNord", name="PetNord Cheese Treats 200g", dietary=None) for i in range(3)]
         + [product(f"H{i}", pet="small_animal", brand="PetNord", name="PetNord Hamster Mix Food 4kg", dietary=None) for i in range(3)]
-        + [product("OTHER", name="Hill's Chicken Dog Food 2kg", dietary="grain-free")]
+        + [product("OTHER", name="Fernholm Chicken Dog Food 2kg", dietary="grain-free")]
     )
 
 
@@ -91,7 +91,7 @@ def test_the_recalled_line_is_not_on_sale_from_the_month_it_is_pulled_and_the_qu
 
 def test_a_customer_with_a_bad_unit_nearly_stops_buying_that_line_for_a_year_and_then_is_as_before(planned, all_on):
     hits = {("CUST-1", "E2"): "2025-02"}
-    cat = product("C0", pet="cat", category="wet-food", brand="Sheba", name="Sheba Sensitive Beef Cat Food", dietary=None)
+    cat = product("C0", pet="cat", category="wet-food", brand="Velvetbowl", name="Velvetbowl Sensitive Beef Cat Food", dietary=None)
 
     assert incidents.purchase_odds(planned, hits, "CUST-1", cat, "2025-03") == incidents.SWITCH_ODDS
     assert incidents.purchase_odds(planned, hits, "CUST-1", cat, "2026-02") == incidents.SWITCH_ODDS
@@ -129,7 +129,7 @@ def test_the_recalled_line_is_written_under_the_house_label_and_nothing_else_is_
     recalled = [p for p in catalogue if p.sku.startswith("D")]
     assert {p.brand for p in recalled} == {incidents.HOUSE_LABEL}
     assert [p.name for p in recalled][:2] == ["PetNord Grain Free Salmon Adult Dog Food 0kg", "PetNord Grain Free Salmon Adult Dog Food 1kg"]
-    assert next(p for p in catalogue if p.sku == "OTHER").brand == "Acana"
+    assert next(p for p in catalogue if p.sku == "OTHER").brand == "Tundrafield"
 
 
 def test_the_answer_key_lists_the_customers_who_had_a_bad_unit(planned, all_on):
@@ -182,9 +182,9 @@ def test_a_demo_anchor_is_never_part_of_an_incident_line(catalogue):
 
 
 def test_the_recalled_lines_house_label_names_are_unique_even_when_pack_sizes_repeat(all_on):
-    twins = [product("A", name="Acana Grain Free Salmon Dog Food 2kg"), product("B", name="Hill's Grain Free Salmon Dog Food 2kg"),
-             product("C", name="Eukanuba Grain Free Salmon Dog Food 12kg"), product("D", name="Orijen Grain Free Salmon Dog Food 12kg")]
-    plan = incidents.plan(twins + [product(f"C{i}", pet="cat", category="wet-food", brand="Sheba", name="Sheba Beef Cat Food", dietary=None) for i in range(3)]
+    twins = [product("A", name="Tundrafield Grain Free Salmon Dog Food 2kg"), product("B", name="Fernholm Grain Free Salmon Dog Food 2kg"),
+             product("C", name="Kestrova Grain Free Salmon Dog Food 12kg"), product("D", name="Wildmarrow Grain Free Salmon Dog Food 12kg")]
+    plan = incidents.plan(twins + [product(f"C{i}", pet="cat", category="wet-food", brand="Velvetbowl", name="Velvetbowl Beef Cat Food", dietary=None) for i in range(3)]
                           + [product(f"T{i}", category="treats", brand="PetNord", name="PetNord Treats", dietary=None) for i in range(3)]
                           + [product(f"H{i}", pet="small_animal", brand="PetNord", name="PetNord Hamster Mix Food 4kg", dietary=None) for i in range(3)])
 
@@ -197,9 +197,9 @@ def test_the_house_label_name_keeps_the_pack_size_when_the_catalogue_name_ends_i
     # "Dog Food 15kg, classic recipe": the size is not the last word. A name without a size breaks everything that reads pack sizes.
     from data.catalogue_events import pack_kg
 
-    line = [product("A", name="Acana Grain Free Salmon Dog Food 15kg, classic recipe"), product("B", name="Hill's Grain Free Salmon Dog Food 400g"),
-            product("C", name="Orijen Grain Free Salmon Dog Food 2kg, light recipe")]
-    plan = incidents.plan(line + [product(f"C{i}", pet="cat", category="wet-food", brand="Sheba", name="Sheba Beef Cat Food", dietary=None) for i in range(3)]
+    line = [product("A", name="Tundrafield Grain Free Salmon Dog Food 15kg, classic recipe"), product("B", name="Fernholm Grain Free Salmon Dog Food 400g"),
+            product("C", name="Wildmarrow Grain Free Salmon Dog Food 2kg, light recipe")]
+    plan = incidents.plan(line + [product(f"C{i}", pet="cat", category="wet-food", brand="Velvetbowl", name="Velvetbowl Beef Cat Food", dietary=None) for i in range(3)]
                           + [product(f"T{i}", category="treats", brand="PetNord", name="PetNord Treats", dietary=None) for i in range(3)]
                           + [product(f"H{i}", pet="small_animal", brand="PetNord", name="PetNord Hamster Mix Food 4kg", dietary=None) for i in range(3)])
 

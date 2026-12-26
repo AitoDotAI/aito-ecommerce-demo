@@ -193,7 +193,7 @@ choose (a curve point, the slider, or `?price=` in the URL):
 ```json
 { "from": "monthly_sales",
   "where": { "product_sku": "SKU-PT-0133", "units_last_month": 23, "pet_type": "dog",
-             "category": "wet-food", "brand": "Hill's Science Plan", "season": "spring",
+             "category": "wet-food", "brand": "Fernholm Nutrition Plan", "season": "spring",
              "price_eur": 4.68 },
   "estimate": "units_sold", "model": "regression", "select": ["estimate", "why"] }
 ```

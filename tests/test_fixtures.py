@@ -624,7 +624,7 @@ def test_lifestyle_correlates_with_brand_tier(customers, products, orders, order
     premium-branded products than budget customers within the same
     dominant pet_type (dog). Verifies the lifestyle ↔ brand-tier
     signal that `_recommend basedOn` and Pattern Explorer rely on."""
-    PREMIUM = {"Royal Canin", "Hill's Science Plan", "Acana", "Orijen"}
+    PREMIUM = {"Aurelian Vet", "Fernholm Nutrition Plan", "Tundrafield", "Wildmarrow"}
     sku_brand = {p["sku"]: p["brand"] for p in products}
     sku_pet = {p["sku"]: p["pet_type"] for p in products}
     order_to_cust = {o["order_id"]: o["customer_id"] for o in orders}
@@ -677,7 +677,7 @@ def test_treat_affinity_correlates_with_treats_share(customers, products, orders
 
 def test_product_names_are_unique():
     """A merchant reads two SKUs with one name as a duplicate: a variant
-    ("Trixie Hideout, small") tells them apart."""
+    ("Tassuliini Hideout, small") tells them apart."""
     names = [p["name"] for p in _load("products.json")]
     repeated = sorted({n for n in names if names.count(n) > 1})
     assert not repeated, repeated[:5]

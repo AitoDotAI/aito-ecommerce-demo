@@ -78,7 +78,7 @@ us hand-rolling joins.
   which exactly defeats the categorical-conditional probabilities
   Bought Together depends on.
 - **`name` is `Text`** so `_search { "name": "food" }` matches
-  "Royal Canin Salmon Cat Food 2kg" via the `food` token. Don't
+  "Aurelian Vet Salmon Cat Food 2kg" via the `food` token. Don't
   flip `name` to `String` — the rank flip in Smart Search depends
   on token-overlap scoring.
 - **Nullable for Filling pile.** `weight_kg`, `dietary`, and
@@ -94,8 +94,8 @@ us hand-rolling joins.
 ```json
 POST /api/v1/data/products/batch
 [
-  { "sku": "SKU-PT-0001", "name": "Royal Canin Chicken Dog Food 4kg",
-    "category": "dry-food", "pet_type": "dog", "brand": "Royal Canin",
+  { "sku": "SKU-PT-0001", "name": "Aurelian Vet Chicken Dog Food 4kg",
+    "category": "dry-food", "pet_type": "dog", "brand": "Aurelian Vet",
     "price_eur": 28.4, "weight_kg": 4, "dietary": "puppy",
     "tax_class": "food-reduced" },
   ...
@@ -1816,7 +1816,7 @@ not its SKU, go in `where`, each through a link:
 ```json
 POST /_predict
 {"from": "impressions",
- "where": {"product_sku.brand": "Trixie", "product_sku.category": "accessories", "product_sku.pet_type": "small_animal",
+ "where": {"product_sku.brand": "Tassuliini", "product_sku.category": "accessories", "product_sku.pet_type": "small_animal",
            "product_state.discount_band": "20+", "product_state.rating_band": "3", "product_state.label": "recommended",
            "product_state.age": "established", "product_state.stock": "in_stock", "product_state.rival_launched": false},
  "predict": "purchased", "select": ["$p", "feature", "$why"]}

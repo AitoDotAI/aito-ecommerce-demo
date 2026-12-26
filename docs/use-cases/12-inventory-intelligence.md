@@ -105,7 +105,7 @@ cares about.
 
 Each reorder row carries the full `$why` from its forecast
 predict. Click ? to see: "Aito forecasts 38 units because:
-brand=Royal Canin (lift 1.3×), category=dry-food (lift 1.1×),
+brand=Aurelian Vet (lift 1.3×), category=dry-food (lift 1.1×),
 season=spring (lift 0.95×)…". The decision is auditable.
 
 ### 3. Reuses Demand's query shape

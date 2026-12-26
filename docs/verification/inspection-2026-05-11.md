@@ -90,7 +90,7 @@ identical emojis stacked. The visual reads "no product images
 configured" rather than "predictive grid."
 
 A neutral fallback: brand initial in a coloured square (e.g. "RC"
-on yellow for Royal Canin), or a single shared `cart` emoji.
+on yellow for Aurelian Vet), or a single shared `cart` emoji.
 
 ---
 
@@ -133,7 +133,7 @@ tightened. Designer preference.
 ### D5. Bought Together anchor-card sample SKUs render with name-wrap
 
 Cat wet-food anchor's sample product list shows names wrapping to
-two lines ("Felix Grain Free Chicken Cat Food 150g") with the price
+two lines ("Nyamzo Grain Free Chicken Cat Food 150g") with the price
 hanging in its own visual cell. Looks bumpy. Either truncate names
 or widen the card's name column.
 

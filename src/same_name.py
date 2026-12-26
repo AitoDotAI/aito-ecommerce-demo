@@ -1,7 +1,7 @@
 """One card per product name in the Shop's lists.
 
 PetNord's generated catalogue gives some products the same name and the
-same details under different SKUs: "Trixie Hideout" is SKU-PT-0563 and
+same details under different SKUs: "Tassuliini Hideout" is SKU-PT-0563 and
 SKU-PT-0564. Aito ranks each SKU on its own rows, so a list ranked by
 Aito can show one name twice. A shopper can't tell the two apart, so each
 list shows one card per name:

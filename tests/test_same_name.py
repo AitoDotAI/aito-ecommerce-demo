@@ -1,7 +1,7 @@
 """One card per product name (src/same_name.py).
 
 The generated catalogue gives some SKUs the same name and details:
-"Trixie Hideout" is SKU-PT-0563 and SKU-PT-0564. A list shows the name
+"Tassuliini Hideout" is SKU-PT-0563 and SKU-PT-0564. A list shows the name
 once, as the SKU Aito ranked highest, with its own score.
 """
 
@@ -41,8 +41,8 @@ def test_three_skus_of_one_name_make_one_card_that_lists_the_other_two():
 
 def test_the_sku_a_lever_changed_wins_its_name_and_keeps_its_own_place():
     # In the sandbox the owner put SKU-PT-0563 on offer; its twin ranks above it.
-    ranked = [Card("0564", "Trixie Hideout", 0.30), Card("0100", "Exercise Wheel", 0.28),
-              Card("0563", "Trixie Hideout", 0.27, levered=True)]
+    ranked = [Card("0564", "Tassuliini Hideout", 0.30), Card("0100", "Exercise Wheel", 0.28),
+              Card("0563", "Tassuliini Hideout", 0.27, levered=True)]
 
     cards = one_per_name(ranked, wins=lambda c: c.levered)
 

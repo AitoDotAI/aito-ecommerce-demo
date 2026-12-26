@@ -69,8 +69,8 @@ def test_the_generator_weight_favours_a_loyal_shoppers_favourite_brand():
 
     shopper = SimpleNamespace(segment="dog_owner", pet_size="medium", diet_rule=None, lifestyle="mid",
                               health_focus="medium", treat_affinity="medium", brand_loyalty="loyal",
-                              favorite_brands=("Acana",))
+                              favorite_brands=("Tundrafield",))
     product = dict(pet_type="dog", category="treats", name="Dog Treats", dietary=None, weight_kg=None)
-    favourite = generator_weight(SimpleNamespace(brand="Acana", **product), shopper)
+    favourite = generator_weight(SimpleNamespace(brand="Tundrafield", **product), shopper)
     other = generator_weight(SimpleNamespace(brand="Other", **product), shopper)
     assert favourite == pytest.approx(6.0 * other)

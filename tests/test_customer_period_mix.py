@@ -5,7 +5,7 @@ import pytest
 from src.customer_period_mix import preference_changes, segment_changes
 
 MONTHS = ["2026-01", "2026-02", "2026-03", "2026-04"]
-PRODUCTS = {"S-1": {"category": "dry-food", "brand": "Acana"}, "S-2": {"category": "toys", "brand": "Kong"}}
+PRODUCTS = {"S-1": {"category": "dry-food", "brand": "Tundrafield"}, "S-2": {"category": "toys", "brand": "Fetchaboo"}}
 
 
 def buyers(sku_by_month: dict[str, str], count: int, first: int = 0) -> dict[str, dict]:

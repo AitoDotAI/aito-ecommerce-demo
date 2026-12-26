@@ -114,7 +114,7 @@ popover names the order a lift comes from. `docs/demo-script.md` is unchanged un
   - The count of impressions whose last order holds a word (10,463 of 43,938 for `cat_litter`) is a path
     match over linked rows; contexts with no link don't match.
   - **The path is not the cart words.** The same words as `context.basket_categories` give a different
-    top 3 (Salmon Dry Food in place of Whimzees on one session): the cart field learned "this session's cart
+    top 3 (Salmon Dry Food in place of Chewbrite Twists on one session): the cart field learned "this session's cart
     holds X", the path learns "customers whose last order held X". The path is the right feature for a
     last order; the app-derived words put the last order in the cart's field. That is why the equivalence
     criterion above was dropped.

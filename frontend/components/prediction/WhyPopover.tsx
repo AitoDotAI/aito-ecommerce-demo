@@ -364,7 +364,7 @@ function PatternMatchCard({ entry, entryDetail }: { entry: WhyLiftEntry; entryDe
 }
 
 
-/** "When name has the word Turkey and brand is Hill's": an entry's conditions as chips. */
+/** "When name has the word Turkey and brand is Fernholm": an entry's conditions as chips. */
 function Conditions({ entry, up }: { entry: WhyLiftEntry; up: boolean }) {
   // Only the free-text column (the highlight's field) matches on a word; a plain-value
   // column such as `brand` matches the whole value.

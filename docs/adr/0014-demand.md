@@ -34,7 +34,7 @@ value*, not the most-probable specific integer. `_predict` on
     "month": "2026-05",
     "pet_type": "dog",
     "category": "dry-food",
-    "brand": "Royal Canin",
+    "brand": "Aurelian Vet",
     "season": "spring"
   },
   "estimate": "units_sold",

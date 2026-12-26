@@ -8,8 +8,8 @@ PRODUCTS = {
     "SKU-B": {"sku": "SKU-B", "name": "Acme Cat Food Large", "brand": "Acme", "category": "dry-food", "pet_type": "cat"},
     "SKU-C": {"sku": "SKU-C", "name": "Acme Dog Toy Large", "brand": "Acme", "category": "toys", "pet_type": "dog"},
 }
-DAMAGED = "Packaging of the Whiskas Indoor Tuna Sticks Treats 500g was crushed when it came."
-PRAISE = "The Felix Senior Tuna Cat Food 150g is just what we needed."
+DAMAGED = "Packaging of the Purrsy Indoor Tuna Sticks Treats 500g was crushed when it came."
+PRAISE = "The Nyamzo Senior Tuna Cat Food 150g is just what we needed."
 
 
 def review(customer, sku, rating, text):

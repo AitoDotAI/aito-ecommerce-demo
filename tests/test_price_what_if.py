@@ -23,7 +23,7 @@ TERMS = {
 MEAN = 1.0995
 ESTIMATE = math.exp(MEAN + sum(TERMS.values()))
 WHERE = {"product_sku": SKU, "units_last_month": 23, "pet_type": "dog", "category": "wet-food",
-         "brand": "Hill's Science Plan", "season": "spring", "price_eur": 4.68}
+         "brand": "Fernholm Nutrition Plan", "season": "spring", "price_eur": 4.68}
 
 
 # On data with zero-sale months (ADR 0027's lifecycle data) the regression
@@ -64,7 +64,7 @@ class FakeClient:
         self.why = why if why is not None else regression_why()
         self.products = products if products is not None else [
             {"sku": SKU, "name": "Lamb Dog Food 400g", "pet_type": "dog", "category": "wet-food",
-             "brand": "Hill's Science Plan"}]
+             "brand": "Fernholm Nutrition Plan"}]
         self.estimates: list[dict] = []
         self.estimate_value = ESTIMATE
 
@@ -75,7 +75,7 @@ class FakeClient:
             return {"hits": [{"sku": SKU, "unit_cost_eur": 3.12}]}
         assert table == "monthly_sales"
         return {"hits": [{"month": "2026-04", "units_sold": 23, "pet_type": "dog", "category": "wet-food",
-                          "brand": "Hill's Science Plan"}]}
+                          "brand": "Fernholm Nutrition Plan"}]}
 
     def estimate(self, table, where, estimate_field, *, model=None, with_why=True):
         self.estimates.append({"from": table, "where": where, "estimate": estimate_field, "model": model})

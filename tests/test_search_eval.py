@@ -14,8 +14,8 @@ from src.search_eval.metrics import (
 )
 from src.search_eval.relevance import grade, judge, load_products, load_queries
 
-P = {"sku": "x", "name": "Royal Canin Senior Chicken Dog Food 2kg",
-     "pet_type": "dog", "category": "dry-food", "dietary": "senior", "brand": "Royal Canin"}
+P = {"sku": "x", "name": "Aurelian Vet Senior Chicken Dog Food 2kg",
+     "pet_type": "dog", "category": "dry-food", "dietary": "senior", "brand": "Aurelian Vet"}
 
 
 # ── metrics ──────────────────────────────────────────────────────────
@@ -72,12 +72,12 @@ def test_grade_is_one_when_only_the_refinement_fails():
 def test_brand_only_query_gives_no_partial_credit():
     """Without a pet/category core, 'partially relevant' would mean every
     product in the shop — so it must be all or nothing."""
-    assert grade({"refine": {"brand": "Whiskas"}}, P) == 0
-    assert grade({"refine": {"brand": "Royal Canin"}}, P) == 2
+    assert grade({"refine": {"brand": "Purrsy"}}, P) == 0
+    assert grade({"refine": {"brand": "Aurelian Vet"}}, P) == 2
 
 
 def test_wrong_pet_is_irrelevant_whatever_the_refinement():
-    q = {"pet": "cat", "refine": {"brand": "Royal Canin"}}
+    q = {"pet": "cat", "refine": {"brand": "Aurelian Vet"}}
     assert grade(q, P) == 0
 
 

@@ -24,17 +24,17 @@ def test_the_tools_are_read_only_lookups_named_for_what_they_answer():
 
 
 def test_find_products_matches_the_words_of_a_name():
-    reader = Reader([{"sku": "SKU-1", "name": "Trixie Hideout"}])
+    reader = Reader([{"sku": "SKU-1", "name": "Tassuliini Hideout"}])
 
     result = _by_name(build_tools(reader, dict, dict))["find_products"].run({"text": "hideout"})
 
     assert reader.searches[0][1]["where"] == {"name": {"$match": "hideout"}}
-    assert result == {"products": [{"sku": "SKU-1", "name": "Trixie Hideout"}], "listed": 1}
+    assert result == {"products": [{"sku": "SKU-1", "name": "Tassuliini Hideout"}], "listed": 1}
 
 
 def test_a_band_shown_under_the_rule_is_thin_and_the_result_links_its_view(monkeypatch):
     what_if = type("W", (), {"to_dict": lambda self: {
-        "name": "Trixie Hideout", "month": "2026-04", "current_band": "none",
+        "name": "Tassuliini Hideout", "month": "2026-04", "current_band": "none",
         "bands": [{"band": "none", "shown": 31}, {"band": "20+", "shown": THIN_BELOW_SHOWINGS - 1}]}})()
     monkeypatch.setattr(ask_tools, "get_discount_what_if", lambda reader, sku, month: what_if)
 

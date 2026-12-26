@@ -113,7 +113,7 @@ async function settleAfterInteraction(page, contentSelector) {
 
   // 3. Product: the offer decision and the what-ifs for the Flow 2 product
   await gotoAndSettle(page, "/product/?sku=SKU-PT-0563&month=2026-04&tab=what-if", "[role=tablist]");
-  await shot(page, "03-product-what-if.png", "Product: Trixie Hideout, the offer decision and what-ifs");
+  await shot(page, "03-product-what-if.png", "Product: Tassuliini Hideout, the offer decision and what-ifs");
 
   // 4. Patterns: baskets as rules, filtered to one anchor
   await gotoAndSettle(page, "/patterns/?anchor=dog_dryfood", "#basket-rules");
@@ -128,7 +128,7 @@ async function settleAfterInteraction(page, contentSelector) {
 
   // 7. Product filling: wait for a confidence chip, then a second SKU
   await gotoAndSettle(page, "/product-filling/", ".fill-conf");
-  await shot(page, "07-product-filling-default.png", "Product filling: default (Hill's Sensitive)");
+  await shot(page, "07-product-filling-default.png", "Product filling: default (Fernholm Sensitive)");
 
   const skuOptions = await page.$$eval("#sku-picker option", (opts) =>
     opts.map((o) => o.value).filter((v) => v),

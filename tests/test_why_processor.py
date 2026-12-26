@@ -24,11 +24,11 @@ from src.why_processor import _flatten_proposition, process_why
 def test_v1_conjunction_and_has_flattens_to_field_value_pairs():
     """v1: `{$and: [{name: {$has: v}}, ...]}` → one {field, value} each."""
     prop = {"$and": [
-        {"name": {"$has": "hill's"}},
+        {"name": {"$has": "fernholm"}},
         {"name": {"$has": "food"}},
     ]}
     assert _flatten_proposition(prop) == [
-        {"field": "name", "value": "hill's"},
+        {"field": "name", "value": "fernholm"},
         {"field": "name", "value": "food"},
     ]
 
@@ -144,9 +144,9 @@ def _why(*lifts):
 def test_a_group_and_its_residuals_are_one_row_with_the_parts_inside():
     tree = _why(
         _lift(1.011, {"name": {"$match": "Plan"}}),
-        _lift(1.329, {"brand": "Hill's"}, {"name": {"$match": "Plan"}}, {"name": {"$match": "Science"}}),
+        _lift(1.329, {"brand": "Fernholm"}, {"name": {"$match": "Plan"}}, {"name": {"$match": "Science"}}),
         _lift(1.011, {"name": {"$match": "Science"}}),
-        _lift(1.011, {"brand": "Hill's"}),
+        _lift(1.011, {"brand": "Fernholm"}),
         _lift(2.606, {"name": {"$match": "Dog"}}),
     )
     out = process_why(tree, predicted_value="dog", actual_p=0.98)
@@ -156,7 +156,7 @@ def test_a_group_and_its_residuals_are_one_row_with_the_parts_inside():
     assert group["joint_lift"] == 1.329
     assert group["lift"] == round(1.329 * 1.011 ** 3, 3)           # joint × the three residuals
     # Equal strength, so Aito's order is kept.
-    assert [m["propositions"][0]["value"] for m in group["members"]] == ["Plan", "Science", "Hill's"]
+    assert [m["propositions"][0]["value"] for m in group["members"]] == ["Plan", "Science", "Fernholm"]
     assert all(m["lift"] == 1.011 for m in group["members"])
     assert len(rows) == 2                                            # no residual left as its own row
 
@@ -165,8 +165,8 @@ def test_the_chain_still_multiplies_out_after_grouping():
     """Grouping must not change the product of the lifts, which the popover prints as an equation."""
     singles = [1.011, 1.011, 2.606]   # the two members of the group, and "Dog"
     tree = _why(
-        _lift(1.329, {"brand": "Hill's"}, {"name": {"$match": "Plan"}}),
-        _lift(1.011, {"brand": "Hill's"}),
+        _lift(1.329, {"brand": "Fernholm"}, {"name": {"$match": "Plan"}}),
+        _lift(1.011, {"brand": "Fernholm"}),
         _lift(1.011, {"name": {"$match": "Plan"}}),
         _lift(2.606, {"name": {"$match": "Dog"}}),
     )

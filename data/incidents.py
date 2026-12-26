@@ -60,7 +60,7 @@ def plan(products: list, anchors: frozenset[str] = frozenset()) -> tuple[Inciden
     recalled = line("dog", "dry-food", None, ("Salmon",), "grain-free")
     return (
         Incident("E1", "recall", recalled, ("2025-09", "2025-10"), "2025-11", _house_label_names([p for p in products if p.sku in recalled])),
-        Incident("E2", "quality", line("cat", "wet-food", "Sheba", ("Beef",)), ("2025-02",), None),
+        Incident("E2", "quality", line("cat", "wet-food", "Velvetbowl", ("Beef",)), ("2025-02",), None),
         Incident("E3", "quality", line("dog", "treats", HOUSE_LABEL, ()), ("2025-06", "2025-07"), None),
         Incident("E4", "quality", line("small_animal", "dry-food", HOUSE_LABEL, ("Hamster Mix Food",)), ("2026-01",), None),
     )

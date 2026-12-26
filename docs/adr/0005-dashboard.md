@@ -93,7 +93,7 @@ interface DashboardResponse {
     order_id: string;
     customer_short: string;   // first name only for anonymity
     month: string;
-    line_summary: string;     // "Royal Canin Dog Food 4kg + 2 more"
+    line_summary: string;     // "Aurelian Vet Dog Food 4kg + 2 more"
     total_eur: number;
   }>;
   last_query: { endpoint: string; body: object };

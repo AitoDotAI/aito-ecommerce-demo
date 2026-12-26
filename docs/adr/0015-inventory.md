@@ -36,7 +36,7 @@ units" rather than "we expect 3-4 units on average".
     "month": "2026-05",
     "pet_type": "dog",
     "category": "dry-food",
-    "brand": "Royal Canin",
+    "brand": "Aurelian Vet",
     "season": "spring"
   },
   "estimate": "units_sold",

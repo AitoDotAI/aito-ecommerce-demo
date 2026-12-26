@@ -530,12 +530,12 @@ its values repeat exactly.
 ### A change to the catalogue, not an effect (2026-10-24, before the run)
 
 239 of 658 SKUs shared a display name with another SKU of identical attributes,
-e.g. "Trixie Hideout" (SKU-PT-0563, -0564). The variant loop of `gen_products`
+e.g. "Tassuliini Hideout" (SKU-PT-0563, -0564). The variant loop of `gen_products`
 draws them, and food collides too (the same pack size and dietary drawn twice).
 A merchant reads that as a duplicate.
 
 - **The change:** each product of a shared name gets a distinguishing
-  variant, after a comma, in SKU order: "Trixie Hideout, small" / ", medium";
+  variant, after a comma, in SKU order: "Tassuliini Hideout, small" / ", medium";
   "… Dog Food 2kg, classic recipe" / ", light recipe". The variant is also a
   new `products.variant` column, absent where the name was already unique.
 - **No RNG draw:** every other byte of the data stays as it was.

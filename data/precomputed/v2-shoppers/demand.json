@@ -61,7 +61,7 @@
       },
       {
         "sku": "SKU-PT-0212",
-        "name": "Trixie Collar",
+        "name": "Tassuliini Collar",
         "pet_type": "dog",
         "category": "accessories",
         "avg_monthly_units": 24,
@@ -109,7 +109,7 @@
               "type": "regression"
             },
             {
-              "name": "brand=Trixie",
+              "name": "brand=Tassuliini",
               "value": -0.1671,
               "type": "regression"
             }
@@ -118,7 +118,7 @@
       },
       {
         "sku": "SKU-PT-0213",
-        "name": "Trixie Collar",
+        "name": "Tassuliini Collar",
         "pet_type": "dog",
         "category": "accessories",
         "avg_monthly_units": 23,
@@ -166,7 +166,7 @@
               "type": "regression"
             },
             {
-              "name": "brand=Trixie",
+              "name": "brand=Tassuliini",
               "value": -0.1671,
               "type": "regression"
             }
@@ -175,7 +175,7 @@
       },
       {
         "sku": "SKU-PT-0211",
-        "name": "Trixie Collar",
+        "name": "Tassuliini Collar",
         "pet_type": "dog",
         "category": "accessories",
         "avg_monthly_units": 22,
@@ -223,7 +223,7 @@
               "type": "regression"
             },
             {
-              "name": "brand=Trixie",
+              "name": "brand=Tassuliini",
               "value": -0.1671,
               "type": "regression"
             }
@@ -507,7 +507,7 @@
       },
       {
         "sku": "SKU-PT-0217",
-        "name": "Trixie Bowl",
+        "name": "Tassuliini Bowl",
         "pet_type": "dog",
         "category": "accessories",
         "avg_monthly_units": 20,
@@ -555,7 +555,7 @@
               "type": "regression"
             },
             {
-              "name": "brand=Trixie",
+              "name": "brand=Tassuliini",
               "value": -0.1671,
               "type": "regression"
             }
@@ -678,7 +678,7 @@
       },
       {
         "sku": "SKU-PT-0501",
-        "name": "Trixie Bowl",
+        "name": "Tassuliini Bowl",
         "pet_type": "cat",
         "category": "accessories",
         "avg_monthly_units": 19,
@@ -721,7 +721,7 @@
               "type": "regression"
             },
             {
-              "name": "brand=Trixie",
+              "name": "brand=Tassuliini",
               "value": -0.1671,
               "type": "regression"
             },
@@ -1015,7 +1015,7 @@
       },
       {
         "sku": "SKU-PT-0218",
-        "name": "Trixie Bowl",
+        "name": "Tassuliini Bowl",
         "pet_type": "dog",
         "category": "accessories",
         "avg_monthly_units": 18,
@@ -1063,7 +1063,7 @@
               "type": "regression"
             },
             {
-              "name": "brand=Trixie",
+              "name": "brand=Tassuliini",
               "value": -0.1671,
               "type": "regression"
             }
@@ -1300,7 +1300,7 @@
       },
       {
         "sku": "SKU-PT-0500",
-        "name": "Trixie Scratching Post",
+        "name": "Tassuliini Scratching Post",
         "pet_type": "cat",
         "category": "accessories",
         "avg_monthly_units": 17,
@@ -1343,7 +1343,7 @@
               "type": "regression"
             },
             {
-              "name": "brand=Trixie",
+              "name": "brand=Tassuliini",
               "value": -0.1671,
               "type": "regression"
             },

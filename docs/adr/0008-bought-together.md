@@ -125,7 +125,7 @@ interface BoughtTogetherResponse {
     category: string;
     display: string;        // "Dog dry-food"
     /** Sample products in the anchor (pet, cat) so the UI can show
-     *  "you picked Royal Canin Dog Food 2kg" as the anchor card. */
+     *  "you picked Aurelian Vet Dog Food 2kg" as the anchor card. */
     sample_skus: Array<{ sku: string; name: string; brand: string; price_eur: number }>;
   };
   cross_sells: BoughtTogetherCrossSell[];   // ranked by lift desc
@@ -165,7 +165,7 @@ service:
 
 ┌── Anchor card ───────────┐   ┌── Cross-sell tile ─────┐ ┌─ tile ─┐
 │  🐕 Dog dry-food          │   │ Dog dental treats       │ │ Dog … │
-│  e.g. Royal Canin Chicken │   │ e.g. Whimzees Dental    │ │       │
+│  e.g. Aurelian Vet Chick… │   │ e.g. Chewbrite Twists…  │ │       │
 │  Dog Food 2kg             │   │  × 2.72  (2 954 baskets)│ │ ×1.54 │
 │  €40                      │   │  €18                    │ │       │
 └──────────────────────────┘   └────────────────────────┘ └───────┘

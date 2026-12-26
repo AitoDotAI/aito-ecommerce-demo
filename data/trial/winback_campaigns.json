@@ -11,7 +11,7 @@
     "customer_health_focus": "low",
     "product_pet_type": "cat",
     "product_category": "wet-food",
-    "product_brand": "Hill's Science Plan",
+    "product_brand": "Fernholm Nutrition Plan",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -43,7 +43,7 @@
     "customer_health_focus": "medium",
     "product_pet_type": "cat",
     "product_category": "dry-food",
-    "product_brand": "Royal Canin",
+    "product_brand": "Aurelian Vet",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -59,7 +59,7 @@
     "customer_health_focus": "medium",
     "product_pet_type": "dog",
     "product_category": "dry-food",
-    "product_brand": "Acana",
+    "product_brand": "Tundrafield",
     "responded": true,
     "order_value_eur": 12.22
   },
@@ -90,7 +90,7 @@
     "customer_health_focus": "high",
     "product_pet_type": "small_animal",
     "product_category": "accessories",
-    "product_brand": "Trixie",
+    "product_brand": "Tassuliini",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -105,7 +105,7 @@
     "customer_health_focus": "high",
     "product_pet_type": "cat",
     "product_category": "dry-food",
-    "product_brand": "Whiskas",
+    "product_brand": "Purrsy",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -135,7 +135,7 @@
     "customer_health_focus": "high",
     "product_pet_type": "cat",
     "product_category": "wet-food",
-    "product_brand": "Hill's Science Plan",
+    "product_brand": "Fernholm Nutrition Plan",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -150,7 +150,7 @@
     "customer_health_focus": "high",
     "product_pet_type": "cat",
     "product_category": "treats",
-    "product_brand": "Whiskas",
+    "product_brand": "Purrsy",
     "responded": true,
     "order_value_eur": 17.77
   },
@@ -166,7 +166,7 @@
     "customer_health_focus": "medium",
     "product_pet_type": "dog",
     "product_category": "dry-food",
-    "product_brand": "Orijen",
+    "product_brand": "Wildmarrow",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -182,7 +182,7 @@
     "customer_health_focus": "medium",
     "product_pet_type": "dog",
     "product_category": "dry-food",
-    "product_brand": "Royal Canin",
+    "product_brand": "Aurelian Vet",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -198,7 +198,7 @@
     "customer_health_focus": "medium",
     "product_pet_type": "dog",
     "product_category": "wet-food",
-    "product_brand": "Hill's Science Plan",
+    "product_brand": "Fernholm Nutrition Plan",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -213,7 +213,7 @@
     "customer_health_focus": "high",
     "product_pet_type": "cat",
     "product_category": "dry-food",
-    "product_brand": "Orijen",
+    "product_brand": "Wildmarrow",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -228,7 +228,7 @@
     "customer_health_focus": "high",
     "product_pet_type": "cat",
     "product_category": "wet-food",
-    "product_brand": "Hill's Science Plan",
+    "product_brand": "Fernholm Nutrition Plan",
     "responded": true,
     "order_value_eur": 1.6
   },
@@ -244,7 +244,7 @@
     "customer_health_focus": "low",
     "product_pet_type": "dog",
     "product_category": "dry-food",
-    "product_brand": "Eukanuba",
+    "product_brand": "Kestrova",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -260,7 +260,7 @@
     "customer_health_focus": "low",
     "product_pet_type": "dog",
     "product_category": "accessories",
-    "product_brand": "Trixie",
+    "product_brand": "Tassuliini",
     "responded": true,
     "order_value_eur": 63.73
   },
@@ -291,7 +291,7 @@
     "customer_health_focus": "high",
     "product_pet_type": "dog",
     "product_category": "dental-treats",
-    "product_brand": "Whimzees",
+    "product_brand": "Chewbrite Twists",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -307,7 +307,7 @@
     "customer_health_focus": "high",
     "product_pet_type": "dog",
     "product_category": "wet-food",
-    "product_brand": "Royal Canin",
+    "product_brand": "Aurelian Vet",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -323,7 +323,7 @@
     "customer_health_focus": "high",
     "product_pet_type": "dog",
     "product_category": "dry-food",
-    "product_brand": "Royal Canin",
+    "product_brand": "Aurelian Vet",
     "responded": true,
     "order_value_eur": 41.55
   },
@@ -339,7 +339,7 @@
     "customer_health_focus": "high",
     "product_pet_type": "dog",
     "product_category": "dry-food",
-    "product_brand": "Hill's Science Plan",
+    "product_brand": "Fernholm Nutrition Plan",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -371,7 +371,7 @@
     "customer_health_focus": "medium",
     "product_pet_type": "cat",
     "product_category": "treats",
-    "product_brand": "Whiskas",
+    "product_brand": "Purrsy",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -417,7 +417,7 @@
     "customer_health_focus": "medium",
     "product_pet_type": "cat",
     "product_category": "dry-food",
-    "product_brand": "Acana",
+    "product_brand": "Tundrafield",
     "responded": true,
     "order_value_eur": 32.82
   },
@@ -433,7 +433,7 @@
     "customer_health_focus": "medium",
     "product_pet_type": "cat",
     "product_category": "dry-food",
-    "product_brand": "Whiskas",
+    "product_brand": "Purrsy",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -449,7 +449,7 @@
     "customer_health_focus": "medium",
     "product_pet_type": "dog",
     "product_category": "dry-food",
-    "product_brand": "Acana",
+    "product_brand": "Tundrafield",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -465,7 +465,7 @@
     "customer_health_focus": "low",
     "product_pet_type": "cat",
     "product_category": "dry-food",
-    "product_brand": "Orijen",
+    "product_brand": "Wildmarrow",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -481,7 +481,7 @@
     "customer_health_focus": "low",
     "product_pet_type": "dog",
     "product_category": "dry-food",
-    "product_brand": "Hill's Science Plan",
+    "product_brand": "Fernholm Nutrition Plan",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -496,7 +496,7 @@
     "customer_health_focus": "low",
     "product_pet_type": "cat",
     "product_category": "wet-food",
-    "product_brand": "Whiskas",
+    "product_brand": "Purrsy",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -511,7 +511,7 @@
     "customer_health_focus": "high",
     "product_pet_type": "cat",
     "product_category": "toys",
-    "product_brand": "Kong",
+    "product_brand": "Fetchaboo",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -527,7 +527,7 @@
     "customer_health_focus": "high",
     "product_pet_type": "cat",
     "product_category": "treats",
-    "product_brand": "Whiskas",
+    "product_brand": "Purrsy",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -543,7 +543,7 @@
     "customer_health_focus": "high",
     "product_pet_type": "dog",
     "product_category": "wet-food",
-    "product_brand": "Hill's Science Plan",
+    "product_brand": "Fernholm Nutrition Plan",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -559,7 +559,7 @@
     "customer_health_focus": "high",
     "product_pet_type": "cat",
     "product_category": "wet-food",
-    "product_brand": "Royal Canin",
+    "product_brand": "Aurelian Vet",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -574,7 +574,7 @@
     "customer_health_focus": "low",
     "product_pet_type": "dog",
     "product_category": "wet-food",
-    "product_brand": "Royal Canin",
+    "product_brand": "Aurelian Vet",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -589,7 +589,7 @@
     "customer_health_focus": "low",
     "product_pet_type": "cat",
     "product_category": "dry-food",
-    "product_brand": "Orijen",
+    "product_brand": "Wildmarrow",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -605,7 +605,7 @@
     "customer_health_focus": "medium",
     "product_pet_type": "dog",
     "product_category": "dental-treats",
-    "product_brand": "Whimzees",
+    "product_brand": "Chewbrite Twists",
     "responded": true,
     "order_value_eur": 7.32
   },
@@ -620,7 +620,7 @@
     "customer_health_focus": "low",
     "product_pet_type": "cat",
     "product_category": "dry-food",
-    "product_brand": "Orijen",
+    "product_brand": "Wildmarrow",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -635,7 +635,7 @@
     "customer_health_focus": "medium",
     "product_pet_type": "cat",
     "product_category": "dry-food",
-    "product_brand": "Whiskas",
+    "product_brand": "Purrsy",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -665,7 +665,7 @@
     "customer_health_focus": "medium",
     "product_pet_type": "cat",
     "product_category": "wet-food",
-    "product_brand": "Hill's Science Plan",
+    "product_brand": "Fernholm Nutrition Plan",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -680,7 +680,7 @@
     "customer_health_focus": "medium",
     "product_pet_type": "cat",
     "product_category": "dry-food",
-    "product_brand": "Whiskas",
+    "product_brand": "Purrsy",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -695,7 +695,7 @@
     "customer_health_focus": "medium",
     "product_pet_type": "cat",
     "product_category": "wet-food",
-    "product_brand": "Royal Canin",
+    "product_brand": "Aurelian Vet",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -710,7 +710,7 @@
     "customer_health_focus": "low",
     "product_pet_type": "cat",
     "product_category": "dry-food",
-    "product_brand": "Whiskas",
+    "product_brand": "Purrsy",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -741,7 +741,7 @@
     "customer_health_focus": "low",
     "product_pet_type": "dog",
     "product_category": "wet-food",
-    "product_brand": "Eukanuba",
+    "product_brand": "Kestrova",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -756,7 +756,7 @@
     "customer_health_focus": "medium",
     "product_pet_type": "cat",
     "product_category": "dry-food",
-    "product_brand": "Orijen",
+    "product_brand": "Wildmarrow",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -772,7 +772,7 @@
     "customer_health_focus": "medium",
     "product_pet_type": "cat",
     "product_category": "dry-food",
-    "product_brand": "Acana",
+    "product_brand": "Tundrafield",
     "responded": true,
     "order_value_eur": 43.77
   },
@@ -804,7 +804,7 @@
     "customer_health_focus": "low",
     "product_pet_type": "dog",
     "product_category": "accessories",
-    "product_brand": "Trixie",
+    "product_brand": "Tassuliini",
     "responded": false,
     "order_value_eur": 0.0
   },
@@ -819,7 +819,7 @@
     "customer_health_focus": "medium",
     "product_pet_type": "aquarium",
     "product_category": "aquarium",
-    "product_brand": "Tetra",
+    "product_brand": "Aquadotte",
     "responded": false,
     "order_value_eur": 0.0
   },

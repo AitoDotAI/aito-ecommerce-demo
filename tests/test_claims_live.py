@@ -45,7 +45,7 @@ def pct(p: float) -> str:
     return f"{round(p * 100, 1):g}"
 
 
-# ── 2. Product what-if: the decision, for the Trixie Hideout (SKU-PT-0563) ──────────────
+# ── 2. Product what-if: the decision, for the Tassuliini Hideout (SKU-PT-0563) ──────────────
 
 
 @pytest.fixture(scope="module")
@@ -165,10 +165,10 @@ def picked_for_anna(app_client) -> list[dict]:
 
 
 def test_the_scripts_before_the_lever_row_is_where_the_hideout_stands_in_picked_for_you(picked_for_anna):
-    rank = next(i for i, x in enumerate(picked_for_anna, 1) if x["name"] == "Trixie Hideout, small")
+    rank = next(i for i, x in enumerate(picked_for_anna, 1) if x["name"] == "Tassuliini Hideout, small")
     ordinal = {1: "1st", 2: "2nd", 3: "3rd"}.get(rank, f"{rank}th")
 
-    assert says(f"Trixie Hideout, small is already the {ordinal} card, \"{round(picked_for_anna[rank - 1]['p'] * 100)} % buy it when shown\"")
+    assert says(f"Tassuliini Hideout, small is already the {ordinal} card, \"{round(picked_for_anna[rank - 1]['p'] * 100)} % buy it when shown\"")
 
 
 def test_the_scripts_public_shop_line_names_the_card_picked_for_you_leads_with(picked_for_anna):
@@ -183,7 +183,7 @@ def test_the_scripts_public_shop_line_names_the_card_picked_for_you_leads_with(p
 def test_the_scripts_narration_names_the_product_the_kit_path_leads_with(shop):
     lead, second = shop["next_for_pet"][0]["name"], shop["next_for_pet"][1]["name"]
 
-    assert says(f"bought a hideout next: the {lead} leads, then {second} and the Trixie hideouts")
+    assert says(f"bought a hideout next: the {lead} leads, then {second} and the Tassuliini hideouts")
     assert "hideout" in lead.lower(), "the narration says shoppers 'bought a hideout next'; the kit path no longer leads with one"
 
 
@@ -205,7 +205,7 @@ def test_the_scripts_read_back_row_is_the_levers_price_and_the_products_stars(ap
     assert says(f"May 2026, 20 % or more off, €{price:.2f}, {stars} stars")
     assert says(f"April's list price €{list_price:.2f} at the band's typical {round((1 - price / list_price) * 100, 1):g} %; "
                 f"April's stars are {stars} ({reviews} {noun})")
-    assert says(f"April: Trixie Hideout, small is in the {stars}-star band with {reviews} {noun};")
+    assert says(f"April: Tassuliini Hideout, small is in the {stars}-star band with {reviews} {noun};")
 
 
 def test_the_scripts_offers_row_is_the_lift_of_products_on_offer_in_purchases(app_client):

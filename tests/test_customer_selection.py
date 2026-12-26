@@ -257,13 +257,13 @@ def test_a_customer_can_be_selected_by_region_by_a_category_and_by_a_brand_they_
     from src.customer_selection import FILTERS
 
     assert FILTERS == ("region", "category", "brand", "review", "stars", "nps", "theme")
-    customers = {"A": customer(region="helsinki", categories=["dry-food", "toys"], brands=["Acana"]),
-                 "B": customer(region="turku", categories=["dry-food"], brands=["Orijen", "Acana"]),
-                 "C": customer(region="helsinki", categories=["litter"], brands=["Orijen"])}
+    customers = {"A": customer(region="helsinki", categories=["dry-food", "toys"], brands=["Tundrafield"]),
+                 "B": customer(region="turku", categories=["dry-food"], brands=["Wildmarrow", "Tundrafield"]),
+                 "C": customer(region="helsinki", categories=["litter"], brands=["Wildmarrow"])}
 
     assert members(customers, parse(["region:helsinki"])) == ["A", "C"]
     assert members(customers, parse(["category:dry-food"])) == ["A", "B"]
-    assert members(customers, parse(["brand:Orijen", "region:helsinki"])) == ["C"]
+    assert members(customers, parse(["brand:Wildmarrow", "region:helsinki"])) == ["C"]
     assert members(customers, parse(["category:dry-food", "category:toys"])) == ["A"], "a customer buys in several categories"
 
 
@@ -274,14 +274,14 @@ def test_a_customer_lives_in_one_region_so_two_are_refused_but_two_categories_ar
 
 
 def test_the_tree_offers_every_region_category_and_brand_with_the_figures_it_would_give():
-    customers = {"A": customer(region="helsinki", categories=["dry-food"], brands=["Acana"]),
-                 "B": customer(region="turku", categories=["dry-food", "toys"], brands=["Orijen"])}
+    customers = {"A": customer(region="helsinki", categories=["dry-food"], brands=["Tundrafield"]),
+                 "B": customer(region="turku", categories=["dry-food", "toys"], brands=["Wildmarrow"])}
 
     counts = {condition: kpis["customers"] for condition, kpis in options(customers, parse([])).items()}
 
     assert counts["region:helsinki"] == 1 and counts["region:turku"] == 1
     assert counts["category:dry-food"] == 2 and counts["category:toys"] == 1
-    assert counts["brand:Acana"] == 1
+    assert counts["brand:Tundrafield"] == 1
 
 
 def test_the_stored_facts_say_where_each_customer_lives_and_what_they_bought(release):

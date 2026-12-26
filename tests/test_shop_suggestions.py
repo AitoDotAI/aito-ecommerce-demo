@@ -5,9 +5,9 @@ import pytest
 from src.shop_suggestions import get_suggestions
 
 PRODUCTS = {
-    "SKU-CAGE": {"sku": "SKU-CAGE", "name": "Trixie Cage", "brand": "Trixie", "pet_type": "small_animal"},
+    "SKU-CAGE": {"sku": "SKU-CAGE", "name": "Tassuliini Cage", "brand": "Tassuliini", "pet_type": "small_animal"},
     "SKU-FOOD": {"sku": "SKU-FOOD", "name": "PetNord Hamster Mix Food 1kg", "brand": "PetNord", "pet_type": "small_animal"},
-    "SKU-HIDE": {"sku": "SKU-HIDE", "name": "Trixie Hideout", "brand": "Trixie", "pet_type": "small_animal"},
+    "SKU-HIDE": {"sku": "SKU-HIDE", "name": "Tassuliini Hideout", "brand": "Tassuliini", "pet_type": "small_animal"},
     "SKU-W": {"sku": "SKU-W", "name": "PetNord Exercise Wheel", "brand": "PetNord", "pet_type": "small_animal"},
 }
 
@@ -29,7 +29,7 @@ class FakeAito:
             return {"hits": [{"feature": "SKU-FOOD", "$p": 0.41}, {"feature": "SKU-CAGE", "$p": 0.12}]}
         return {"hits": [
             {"sku": "SKU-W", "name": "PetNord Exercise Wheel", "brand": "PetNord", "$p": 0.25},
-            {"sku": "SKU-H", "name": "Trixie Hideout", "brand": "Trixie", "$p": 0.30},
+            {"sku": "SKU-H", "name": "Tassuliini Hideout", "brand": "Tassuliini", "$p": 0.30},
         ]}
 
 
@@ -94,7 +94,7 @@ def test_whats_next_says_nothing_when_only_noise_is_left():
     real = fake.predict_rows
     fake.predict_rows = lambda population, field, where=None, limit=10: (
         real(population, field, where=where, limit=limit) if field == "skus.$feature"
-        else {"hits": [{"sku": "SKU-T", "name": "Trixie Tunnel", "brand": "Trixie", "$p": 0.005}]})
+        else {"hits": [{"sku": "SKU-T", "name": "Tassuliini Tunnel", "brand": "Tassuliini", "$p": 0.005}]})
 
     assert get_suggestions(fake, "paivi", "2026-04", []).next_for_pet == []
 
@@ -110,14 +110,14 @@ def test_a_month_outside_the_data_is_refused():
 
 
 def test_next_for_the_kit_shows_a_name_once_at_its_highest_skus_probability():
-    # Päivi owns a cage only: two SKUs named "Trixie Hideout" come next, at 15 % and 13 %.
+    # Päivi owns a cage only: two SKUs named "Tassuliini Hideout" come next, at 15 % and 13 %.
     orders = [{"order_id": "O1", "month": "2026-01", "skus": "SKU-CAGE SKU-FOOD", "owned_before": None}]
     fake = FakeAito(orders)
     real = fake.predict_rows
     fake.predict_rows = lambda population, field, where=None, limit=10: (
         real(population, field, where=where, limit=limit) if field == "skus.$feature"
-        else {"hits": [{"sku": "SKU-PT-0563", "name": "Trixie Hideout", "brand": "Trixie", "$p": 0.15},
-                       {"sku": "SKU-PT-0564", "name": "Trixie Hideout", "brand": "Trixie", "$p": 0.133},
+        else {"hits": [{"sku": "SKU-PT-0563", "name": "Tassuliini Hideout", "brand": "Tassuliini", "$p": 0.15},
+                       {"sku": "SKU-PT-0564", "name": "Tassuliini Hideout", "brand": "Tassuliini", "$p": 0.133},
                        {"sku": "SKU-W", "name": "PetNord Exercise Wheel", "brand": "PetNord", "$p": 0.093}]})
 
     result = get_suggestions(fake, "paivi", "2026-04", [])

@@ -4,7 +4,8 @@
     "Grade 2 = pet + category + refinement all satisfied. Grade 1 = pet/category satisfied but the refinement is not (only when the query HAS a pet or category constraint). Grade 0 otherwise.",
     "Strata test different things on purpose: exact and brand should favour lexical search; synonym, paraphrase, misspelling and Nordic are where semantic search should earn its place. A vector arm beating lexical on `exact` is a harness smell, not a win.",
     "refine keys: dietary | brand | token_any (a list; the product name must contain at least one, case-insensitive).",
-    "Food categories are dry-food + wet-food; treats are treats + dental-treats. Only dogs have dental-treats in this catalogue."
+    "Food categories are dry-food + wet-food; treats are treats + dental-treats. Only dogs have dental-treats in this catalogue.",
+    "2026-12-02, data release 6: the brand queries (b01-b10) and m10 were re-authored for the fictional brand names that replaced real ones; same strata and intent. Results on this set are not comparable to earlier releases'."
   ],
   "queries": [
     {"id": "e01", "stratum": "exact", "q": "turkey", "refine": {"token_any": ["turkey"]}},
@@ -18,16 +19,16 @@
     {"id": "e09", "stratum": "exact", "q": "whitefish", "refine": {"token_any": ["whitefish"]}},
     {"id": "e10", "stratum": "exact", "q": "duck dog food", "pet": "dog", "categories": ["dry-food", "wet-food"], "refine": {"token_any": ["duck"]}},
 
-    {"id": "b01", "stratum": "brand", "q": "royal canin", "refine": {"brand": "Royal Canin"}},
-    {"id": "b02", "stratum": "brand", "q": "whiskas", "refine": {"brand": "Whiskas"}},
-    {"id": "b03", "stratum": "brand", "q": "kong", "refine": {"brand": "Kong"}},
-    {"id": "b04", "stratum": "brand", "q": "jbl", "refine": {"brand": "JBL"}},
-    {"id": "b05", "stratum": "brand", "q": "orijen dog food", "pet": "dog", "categories": ["dry-food", "wet-food"], "refine": {"brand": "Orijen"}},
-    {"id": "b06", "stratum": "brand", "q": "hills cat food", "pet": "cat", "categories": ["dry-food", "wet-food"], "refine": {"brand": "Hill's Science Plan"}},
-    {"id": "b07", "stratum": "brand", "q": "acana", "refine": {"brand": "Acana"}},
-    {"id": "b08", "stratum": "brand", "q": "trixie toys", "categories": ["toys"], "refine": {"brand": "Trixie"}},
-    {"id": "b09", "stratum": "brand", "q": "sheba", "refine": {"brand": "Sheba"}},
-    {"id": "b10", "stratum": "brand", "q": "tetra fish food", "pet": "aquarium", "refine": {"brand": "Tetra"}},
+    {"id": "b01", "stratum": "brand", "q": "aurelian vet", "refine": {"brand": "Aurelian Vet"}},
+    {"id": "b02", "stratum": "brand", "q": "purrsy", "refine": {"brand": "Purrsy"}},
+    {"id": "b03", "stratum": "brand", "q": "fetchaboo", "refine": {"brand": "Fetchaboo"}},
+    {"id": "b04", "stratum": "brand", "q": "rippleward", "refine": {"brand": "Rippleward"}},
+    {"id": "b05", "stratum": "brand", "q": "wildmarrow dog food", "pet": "dog", "categories": ["dry-food", "wet-food"], "refine": {"brand": "Wildmarrow"}},
+    {"id": "b06", "stratum": "brand", "q": "fernholm cat food", "pet": "cat", "categories": ["dry-food", "wet-food"], "refine": {"brand": "Fernholm Nutrition Plan"}},
+    {"id": "b07", "stratum": "brand", "q": "tundrafield", "refine": {"brand": "Tundrafield"}},
+    {"id": "b08", "stratum": "brand", "q": "tassuliini toys", "categories": ["toys"], "refine": {"brand": "Tassuliini"}},
+    {"id": "b09", "stratum": "brand", "q": "velvetbowl", "refine": {"brand": "Velvetbowl"}},
+    {"id": "b10", "stratum": "brand", "q": "aquadotte fish food", "pet": "aquarium", "refine": {"brand": "Aquadotte"}},
 
     {"id": "s01", "stratum": "synonym", "q": "kitten food", "pet": "cat", "categories": ["dry-food", "wet-food"]},
     {"id": "s02", "stratum": "synonym", "q": "pup snacks", "pet": "dog", "categories": ["treats", "dental-treats"]},
@@ -60,7 +61,7 @@
     {"id": "m07", "stratum": "misspelling", "q": "grainfree dog food", "pet": "dog", "categories": ["dry-food", "wet-food"], "refine": {"dietary": "grain-free"}},
     {"id": "m08", "stratum": "misspelling", "q": "chiken dog food", "pet": "dog", "categories": ["dry-food", "wet-food"], "refine": {"token_any": ["chicken"]}},
     {"id": "m09", "stratum": "misspelling", "q": "sensitve dog food", "pet": "dog", "categories": ["dry-food", "wet-food"], "refine": {"dietary": "sensitive"}},
-    {"id": "m10", "stratum": "misspelling", "q": "whiskas catfood", "pet": "cat", "categories": ["dry-food", "wet-food"], "refine": {"brand": "Whiskas"}},
+    {"id": "m10", "stratum": "misspelling", "q": "purrsy catfood", "pet": "cat", "categories": ["dry-food", "wet-food"], "refine": {"brand": "Purrsy"}},
 
     {"id": "n01", "stratum": "nordic", "q": "kissanruoka", "lang": "fi", "gloss": "cat food", "pet": "cat", "categories": ["dry-food", "wet-food"]},
     {"id": "n02", "stratum": "nordic", "q": "koiranruoka", "lang": "fi", "gloss": "dog food", "pet": "dog", "categories": ["dry-food", "wet-food"]},

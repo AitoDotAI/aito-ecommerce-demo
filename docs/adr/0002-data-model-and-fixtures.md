@@ -70,9 +70,9 @@ output across runs and machines.
 pet_type:     dog, cat, small_animal, bird, aquarium
 category:     dry-food, wet-food, treats, dental-treats, litter,
               accessories, health, grooming, toys, aquarium
-brand:        Royal Canin, Hill's Science Plan, Eukanuba, Acana,
-              Orijen, Whiskas, Felix, Sheba, Whimzees, Kong,
-              JBL, Tetra, PetNord (own brand), Beaphar, Trixie
+brand:        Aurelian Vet, Fernholm Nutrition Plan, Kestrova, Tundrafield,
+              Wildmarrow, Purrsy, Nyamzo, Velvetbowl, Chewbrite Twists, Fetchaboo,
+              Rippleward, Aquadotte, PetNord (own brand), Herbellon, Tassuliini
 dietary:      grain-free, senior, puppy, large-breed, sensitive,
               indoor, weight-control          (nullable, drives Filling)
 tax_class:    food-reduced, standard, pharma  (nullable, drives Filling)
