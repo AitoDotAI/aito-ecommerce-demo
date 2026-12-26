@@ -34,7 +34,7 @@ from typing import Any
 
 from src.lift_numbers import round_lift
 from src.why_groups import arrange_lifts
-from src.why_sentence import COMPARISONS, PREDICATES, describe
+from src.why_sentence import PREDICATES, describe
 
 
 def process_why(
@@ -131,6 +131,7 @@ def _flatten_proposition(prop: Any) -> list[dict]:
     """`{field: {$has: value}}` → [{field, value}].
     A conjunction → recursively flattened list.
     `{$not: {...}}` → propagates with a `negate` flag (rendered as 'is not').
+    A comparison (`{$gte: 6}`) or a range → a sentence, "tenure_months >= 6": as a value it would read "is 6".
     Anything else, such as `{$on: [A, B]}` ("A, given B") or an operator we don't know → one item
     `{field: "", value: <the sentence>, sentence: True}` (src/why_sentence.py), printed as it is.
 
@@ -165,8 +166,7 @@ def _flatten_proposition(prop: Any) -> list[dict]:
             members = [item for sub in negated["$or"] for item in _flatten_proposition({"$not": sub})]
             return [_as_sentence(prop)] if not members or any(m.get("sentence") for m in members) else members
         inner = _flatten_proposition(negated)
-        is_range = isinstance(negated, dict) and any(isinstance(p, dict) and len(p) > 1 for p in negated.values())
-        if len(inner) != 1 or inner[0].get("sentence") or is_range:
+        if len(inner) != 1 or inner[0].get("sentence"):
             return [_as_sentence(prop)]   # not (a and b) is not "not a and not b"
         [item] = inner
         if item.pop("negate", False):
@@ -178,7 +178,7 @@ def _flatten_proposition(prop: Any) -> list[dict]:
         if isinstance(predicate, dict) and list(predicate) == ["$not"]:
             items.extend(_flatten_proposition({"$not": {field: predicate["$not"]}}))
             continue
-        if field.startswith("$") or _is_operator_we_do_not_read(predicate):
+        if field.startswith("$") or not _is_field_and_value(predicate):
             items.append(_as_sentence({field: predicate}))
             continue
         items.append({
@@ -192,19 +192,24 @@ def _as_sentence(prop: dict) -> dict:
     return {"field": "", "value": describe(prop), "sentence": True}
 
 
-def _is_operator_we_do_not_read(predicate: Any) -> bool:
-    """The ordinary operators, comparisons among them, stay a field and a value; any other is said as a sentence."""
-    return isinstance(predicate, dict) and not (predicate and set(predicate) <= {*PREDICATES, *COMPARISONS})
+def _is_field_and_value(predicate: Any) -> bool:
+    """Whether "field is value" says all of it: a plain value, or one in an operator that says it is there.
+
+    A comparison is not one of these: `{"$gte": 6}` is not "is 6".
+    """
+    if isinstance(predicate, dict) and len(predicate) == 1:
+        [(operator, value)] = predicate.items()
+        return operator in PREDICATES and not isinstance(value, (dict, list))
+    return not isinstance(predicate, (dict, list))
 
 
 def _proposition_value(predicate: Any) -> Any:
     """Pull the value out of a proposition predicate, across encodings.
 
     v1 wraps it in an operator (`{$has: v}`, `{$is: v}`); v2 text matches
-    use `{$match: v}`; v2 non-text fields return the bare value. A range
-    (`{$gte: 10, $lt: 50}`) has two values and is shown whole.
+    use `{$match: v}`; v2 non-text fields return the bare value.
     """
-    return next(iter(predicate.values())) if isinstance(predicate, dict) and len(predicate) == 1 else predicate
+    return next(iter(predicate.values())) if isinstance(predicate, dict) else predicate
 
 
 def _pick_highlight(raw: Any) -> dict | None:
