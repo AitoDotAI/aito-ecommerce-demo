@@ -11,14 +11,14 @@ const item = (sku, name) => ({ sku, name, brand: 'PetNord', pet_type: 'dog', cat
   features: [], avg_rating: 4, offer_pct: null, keeps_rule: false, p_if_new: null, measured_rank: null, adjustment: null, same_name_skus: [] })
 const shopper = { key: 'paivi', customer_id: 'CUST-1', name: 'Anna', emoji: '🐹', story: 'A guinea pig household.' }
 const query = (from) => ({ endpoint: '_recommend', body: { from, where: {}, limit: 1 } })
-let gridFails = false
+let gridFails = false, searchFails = false
 const calls = []
 const answers = {
   '/api/shop/shoppers': () => ({ shoppers: [shopper] }),
   '/api/shop/suggestions': () => ({ usual: [], next_for_pet: [], owned: {}, no_history: false, queries: [] }),
   '/api/shop/grid': (q) => gridFails ? null : ({ shopper, month: '2026-04', rule: null, cart: (q.get('cart') || '').split(',').filter(Boolean).map((s) => item(s, s)),
     items: [item('SKU-G', 'Grid product')], last_order_skus: [], last_query: query('grid_query'), rescored: false, state: '', identity: true, trust: false, recent: 'cart' }),
-  '/api/shop/search': (q) => { const found = q.get('q') !== 'treat'
+  '/api/shop/search': (q) => { if (searchFails) return null; const found = q.get('q') !== 'treat'
     return { query: q.get('q'), text_matched: found, items: found ? [item('SKU-S', 'Found product')] : [], last_query: query('search_query') } },
 }
 
@@ -76,5 +76,11 @@ check('13 a search after a failed grid asks for it again and shows its results',
 
 await page.goto(`${BASE}/shop/?q=treats`)
 check('14 a link to a search opens it', await shows('Found product') && await shows('A guinea pig household.'))
+searchFails = true
+await search('hay')
+check('15 a failed search says so', await shows("Couldn't search"))
+searchFails = false
+await page.getByRole('button', { name: 'Search', exact: true }).click()
+check('16 pressing Search again with the same words asks again', await shows('Found product'))
 await browser.close()
 process.exit(failed ? 1 : 0)

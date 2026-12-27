@@ -3,6 +3,8 @@
 `src/shop_search.py` skips that first ranking when it would choose nothing.
 Its result must stay the one below: `tests/test_shop_search.py` compares
 them on a fake Aito, `scripts/probe_shop_search_once.py` on a real one.
+One difference from how the search was before: when the rule leaves out
+every match, it asked once more with no candidates; here it stops.
 """
 
 from __future__ import annotations

@@ -78,6 +78,7 @@ function ShopView() {
   const [suggestionsError, setSuggestionsError] = useState<string | null>(null);
   // Counted up to ask for the grid again after it failed.
   const [gridAttempt, setGridAttempt] = useState(0);
+  const [searchAttempt, setSearchAttempt] = useState(0);   // the same for a search
   const [search, setSearch] = useState<ShopSearch | null>(null);
   const [searchError, setSearchError] = useState<string | null>(null);
 
@@ -120,7 +121,7 @@ function ShopView() {
         setPanel({ ...shopPanel(), query: highlightQuery(r.last_query.body) });
       }, (e) => { if (current) setSearchError(String(e)); });
     return () => { current = false; };
-  }, [query, shopperKey, month, cartParam, identity, setPanel]);
+  }, [query, shopperKey, month, cartParam, identity, searchAttempt, setPanel]);
 
   useEffect(() => {
     // As of the picked month and the cart, like the grid: later orders haven't
@@ -140,6 +141,7 @@ function ShopView() {
   const searching = !!query && !found && !searchError;
   const searchFor = (words: string | null) => {
     if (error) setGridAttempt((n) => n + 1);
+    if (searchError) setSearchAttempt((n) => n + 1);
     setUrl({ q: words });
   };
   const shopperName = shoppers.find((s) => s.key === shopperKey)?.name ?? shopperKey;
