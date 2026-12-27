@@ -4,7 +4,9 @@
 1. **Which products the words name**: `_search products` ordered by
    `$similarity` over the name, as Smart Search's baseline. `$score` is
    the text lift `exp(θ·bm25)`; exactly 1.0 means no query word matched,
-   and those products are left out.
+   and those products are left out. Names are matched by whole words, so
+   each word is asked for in its singular and its plural
+   (`with_other_forms`): "treat" finds "treats" (Antti, 2026-12-27).
 2. **How likely this shopper buys each**: the grid's `_recommend` `where`
    (`src/shop_ranking.py`) restricted to them, so the cart, the month and
    the household rule apply. Only `$p` is selected: a query word like
@@ -25,6 +27,7 @@ grain-free household would be shown grain food.
 
 from __future__ import annotations
 
+import re
 from dataclasses import asdict, dataclass
 
 from src.aito_client import AitoClient, AitoError
@@ -58,11 +61,12 @@ def search_shop(client: AitoClient, shopper_key: str, month: str, cart_skus: lis
     if not query.strip():
         raise ValueError("Search needs at least one word")
     scope = shop_scope(client, shopper_key, month, cart_skus, identity=identity, season=season)
-    text_lift = _name_matches(client, query)
+    words = with_other_forms(query)
+    text_lift = _name_matches(client, words)
     candidates = [sku for sku in text_lift if sku not in cart_skus]
     if not candidates:
         return ShopSearch(query=query, text_matched=bool(text_lift), items=[],
-                          last_query={"endpoint": "_search", "body": _name_query(query)})
+                          last_query={"endpoint": "_search", "body": _name_query(words)})
 
     # The query that ranked the matches, which the page shows: the first of two, or the only one.
     where = scope.where(only=candidates)
@@ -84,6 +88,32 @@ def search_shop(client: AitoClient, shopper_key: str, month: str, cart_skus: lis
             "from": "impressions", "where": where, "recommend": "product_sku",
             "goal": {"purchased": True}, "select": select, "limit": limit}},
     )
+
+
+def with_other_forms(query: str) -> str:
+    """The query, then the other form (singular or plural) of each English word in it that it does not hold already.
+
+    A guess that no product name holds matches nothing. One that is another word adds that word's products ("news" asks for
+    "new", "pants" for "pant"), and some forms are missed ("cookies", "tomatoes", "knives", "series"). Over the 658 names of
+    2026-12-27 only dog/dogs and stick/sticks are both held."""
+    words = re.findall(r"(?<!\w)[^\W\d_]{3,}(?!\w)", query)
+    held = {w.lower() for w in words}
+    added = [f for f in dict.fromkeys(_other_form(w.lower()) for w in words) if f not in held]
+    return " ".join([query, *added])
+
+
+def _other_form(word: str) -> str:
+    if word.endswith("ies"):
+        return word[:-3] + "y"
+    if word.endswith(("sses", "xes", "zes", "ches", "shes")):
+        return word[:-2]
+    if word.endswith("s") and not word.endswith(("ss", "us", "is")):
+        return word[:-1]
+    if word.endswith(("s", "x", "z", "ch", "sh")):
+        return word + "es"
+    if word.endswith("y") and word[-2] not in "aeiou":
+        return word[:-1] + "ies"
+    return word + "s"
 
 
 def _name_matches(client: AitoClient, query: str) -> dict[str, float]:

@@ -2,9 +2,10 @@ import type { ReactNode } from "react";
 
 import type { EvidenceRun } from "@/lib/evidence-types";
 
-const REPO = "https://github.com/AitoDotAI/aito-ecommerce-demo/blob/main/";
+const REPO = "https://github.com/AitoDotAI/aito-ecommerce-demo/blob/";
 
-export interface SourceLink { label: string; path: string }
+/** `at`: the commit to link, when main no longer holds what was measured. */
+export interface SourceLink { label: string; path: string; at?: string }
 
 /**
  * What produced an Evidence page's numbers (ADR 0037 §2): the method, n,
@@ -38,7 +39,7 @@ export default function RunFacts({
           {sources.map((s, i) => (
             <span key={s.path}>
               {i > 0 && " · "}
-              <a href={`${REPO}${s.path}`} target="_blank" rel="noreferrer">{s.label}</a>
+              <a href={`${REPO}${s.at ?? "main"}/${s.path}`} target="_blank" rel="noreferrer">{s.label}</a>
             </span>
           ))}
         </dd>
