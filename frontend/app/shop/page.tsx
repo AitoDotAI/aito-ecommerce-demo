@@ -76,6 +76,9 @@ function ShopView() {
   const [error, setError] = useState<string | null>(null);
   const [notFound, setNotFound] = useState<string | null>(null);
   const [suggestionsError, setSuggestionsError] = useState<string | null>(null);
+  // Counted up to ask for the grid again after it failed.
+  const [gridAttempt, setGridAttempt] = useState(0);
+  const [searchAttempt, setSearchAttempt] = useState(0);   // the same for a search
   const [search, setSearch] = useState<ShopSearch | null>(null);
   const [searchError, setSearchError] = useState<string | null>(null);
 
@@ -83,22 +86,26 @@ function ShopView() {
     apiFetch<{ shoppers: ShopShopper[] }>("/api/shop/shoppers").then((r) => setShoppers(r.shoppers), (e) => setError(String(e)));
   }, []);
 
+  // The search words are not in this effect: the grid is hidden while a search shows, so a search leaves it as it is.
   useEffect(() => {
     let current = true;
     setError(null);
     setNotFound(null);
     apiFetch<ShopGrid>(`/api/shop/grid?shopper=${shopperKey}&month=${month}&cart=${encodeURIComponent(cartParam)}${identity}`)
       .then((g) => {
-        if (!current) return;
-        setGrid(g);
-        if (!query) setPanel({ ...shopPanel(), query: highlightQuery(g.last_query.body) });
+        if (current) setGrid(g);
       }, (e) => {
         if (!current) return;
         if (e instanceof ApiError && e.status === 404) setNotFound(e.serverMessage ?? e.message);
         else setError(String(e));
       });
     return () => { current = false; };
-  }, [shopperKey, month, cartParam, identity, query, setPanel]);
+  }, [shopperKey, month, cartParam, identity, gridAttempt]);
+
+  // The panel shows the query behind what is on the page: the grid's, unless a search shows.
+  useEffect(() => {
+    if (!query && grid) setPanel({ ...shopPanel(), query: highlightQuery(grid.last_query.body) });
+  }, [query, grid, setPanel]);
 
   useEffect(() => {
     // A search is ranked as the grid is: same shopper, month, cart and rule.
@@ -114,7 +121,7 @@ function ShopView() {
         setPanel({ ...shopPanel(), query: highlightQuery(r.last_query.body) });
       }, (e) => { if (current) setSearchError(String(e)); });
     return () => { current = false; };
-  }, [query, shopperKey, month, cartParam, identity, setPanel]);
+  }, [query, shopperKey, month, cartParam, identity, searchAttempt, setPanel]);
 
   useEffect(() => {
     // As of the picked month and the cart, like the grid: later orders haven't
@@ -131,6 +138,12 @@ function ShopView() {
   const shown = grid && grid.shopper.key === shopperKey ? grid : null;
   const stale = !!shown && (shown.month !== month || shown.cart.map((p) => p.sku).join(",") !== cartParam);
   const found = query && search?.query === query ? search : null;
+  const searching = !!query && !found && !searchError;
+  const searchFor = (words: string | null) => {
+    if (error) setGridAttempt((n) => n + 1);
+    if (searchError) setSearchAttempt((n) => n + 1);
+    setUrl({ q: words });
+  };
   const shopperName = shoppers.find((s) => s.key === shopperKey)?.name ?? shopperKey;
 
   return (
@@ -167,13 +180,13 @@ function ShopView() {
       )}
 
       <form role="search" className="search-wrap" style={{ gap: 8 }}
-            onSubmit={(ev) => { ev.preventDefault(); setUrl({ q: typed.trim() || null }); }}>
+            onSubmit={(ev) => { ev.preventDefault(); searchFor(typed.trim() || null); }}>
         <input className="search-input" type="search" aria-label="Search the shop" value={typed}
                style={{ paddingLeft: 12 }}
                placeholder="Search the shop, e.g. dental, hay, grain free"
                onChange={(ev) => setTyped(ev.target.value)} />
-        <button className="btn" type="submit">Search</button>
-        {query && <button className="btn btn-ghost" type="button" onClick={() => setUrl({ q: null })}>Clear</button>}
+        <button className="btn" type="submit" aria-busy={searching}>{searching ? "Searching…" : "Search"}</button>
+        {query && <button className="btn btn-ghost" type="button" onClick={() => searchFor(null)}>Clear</button>}
       </form>
 
       {notFound && (
@@ -186,16 +199,21 @@ function ShopView() {
         <div className={`shop-layout${query ? " shop-searching" : ""}`}>
           {query ? (
             <div style={{ minWidth: 0 }}>
-              <div className="card-sub" style={{ marginBottom: 8 }}>
+              <div role="status" className={found && found.items.length > 0 ? "card-sub" : "card shop-search-message"}
+                   style={{ marginBottom: 8, overflowWrap: "anywhere" }}>
                 {searchError
                   ? <span style={{ color: "var(--red)" }}>Couldn&apos;t search: {searchError}</span>
                   : !found ? <>Searching for &ldquo;{query}&rdquo;…</>
-                  : !found.text_matched ? <>No product name holds a word of &ldquo;{query}&rdquo;, so nothing is shown.</>
+                  : !found.text_matched ? <>
+                      <strong>Nothing found for &ldquo;{query}&rdquo;.</strong> The search looks for whole words in the
+                      product names. Try another form of the word, or a different one.
+                    </>
                   : found.items.length === 0 ? `Products match “${query}”, but none ${shopperName} can be offered (in the cart, or against their rule).`
                   : `“${query}”: products whose name matches, ranked for ${shopperName} by Aito's purchase ` +
                     "probability × how well the name matches."}
               </div>
-              <div className="shop-grid" aria-busy={!found && !searchError}>
+              <div className="shop-grid" aria-busy={searching}>
+                {searching && <CardPlaceholders />}
                 {found?.items.map((item) => (
                   <ProductCard key={item.sku} item={item}
                                onAdd={() => addToCart([item.sku])}
@@ -254,9 +272,7 @@ function ShopView() {
               </div>
             )}
             <div className="shop-grid" style={{ opacity: stale ? 0.5 : 1 }} aria-busy={!shown || stale}>
-              {!shown && Array.from({ length: 8 }, (_, i) => (
-                <div key={i} className="card" style={{ height: 170, background: "var(--border-light)" }} />
-              ))}
+              {!shown && <CardPlaceholders />}
               {shown?.items.map((item, i) => (
                 <ProductCard key={item.sku} item={item} rank={i + 1} inSandbox={!!shown.rescored}
                              onAdd={() => addToCart([item.sku])}
@@ -279,6 +295,13 @@ function ShopView() {
       )}
     </div>
   );
+}
+
+/** Empty cards where products are about to be. */
+function CardPlaceholders() {
+  return Array.from({ length: 8 }, (_, i) => (
+    <div key={i} className="card shop-card-placeholder" aria-hidden="true" />
+  ));
 }
 
 // The view reads its state from the URL (`useUrlState`), which the static

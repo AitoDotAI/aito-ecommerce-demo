@@ -12,7 +12,10 @@
 3. **Ranked by P x text lift**, Smart Search's blend (`TEXT_THETA`). The
    top ones are asked once more through the grid's ranking, for their
    reasons, facts and the just-bought re-ask, and the page shows RESULTS
-   of them, one card per name (`src/same_name.py`).
+   of them, one card per name (`src/same_name.py`). When the words name no
+   more than RANKED products, all of them are asked for reasons anyway, so
+   step 2 is skipped: with the shopper in the query it costs about as much
+   as the last ranking does.
 
 Why not Smart Search's one-query blend (`_search impressions get
 product_sku`)? Its `where` only conditions `$p`: a filter on
@@ -27,7 +30,7 @@ from dataclasses import asdict, dataclass
 from src.aito_client import AitoClient, AitoError
 from src.same_name import one_per_name
 from src.search_service import TEXT_THETA
-from src.shop_ranking import ShopItem, ranked_items, shop_scope
+from src.shop_ranking import PRODUCT_FIELDS, ShopItem, ranked_items, shop_scope
 
 RESULTS = 12
 # Asked for reasons before one card per name, so RESULTS cards remain.
@@ -61,18 +64,25 @@ def search_shop(client: AitoClient, shopper_key: str, month: str, cart_skus: lis
         return ShopSearch(query=query, text_matched=bool(text_lift), items=[],
                           last_query={"endpoint": "_search", "body": _name_query(query)})
 
+    # The query that ranked the matches, which the page shows: the first of two, or the only one.
     where = scope.where(only=candidates)
-    hits = client.recommend("impressions", where, "product_sku", {"purchased": True},
-                            select=["sku", "$p"], limit=len(candidates))["hits"]
-    top = sorted(hits, key=lambda h: -h["$p"] * text_lift[h["sku"]])[:RANKED]
+    if len(candidates) > RANKED:
+        select, limit = ["sku", "$p"], len(candidates)
+        hits = client.recommend("impressions", where, "product_sku", {"purchased": True},
+                                select=select, limit=limit)["hits"]
+        top = sorted(hits, key=lambda h: -h["$p"] * text_lift[h["sku"]])[:RANKED]
+        asked_for_reasons = scope.where(only=[h["sku"] for h in top])
+    else:
+        select, limit = PRODUCT_FIELDS + ["$p", "$why"], RANKED
+        asked_for_reasons = where
 
-    items = ranked_items(client, scope, scope.where(only=[h["sku"] for h in top]), RANKED)
+    items = ranked_items(client, scope, asked_for_reasons, RANKED)
     items.sort(key=lambda i: -i.p * text_lift[i.sku])
     return ShopSearch(
         query=query, text_matched=True, items=one_per_name(items)[:RESULTS],
         last_query={"endpoint": "_recommend", "body": {
             "from": "impressions", "where": where, "recommend": "product_sku",
-            "goal": {"purchased": True}, "select": ["sku", "$p"], "limit": len(candidates)}},
+            "goal": {"purchased": True}, "select": select, "limit": limit}},
     )
 
 

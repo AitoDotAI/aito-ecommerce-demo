@@ -1,0 +1,53 @@
+name: Probe the Shop search's one ranking
+
+# The Shop's search skips its first `_recommend` when the words name few products (src/shop_search.py). This job checks on a real engine that
+# the results and their order stay the same. The engine is the public image as a SERVICE CONTAINER on the runner's own loopback, auth off; the
+# rows are a sample of the generated release; the probe refuses any non-loopback URL. Pattern from probe-conversion-population.yml.
+on:
+  pull_request:
+    paths:
+      - src/shop_search.py
+      - tests/shop_ranked_twice.py
+      - scripts/probe_shop_search_once.py
+      - .github/workflows/probe-shop-search-once.yml
+  workflow_dispatch:
+
+jobs:
+  probe:
+    name: one ranking or two (${{ matrix.image }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["ghcr.io/aitohq/aito:v2.12.0", "ghcr.io/aitohq/aito:v2.13.3"]
+    services:
+      aito:
+        image: ${{ matrix.image }}
+        env:
+          AITO_DISABLE_AUTH: 'true'
+        ports:
+          - 19851:9005
+        options: --memory 3g
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - name: Generate the release fixtures (contexts.json and impressions.json are generated, not committed)
+        run: uv run python -m data.generate_fixtures
+      - name: Wait for the engine (bounded)
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:19851/api/v2/schema >/dev/null 2>&1; then echo "engine up after $i tries"; exit 0; fi
+            sleep 2
+          done
+          echo "engine did not come up in 120 s" >&2; exit 1
+      - name: Run the probe
+        env:
+          AITO_PROBE_URL: http://127.0.0.1:19851
+          ENGINE_IMAGE: ${{ matrix.image }}
+          AITO_API_URL: https://example.invalid
+          AITO_API_KEY: not-a-real-key
+        run: uv run python -m scripts.probe_shop_search_once
