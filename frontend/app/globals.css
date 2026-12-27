@@ -610,6 +610,11 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 520px) {
   .shop-grid   { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 }
+/* Cards on their way, and a search with none to show. */
+.shop-card-placeholder { height: 170px; background: var(--border-light); animation: shopPlaceholder 1.2s ease-in-out infinite alternate; }
+@keyframes shopPlaceholder { from { opacity: 1; } to { opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .shop-card-placeholder { animation: none; } }
+.shop-search-message { font-size: 14px; line-height: 1.5; color: var(--text); }
 /* "Buy again" and "Next for their kit" side by side; stacked on a phone. */
 .shop-shelves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 700px) { .shop-shelves { grid-template-columns: minmax(0, 1fr); } }

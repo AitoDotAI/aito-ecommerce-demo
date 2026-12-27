@@ -1,9 +1,12 @@
 """Search in the Shop (src/shop_search.py), against a fake Aito."""
 
+import random
+
 import pytest
 
+from src.shop_search import RANKED, search_shop
 from tests.fake_shop_aito import FakeShopAito, product
-from src.shop_search import search_shop
+from tests.shop_ranked_twice import ranked_twice
 
 
 def test_only_products_whose_name_matches_are_ranked_for_the_shopper():
@@ -84,3 +87,39 @@ def test_skus_that_share_a_name_show_as_one_result():
     found = search_shop(fake, "helena", "2026-04", [], "treats")
 
     assert [(i.sku, i.same_name_skus) for i in found.items] == [("SKU-A", ["SKU-B"]), ("SKU-C", [])]
+
+
+def matching(count: int, seed: int = 0) -> FakeShopAito:
+    """`count` products a search names, with tied chances and tied text scores among them."""
+    rng = random.Random(seed)
+    skus = [f"SKU-{i}" for i in range(count)]
+    ranked = sorted((product(sku, rng.choice([0.05, 0.1, 0.2, 0.3])) for sku in skus), key=lambda h: -h["$p"])
+    return FakeShopAito(ranked, text_scores={sku: rng.choice([10.0, 20.0, 40.0]) for sku in skus}, last_order="SKU-0 SKU-X")
+
+
+def test_a_search_that_names_few_products_asks_aito_to_rank_once():
+    # Every match is asked for its reasons anyway, so a first ranking would choose nothing.
+    fake = matching(RANKED)
+
+    found = search_shop(fake, "helena", "2026-04", [], "wheel")
+
+    assert len(fake.recommends) == 1
+    assert found.last_query["body"]["where"] == fake.recommends[0]     # the page shows the query that ranked
+
+
+def test_a_search_that_names_more_products_ranks_them_all_before_asking_for_reasons():
+    fake = matching(RANKED + 1)
+
+    search_shop(fake, "helena", "2026-04", [], "food")
+
+    assert [len(where["product_sku"]["$or"]) for where in fake.recommends] == [RANKED + 1, RANKED]
+
+
+@pytest.mark.parametrize("seed", range(20))
+@pytest.mark.parametrize("count", [1, 2, 9, RANKED])
+def test_ranking_once_shows_the_same_results_in_the_same_order_as_ranking_twice(count, seed):
+    fake = matching(count, seed)
+
+    found = search_shop(fake, "helena", "2026-04", [], "wheel")
+
+    assert found.items == ranked_twice(fake, "helena", "2026-04", fake.text_scores)
