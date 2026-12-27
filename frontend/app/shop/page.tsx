@@ -146,6 +146,59 @@ function ShopView() {
   };
   const shopperName = shoppers.find((s) => s.key === shopperKey)?.name ?? shopperKey;
 
+  // The grid, also under a search that has nothing to show (Antti, 2026-12-27).
+  const pickedForYou = (
+    <>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, margin: "16px 0 4px" }}>
+        <div className="page-title" style={{ fontSize: 16, margin: 0 }}>Picked for you</div>
+        <HelpPopover icon="⚙" label="How these are picked" title="How these are picked" width={420}>
+          <ShopSettings personalisation={personalisation} lastOrder={lastOrder} season={season} month={month}
+                        months={months.map((m) => ({ value: m, label: monthLabel(m) }))} stateRank={stateRank}
+                        onStateRank={(mode) => setUrl({ state: mode || null })}
+                        onSeason={(on) => setUrl({ season: on ? "1" : null })} onMonth={setMonth}
+                        onPersonalisation={(v) => setUrl({ personalise: v === DEFAULT_PERSONALISATION ? null : v })}
+                        onLastOrder={(mode) => setUrl({ last: mode === "cart" ? null : mode || "none" })} />
+        </HelpPopover>
+        <HelpPopover label={`What the shop knows about ${shopperName}`} title={shopperName} width={460}>
+          <ShopperProfile shopper={shopperKey} month={month} />
+        </HelpPopover>
+      </div>
+      <div className="card-sub" style={{ marginBottom: 8 }}>
+        Ranked by Aito for {shopperName}: {personalisation === "pets" ? "a household with these pets" : "their own history"}
+        {lastOrder && shown && shown.cart.length === 0 ? ", starting from their last order" : ""}, {season ? `, ${monthLabel(month)}` : ""} and this cart
+      </div>
+      {shown && shown.state && !shown.rescored && (
+        <div className="card card-sub" style={{ marginBottom: 8, fontSize: 12 }}>
+          <strong>Product state in the ranking:</strong> the top 40 by Aito, re-scored by {monthLabel(month)}&apos;s
+          {shown.state === "offer" ? " offer band" : " offer and star changes since last month"}.
+          <FinePrint>
+            {" "}Score = Aito&apos;s purchase probability × the band&apos;s lift (and the star band&apos;s), each
+            learned by Aito across the whole shop. The multiplication is this app&apos;s, not one Aito query.
+          </FinePrint>
+        </div>
+      )}
+      {shown?.rescored && (
+        <div className="card card-sub" style={{ marginBottom: 8, fontSize: 12 }}>
+          <strong>Sandbox, May 2026:</strong> a product whose May state you changed is re-scored, so its
+          card shows a score, not a rate.
+          <FinePrint>
+            {" "}Aito ranks the top 40 as usual. The score is Aito&apos;s purchase probability × its offer
+            band&apos;s lift × its star band&apos;s lift, both learned by Aito across the whole shop. The
+            multiplication is this app&apos;s modelling choice, not one Aito query.
+          </FinePrint>
+        </div>
+      )}
+      <div className="shop-grid" style={{ opacity: stale ? 0.5 : 1 }} aria-busy={!shown || stale}>
+        {!shown && <CardPlaceholders />}
+        {shown?.items.map((item, i) => (
+          <ProductCard key={item.sku} item={item} rank={i + 1} inSandbox={!!shown.rescored}
+                       onAdd={() => addToCart([item.sku])}
+                       onOpen={() => setUrl({ product: item.sku })} />
+        ))}
+      </div>
+    </>
+  );
+
   return (
     <div className="fade-in">
       <div className="page-header">
@@ -206,7 +259,7 @@ function ShopView() {
                   : !found ? <>Searching for &ldquo;{query}&rdquo;…</>
                   : !found.text_matched ? <>
                       <strong>Nothing found for &ldquo;{query}&rdquo;.</strong> The search looks for whole words in the
-                      product names. Try another form of the word, or a different one.
+                      product names, singular or plural. Try a different word.
                     </>
                   : found.items.length === 0 ? `Products match “${query}”, but none ${shopperName} can be offered (in the cart, or against their rule).`
                   : `“${query}”: products whose name matches, ranked for ${shopperName} by Aito's purchase ` +
@@ -220,6 +273,7 @@ function ShopView() {
                                onOpen={() => setUrl({ product: item.sku })} />
                 ))}
               </div>
+              {found?.items.length === 0 && pickedForYou}
             </div>
           ) : (
           <div style={{ minWidth: 0 }}>
@@ -232,53 +286,7 @@ function ShopView() {
             )}
             {suggestions && <SuggestionsPanel suggestions={suggestions} month={monthLabel(month)}
                                               onAdd={(sku) => addToCart([sku])} onAddAll={addToCart} />}
-            <div style={{ display: "flex", alignItems: "center", gap: 8, margin: "16px 0 4px" }}>
-              <div className="page-title" style={{ fontSize: 16, margin: 0 }}>Picked for you</div>
-              <HelpPopover icon="⚙" label="How these are picked" title="How these are picked" width={420}>
-                <ShopSettings personalisation={personalisation} lastOrder={lastOrder} season={season} month={month}
-                              months={months.map((m) => ({ value: m, label: monthLabel(m) }))} stateRank={stateRank}
-                              onStateRank={(mode) => setUrl({ state: mode || null })}
-                              onSeason={(on) => setUrl({ season: on ? "1" : null })} onMonth={setMonth}
-                              onPersonalisation={(v) => setUrl({ personalise: v === DEFAULT_PERSONALISATION ? null : v })}
-                              onLastOrder={(mode) => setUrl({ last: mode === "cart" ? null : mode || "none" })} />
-              </HelpPopover>
-              <HelpPopover label={`What the shop knows about ${shopperName}`} title={shopperName} width={460}>
-                <ShopperProfile shopper={shopperKey} month={month} />
-              </HelpPopover>
-            </div>
-            <div className="card-sub" style={{ marginBottom: 8 }}>
-              Ranked by Aito for {shopperName}: {personalisation === "pets" ? "a household with these pets" : "their own history"}
-              {lastOrder && shown && shown.cart.length === 0 ? ", starting from their last order" : ""}, {season ? `, ${monthLabel(month)}` : ""} and this cart
-            </div>
-            {shown && shown.state && !shown.rescored && (
-              <div className="card card-sub" style={{ marginBottom: 8, fontSize: 12 }}>
-                <strong>Product state in the ranking:</strong> the top 40 by Aito, re-scored by {monthLabel(month)}&apos;s
-                {shown.state === "offer" ? " offer band" : " offer and star changes since last month"}.
-                <FinePrint>
-                  {" "}Score = Aito&apos;s purchase probability × the band&apos;s lift (and the star band&apos;s), each
-                  learned by Aito across the whole shop. The multiplication is this app&apos;s, not one Aito query.
-                </FinePrint>
-              </div>
-            )}
-            {shown?.rescored && (
-              <div className="card card-sub" style={{ marginBottom: 8, fontSize: 12 }}>
-                <strong>Sandbox, May 2026:</strong> a product whose May state you changed is re-scored, so its
-                card shows a score, not a rate.
-                <FinePrint>
-                  {" "}Aito ranks the top 40 as usual. The score is Aito&apos;s purchase probability × its offer
-                  band&apos;s lift × its star band&apos;s lift, both learned by Aito across the whole shop. The
-                  multiplication is this app&apos;s modelling choice, not one Aito query.
-                </FinePrint>
-              </div>
-            )}
-            <div className="shop-grid" style={{ opacity: stale ? 0.5 : 1 }} aria-busy={!shown || stale}>
-              {!shown && <CardPlaceholders />}
-              {shown?.items.map((item, i) => (
-                <ProductCard key={item.sku} item={item} rank={i + 1} inSandbox={!!shown.rescored}
-                             onAdd={() => addToCart([item.sku])}
-                             onOpen={() => setUrl({ product: item.sku })} />
-              ))}
-            </div>
+            {pickedForYou}
           </div>
           )}
           <div className="shop-side">

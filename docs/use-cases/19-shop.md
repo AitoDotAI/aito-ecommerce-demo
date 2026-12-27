@@ -157,7 +157,7 @@ which has no month in it: an offer can't be one of its features.
 rule (not the pets filter):
 
 1. `_search products` by `$similarity` on the name: which products the
-   words name, each with its text lift (`$score > 1`).
+   words name, in singular and plural, each with its text lift (`$score > 1`).
 2. `_recommend` as the grid, restricted to them (`product_sku: {"$or": …}`),
    selecting `$p` only.
 3. Ranked by `$p` × text lift (Smart Search's blend); the top 12 are asked

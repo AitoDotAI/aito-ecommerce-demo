@@ -4,6 +4,8 @@
 `tests/test_shop_search.py` can't say whether the engine's `$p` stays the same when the candidates are the same set. This loads
 a sample of the release (the free image caps a table at about 10,000 rows) into a LOOPBACK engine and compares, for each shopper,
 word and set of conditions, the app's own `search_shop` with `tests/shop_ranked_twice.py`: same products, same order, same card.
+It also checks that asking for a word's singular and plural (`with_other_forms`) only adds products: the ones that the typed
+word names keep their text lift, and "treat" finds what "treats" finds.
 Run: AITO_PROBE_URL=http://127.0.0.1:<port> uv run python -m scripts.probe_shop_search_once   (refuses a non-loopback URL)
 """
 
@@ -22,7 +24,7 @@ from src.data_loader import create_schema, delete_table, load_fixture, optimize_
 from src.schema import SCHEMAS
 from src.shop_context import FOOD, RULE_WORDS
 from src.shop_personas import SHOPPERS
-from src.shop_search import RANKED, _name_matches, search_shop
+from src.shop_search import RANKED, _name_matches, search_shop, with_other_forms
 from tests.shop_ranked_twice import ranked_twice
 
 BASE = os.environ.get("AITO_PROBE_URL", "")
@@ -58,7 +60,11 @@ def sample() -> dict[str, list[dict]]:
 
 def words_naming_few(products: list[dict]) -> list[str]:
     """Words that name 1 to RANKED products, spread over that range."""
-    named = Counter(w for p in products for w in set(re.findall(r"[a-z]{3,}", p["name"].lower())))
+    holding = {}
+    for p in products:
+        for w in set(re.findall(r"[a-z]{3,}", p["name"].lower())):
+            holding.setdefault(w, set()).add(p["sku"])
+    named = {w: len(set().union(*(holding.get(f, set()) for f in with_other_forms(w).split()))) for w in holding}
     few = sorted((n, w) for w, n in named.items() if n <= RANKED)
     return [few[round(i * (len(few) - 1) / (WORDS - 1))][1] for i in range(WORDS)]
 
@@ -85,6 +91,24 @@ def difference(once: list, twice: list) -> str | None:
     return None
 
 
+def other_forms_failures(client: AitoClient) -> list[str]:
+    """Typed against asked, on the engine: nothing lost, no lift changed, and either form finds the other's products."""
+    failures = []
+    for one, many in (("treat", "treats"), ("dog", "dogs"), ("stick", "sticks"), ("pellet", "pellets")):
+        found = {}
+        for word in (one, many):
+            typed, asked = _name_matches(client, word), _name_matches(client, with_other_forms(word))
+            found[word] = set(asked)
+            print(f"forms: '{word}' names {len(typed)} products as typed, {len(asked)} with its other form")
+            lost = set(typed) - set(asked)
+            changed = [sku for sku in set(typed) & set(asked) if abs(asked[sku] / typed[sku] - 1) > SAME_P]
+            if lost or changed:
+                failures.append(f"forms of '{word}': {len(lost)} products lost, {len(changed)} text lifts changed")
+        if not found[one] or found[one] != found[many]:
+            failures.append(f"'{one}' and '{many}' find different products: {len(found[one])} and {len(found[many])}")
+    return failures
+
+
 def main() -> None:
     if urlparse(BASE).hostname not in ("127.0.0.1", "localhost", "::1"):
         sys.exit(f"refusing a non-loopback engine URL: {BASE!r}")
@@ -100,10 +124,10 @@ def main() -> None:
 
     compared: Counter = Counter()
     ruled = 0
-    failures = []
+    failures = other_forms_failures(client)
     rules = {c["customer_id"]: c.get("diet") for c in rows["customers"]}
     for word in words_naming_few(rows["products"]) + RULE_WORDS_TO_TRY:
-        lift = _name_matches(client, word)
+        lift = _name_matches(client, with_other_forms(word))
         if not 0 < len(lift) <= RANKED:
             sys.exit(f"'{word}' names {len(lift)} products: not a word that is ranked once")
         for shopper in SHOPPERS:

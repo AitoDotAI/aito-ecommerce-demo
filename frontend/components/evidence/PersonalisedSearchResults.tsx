@@ -7,11 +7,14 @@ import { pctInterval } from "@/lib/use-evidence";
 const WHAT: Record<string, string> = {
   "BM25": "Aito's $similarity over the name, the products holding a query word",
   "BM25, reference": "a plain Okapi BM25 in Python (k1 1.2, b 0.75), to show the left column is one",
-  "Aito, the Shop's search": "the shipped search: the words' products, ranked by the household's $p × the text lift",
+  "Aito, the Shop's search": "the Shop's search as shipped before 2026-12-27 (words as typed): the words' products, ranked by the household's $p × the text lift",
   "Aito, with the shopper's history": "Smart Search's one query: $p for this customer's id × $similarity",
   "Household only": "the Shop search's $p alone, without the text lift",
   "Generator's ranking": "the ceiling estimate: the generator's own weight for this shopper",
 };
+
+// The merge of the run's own commit. The Shop's search has asked for singular and plural too since 2026-12-27.
+const MEASURED_AT = "c5fe699564e160b11e164ef4b4c3c8b98540c559";
 
 const COMPARISONS = [
   "The Shop's search against BM25",
@@ -82,7 +85,7 @@ export default function PersonalisedSearchResults({ data }: { data: Personalised
         sources={[
           { label: "the pre-registration", path: data.preregistration },
           { label: "src/personalised_search/", path: "src/personalised_search/run.py" },
-          { label: "src/shop_search.py", path: "src/shop_search.py" },
+          { label: "src/shop_search.py, as measured", path: "src/shop_search.py", at: MEASURED_AT },
           { label: "ADR 0037 §3", path: "docs/adr/0037-an-evidence-section.md" },
         ]}
       />

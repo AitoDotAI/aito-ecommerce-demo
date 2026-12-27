@@ -4,7 +4,7 @@ import random
 
 import pytest
 
-from src.shop_search import RANKED, search_shop
+from src.shop_search import RANKED, search_shop, with_other_forms
 from tests.fake_shop_aito import FakeShopAito, product
 from tests.shop_ranked_twice import ranked_twice
 
@@ -72,6 +72,30 @@ def test_a_query_no_product_name_matches_says_so_and_returns_nothing():
     assert (found.text_matched, found.items) == (False, [])
     assert fake.recommends == []
     assert found.last_query["body"]["from"] == "products"   # the page shows the query that found nothing
+
+
+@pytest.mark.parametrize("typed, asked", [
+    ("treat", "treat treats"), ("treats", "treats treat"),                  # td-20261227142632345041: "treat" found nothing
+    ("Dog", "Dog dogs"), ("toy", "toy toys"),
+    ("puppy", "puppy puppies"), ("puppies", "puppies puppy"),
+    ("brush", "brush brushes"), ("brushes", "brushes brush"), ("box", "box boxes"),
+    ("harness", "harness harnesses"),                                       # a singular that ends in s keeps it
+    ("dog treats", "dog treats dogs treat"),
+    ("stick sticks", "stick sticks"),                                       # both typed: nothing to add
+    ("grain-free 15kg xl", "grain-free 15kg xl grains frees"),              # not a number, nor two letters
+    ("koiranruoka ä", "koiranruoka ä koiranruokas"), ("!?", "!?"),
+])
+def test_each_word_is_asked_for_in_its_singular_and_plural(typed, asked):
+    assert with_other_forms(typed) == asked
+
+
+def test_a_search_asks_for_both_forms_and_reports_the_words_as_typed():
+    fake = FakeShopAito([product("SKU-A", 0.3)], text_scores={"SKU-A": 10.0})
+
+    found = search_shop(fake, "helena", "2026-04", [], "treat")
+
+    assert found.query == "treat"
+    assert fake.name_queries == ["treat treats"]
 
 
 def test_an_empty_query_is_refused():
