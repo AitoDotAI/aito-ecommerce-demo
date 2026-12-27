@@ -1,0 +1,110 @@
+"""Probe: does a real Aito give a Shop search the same results whether the matches are ranked once or twice?
+
+`src/shop_search.py` skips its first `_recommend` when the words name no more than RANKED products. The fake Aito of
+`tests/test_shop_search.py` can't say whether the engine's `$p` stays the same when the candidates are the same set. This loads
+a sample of the release (the free image caps a table at about 10,000 rows) into a LOOPBACK engine and compares, for each shopper,
+word and set of conditions, the app's own `search_shop` with `tests/shop_ranked_twice.py`: same products, same order, same card.
+Run: AITO_PROBE_URL=http://127.0.0.1:<port> uv run python -m scripts.probe_shop_search_once   (refuses a non-loopback URL)
+"""
+
+from __future__ import annotations
+
+import os
+import re
+import sys
+from collections import Counter
+from dataclasses import replace
+from urllib.parse import urlparse
+
+from src.aito_client import AitoClient
+from src.config import Config
+from src.data_loader import create_schema, delete_table, load_fixture, optimize_table, upload_data
+from src.schema import SCHEMAS
+from src.shop_personas import SHOPPERS
+from src.shop_search import RANKED, _name_matches, search_shop
+from tests.shop_ranked_twice import ranked_twice
+
+BASE = os.environ.get("AITO_PROBE_URL", "")
+MONTH = "2026-04"
+MAX_IMPRESSIONS = 9000     # under the free image's cap
+WORDS = 16
+# As the page asks by default, and without the customer and with the season.
+CONDITIONS = {"page default": {"identity": True, "season": False}, "no customer": {"identity": False, "season": True}}
+SAME_P = 1e-9
+
+
+def sample() -> dict[str, list[dict]]:
+    """The shoppers' own history and other customers' until the cap, with every row they link to."""
+    all_contexts = {c["context_id"]: c for c in load_fixture("contexts")}
+    shoppers = {s.customer_id for s in SHOPPERS}
+    impressions = sorted(load_fixture("impressions"), key=lambda i: all_contexts[i["context"]].get("customer") not in shoppers)
+    impressions = impressions[:MAX_IMPRESSIONS]
+    contexts = [all_contexts[c] for c in dict.fromkeys(i["context"] for i in impressions)]
+    customers = {c["customer"] for c in contexts if c.get("customer")} | shoppers
+    states = {i["product_state"] for i in impressions}
+    return {
+        "products": load_fixture("products"),
+        "customers": [c for c in load_fixture("customers") if c["customer_id"] in customers],
+        "product_states": [s for s in load_fixture("product_states") if s["product_state_id"] in states or s["month"] == MONTH],
+        "orders": [o for o in load_fixture("orders") if o["customer_id"] in customers],
+        "contexts": contexts,
+        "impressions": impressions,
+    }
+
+
+def words_naming_few(products: list[dict]) -> list[str]:
+    """Words that name 1 to RANKED products, spread over that range."""
+    named = Counter(w for p in products for w in set(re.findall(r"[a-z]{3,}", p["name"].lower())))
+    few = sorted((n, w) for w, n in named.items() if n <= RANKED)
+    return [few[round(i * (len(few) - 1) / (WORDS - 1))][1] for i in range(WORDS)]
+
+
+def difference(once: list, twice: list) -> str | None:
+    if [i.sku for i in once] != [i.sku for i in twice]:
+        return f"order: once {[i.sku for i in once]}, twice {[i.sku for i in twice]}"
+    for a, b in zip(once, twice):
+        if abs(a.p - b.p) > SAME_P:
+            return f"{a.sku}: P once {a.p}, twice {b.p}"
+        if replace(a, p=0, p_if_new=None, why_explanation=None) != replace(b, p=0, p_if_new=None, why_explanation=None):
+            return f"{a.sku}: the card differs: once {a}, twice {b}"
+    return None
+
+
+def main() -> None:
+    if urlparse(BASE).hostname not in ("127.0.0.1", "localhost", "::1"):
+        sys.exit(f"refusing a non-loopback engine URL: {BASE!r}")
+    client = AitoClient(Config(aito_api_url=BASE, aito_api_key="local", public_demo=False))
+    print("engine", os.environ.get("ENGINE_IMAGE", "(not given)"), client.engine_version())
+    rows = sample()
+    for table in reversed(rows):
+        delete_table(client, table)
+    for table, records in rows.items():
+        create_schema(client, table, SCHEMAS[table])
+        upload_data(client, table, records)
+        optimize_table(client, table)
+
+    compared: Counter = Counter()
+    failures = []
+    for word in words_naming_few(rows["products"]):
+        lift = _name_matches(client, word)
+        if not 0 < len(lift) <= RANKED:
+            sys.exit(f"'{word}' names {len(lift)} products: not a word that is ranked once")
+        for shopper in SHOPPERS:
+            for name, conditions in CONDITIONS.items():
+                once = search_shop(client, shopper.key, MONTH, [], word, **conditions).items
+                differs = difference(once, ranked_twice(client, shopper.key, MONTH, lift, **conditions))
+                compared[name, "more than one result" if len(once) > 1 else "one result" if once else "no result"] += 1
+                if differs:
+                    failures.append(f"'{word}' ({len(lift)} products), {shopper.key}, {name}: {differs}")
+    for (name, kind), n in sorted(compared.items()):
+        print(f"{name}, {kind}: {n} searches")
+    print("\n".join(failures[:20]))
+    if failures:
+        sys.exit(f"{len(failures)} of {sum(compared.values())} searches differ")
+    if not any(kind == "more than one result" for _, kind in compared):
+        sys.exit("No search had two results: nothing was said about their order")
+    print(f"all {sum(compared.values())} searches: the same results in the same order, once or twice")
+
+
+if __name__ == "__main__":
+    main()
