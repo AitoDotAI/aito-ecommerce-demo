@@ -25,7 +25,7 @@ export default function ActionsPopup({ customer, onClose }: { customer: AtRiskRo
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
           <div>
             <div className="card-title" style={{ marginBottom: 2 }}>Next best action · {customer.name}</div>
-            <div className="card-sub">Best: <strong>{customer.actions.best}</strong></div>
+            <div className="card-sub">Best by Aito&apos;s estimate: <strong>{customer.actions.best}</strong></div>
           </div>
           <button type="button" className="btn btn-ghost" style={{ fontSize: 12, padding: "2px 10px" }} onClick={onClose}>Close</button>
         </div>
@@ -63,7 +63,7 @@ function ActionsDetail({ actions, offer, pets }: { actions: RankedActions; offer
             <th style={{ textAlign: "right" }}>Visits</th>
             <th style={{ textAlign: "right" }}>Orders</th>
             <th style={{ textAlign: "right" }}>Cost</th>
-            <th style={{ textAlign: "right" }}>Adds over no action</th>
+            <th style={{ textAlign: "right" }}>Adds over no action, estimate</th>
           </tr>
         </thead>
         <tbody>
@@ -86,7 +86,8 @@ function ActionsDetail({ actions, offer, pets }: { actions: RankedActions; offer
       <div className="card-sub" style={{ marginTop: 6 }}>
         From the shop&apos;s past actions, simulated: <code>_predict purchased_30d</code> and <code>visited_30d</code> with this
         context and each action, <code>_estimate spend_30d_eur</code> for the order. A discount or voucher is paid on every
-        order, including those that would have come anyway.
+        order, including those that would have come anyway. These are Aito&apos;s estimates, not measured effects, and the best
+        action is not certain: several can be close to each other.
       </div>
       <OfferDetail offer={offer} pets={pets} />
     </div>
