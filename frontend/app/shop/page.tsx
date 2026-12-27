@@ -200,7 +200,7 @@ function ShopView() {
           {query ? (
             <div style={{ minWidth: 0 }}>
               <div role="status" className={found && found.items.length > 0 ? "card-sub" : "card shop-search-message"}
-                   style={{ marginBottom: 8 }}>
+                   style={{ marginBottom: 8, overflowWrap: "anywhere" }}>
                 {searchError
                   ? <span style={{ color: "var(--red)" }}>Couldn&apos;t search: {searchError}</span>
                   : !found ? <>Searching for &ldquo;{query}&rdquo;…</>

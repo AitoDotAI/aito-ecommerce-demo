@@ -19,7 +19,8 @@ const answers = {
   '/api/shop/grid': (q) => gridFails ? null : ({ shopper, month: '2026-04', rule: null, cart: (q.get('cart') || '').split(',').filter(Boolean).map((s) => item(s, s)),
     items: [item('SKU-G', 'Grid product')], last_order_skus: [], last_query: query('grid_query'), rescored: false, state: '', identity: true, trust: false, recent: 'cart' }),
   '/api/shop/search': (q) => { if (searchFails) return null; const found = q.get('q') !== 'treat'
-    return { query: q.get('q'), text_matched: found, items: found ? [item('SKU-S', 'Found product')] : [], last_query: query('search_query') } },
+    return { query: q.get('q'), text_matched: found, items: found && q.get('q') !== 'against' ? [item('SKU-S', q.get('q') === 'slow' ? 'Slow product' : 'Found product')] : [], last_query: query('search_query') } },
+  '/api/shop/product': () => null,
 }
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, headless: true })
@@ -32,7 +33,7 @@ await page.route(/.*/, async (route) => {
   if (!url.pathname.startsWith('/api/')) return route.continue()
   calls.push(url.pathname)
   const answer = answers[url.pathname]?.(url.searchParams)
-  if (url.pathname === '/api/shop/search') await new Promise((r) => setTimeout(r, SEARCH_MS))
+  if (url.pathname === '/api/shop/search') await new Promise((r) => setTimeout(r, url.searchParams.get('q') === 'slow' ? 2.5 * SEARCH_MS : SEARCH_MS))
   return route.fulfill({ status: answer ? 200 : 503, contentType: 'application/json', body: JSON.stringify(answer ?? { error: 'stubbed' }) })
 })
 const asked = (path) => calls.filter((c) => c === path).length
@@ -82,5 +83,37 @@ check('15 a failed search says so', await shows("Couldn't search"))
 searchFails = false
 await page.getByRole('button', { name: 'Search', exact: true }).click()
 check('16 pressing Search again with the same words asks again', await shows('Found product'))
+
+// Trying to break it.
+await search('slow'); await page.waitForTimeout(100); await search('treats')
+await shows('Found product'); await page.waitForTimeout(2.5 * SEARCH_MS)
+check('17 a slow answer to earlier words does not replace the later search', await page.getByText('Slow product').count() === 0 && await page.getByText('Found product').count() === 1)
+await search('slow'); await page.waitForTimeout(100); await page.getByRole('button', { name: 'Clear' }).click(); await page.waitForTimeout(3 * SEARCH_MS)
+check('18 Clear during a search: the grid stays, and its query is in the panel', await page.getByText('Grid product').count() === 1 && await page.getByText('Slow product').count() === 0
+  && (await page.locator('body').innerText()).includes('grid_query') && await page.getByRole('button', { name: 'Search', exact: true }).count() === 1)
+await search('treats'); await shows('Found product'); await page.goBack()
+check('19 Back from a search shows the grid', await shows('Grid product'))
+await page.goForward()
+check('20 Forward shows the search again', await shows('Found product'))
+await search('against')
+check('21 words that name only products the shopper cannot be offered say so, in a readable message', await shows('none Anna can be offered') && await area.locator('.shop-search-message').count() === 1)
+await search('<img src=x onerror=alert(1)>&q=dog')
+check('22 markup and & in the words are shown as typed', await shows('<img src=x onerror=alert(1)>&q=dog') && await area.locator('img[src="x"]').count() === 0)
+await search('   ')
+check('23 only spaces: no search, the grid', await shows('Grid product') && !new URL(page.url()).searchParams.has('q'))
+await page.setViewportSize({ width: 390, height: 844 })
+await search('treat' + 'x'.repeat(200))
+await shows('Searching for')
+await page.waitForTimeout(100)
+const wide = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+check('24 a phone and a 205-letter word: nothing is wider than the screen while it searches', await wide() <= 0, `${await wide()} px`)
+await page.goto(`${BASE}/shop/?q=treats`); await page.waitForTimeout(300)
+const top = await area.locator('.shop-card-placeholder').first().boundingBox()
+check('25 a phone: the first placeholder is on the first screen', !!top && top.y < 844, `${Math.round(top?.y ?? -1)} px from the top`)
+await page.screenshot({ path: `${SHOTS}/4-phone-searching.png` })
+await page.emulateMedia({ reducedMotion: 'reduce' })
+await page.goto(`${BASE}/shop/?q=slow`); await page.waitForTimeout(300)
+check('26 with reduced motion the placeholders do not move', await area.locator('.shop-card-placeholder').first().evaluate((e) => getComputedStyle(e).animationName) === 'none')
+check('27 the message is announced', await area.getByRole('status').count() === 1)
 await browser.close()
 process.exit(failed ? 1 : 0)
