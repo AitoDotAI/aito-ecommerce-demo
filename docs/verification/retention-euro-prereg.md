@@ -17,6 +17,16 @@ Ticket td-20261123174836579935 (CPO review of aito-shopify #276, 23.11.2026). Th
 
 This file fixes the design before any judged number exists. An exploratory run was made on 2026-10-29 (`action-recovery.md`: one seed, 300 customers, Aito's top action was the generator's best for 81 %). It was not pre-registered, and its "truth" valued each action with Aito's own order-value estimate. This book removes both weaknesses.
 
+## Generator note, 27.12.2026: the refused seeds now generate (Antti's decision 46)
+
+Written before any judged seed was scored. The bars, the seed list, the admission rule, the customers per seed and the engine are unchanged.
+
+- **What happened.** The first judged run (main e56d184, Actions run 51269624660, 23.12.2026) stopped at seed admission: the generator refused 3107, 3108 and 3109 because their recalled Salmon line had fewer than 3 SKUs. Only 3102 and 3106 generated. Nothing was loaded or scored, so no Q1 or Q2 number exists.
+- **What changed.** aito-ecommerce-demo #240 (`eacd70f`) tops up the recalled line with other grain-free dog dry foods, only when it has fewer than 3 SKUs. Its PR records that seeds 42, 3102, 3106 and 3112 were byte-identical before and after, and that 3101, 3107, 3108 and 3109 now generate.
+- **What it means here.** By the rule in section 3, the judged seeds are expected to be **3102, 3106 and 3107**. 3107's recalled line is a topped-up one.
+- **The development set.** Its first candidate, 3101, now generates, so a new `--set dev` run uses 3101 and not 3112. The development figures in sections 5a and 7 are seed 3112's, from before the change.
+- **Amendment 1 (#239), a longer candidate list, is withdrawn:** it is not needed.
+
 ## 1. Questions
 
 - **Q1 (the ranking).** Ranking a customer's candidate actions by Aito's expected euros, exactly as Retention does (`src.retention_actions.ranked_actions_for`), picks an action. Is that pick worth more, by the generator's own truth, than the best single action a shop could apply to everyone?
