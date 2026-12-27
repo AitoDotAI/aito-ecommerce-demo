@@ -196,3 +196,14 @@ clicked or bought: relevant details, discounts, good reviews.
 The Shop's optional beat gains the reason chips, a product's
 alternatives, and Janne's "food" search (only grain-free food). The
 other beats are unchanged.
+
+## Amendment 2026-12-27: singular and plural, and products under an empty search (Antti)
+
+- The Shop's search asks for each word in its singular and its plural:
+  "treat" finds the 91 products named "treats". It adds products and
+  takes none away. The rule is a few English endings in
+  `src/shop_search.py`; "cookies" is not turned into "cookie". Smart
+  Search and the judged comparison keep the words as typed.
+- When a search has nothing to show, "Picked for you" is shown under the
+  message. This replaces "shows no products" in the criteria above: the
+  message still says that nothing was found.

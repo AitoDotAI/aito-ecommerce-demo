@@ -33,12 +33,14 @@ class FakeShopAito:
         self.offers = offers or {}               # {sku: discount_pct} this month
         self.text_scores = text_scores or {}     # {sku: $score} for a name query
         self.recommends: list[dict] = []
+        self.name_queries: list[str] = []        # the words each name query asked for
         self.batches: list[list[dict]] = []
 
     def search(self, table, *, where=None, limit=10, **kwargs):
         if table == "customers":
             return {"hits": [CUSTOMERS[where["customer_id"]]]}
         if table == "products" and "order_by" in kwargs:
+            self.name_queries.append(kwargs["order_by"]["$similarity"]["name"])
             hits = [{"sku": s, "$score": score} for s, score in self.text_scores.items()]
             return {"hits": hits, "total": len(hits)}
         if table == "products":

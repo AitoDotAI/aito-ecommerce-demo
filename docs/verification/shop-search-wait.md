@@ -36,5 +36,10 @@ On main at 358f5f3, 6 of the first 14 checks fail (2, 3, 5, 7, 9, 11). Checks 15
 - On a phone, a very long word in the message made the page 1,212 px wider than the screen. It now breaks.
 
 ## Known limits
-- "treat" still finds nothing where "treats" finds 91 products: the search matches whole words. Changing that waits for a decision.
 - After a failed grid, the browser's Back button doesn't ask for it again; Search and Clear do.
+
+## Addition 2026-12-27: singular and plural, and "Picked for you" under an empty search
+- Branch `feat/shop-search-forms`, the same script and method (stubbed answers, real Chrome). Checks 7, 8 and 21 now expect the grid under
+  the message, without a new request; 8b is new: the panel still shows the search that found nothing. All 28 pass.
+- That "treat" finds what "treats" finds, and that no product is lost or gets another text lift, is checked on real engines (v2.12.0 and
+  v2.13.3) by `scripts/probe_shop_search_once.py`.

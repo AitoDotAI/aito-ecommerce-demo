@@ -8,7 +8,8 @@ hold-out, and its answer is shared by every session with the same words.
 
 - **BM25** (Smart Search's left column): `_search products` by
   `$similarity` over the name, the products holding a query word.
-- **The Shop's search** (`src/shop_search.py`, as shipped): the products the
+- **The Shop's search** (`src/shop_search.py`, as shipped before 2026-12-27,
+  when it began to ask for singular and plural too): the products the
   words name, then the grid's `_recommend` restricted to them with the
   household's declared pets and the month, the household's rule as a
   filter; ranked by `$p` × the text lift. The top 12 get the Shop's
