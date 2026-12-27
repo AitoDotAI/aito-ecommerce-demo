@@ -93,7 +93,9 @@ def search_shop(client: AitoClient, shopper_key: str, month: str, cart_skus: lis
 def with_other_forms(query: str) -> str:
     """The query, then the other form (singular or plural) of each English word in it that it does not hold already.
 
-    A form that no product name holds matches nothing, so a wrong guess costs nothing."""
+    A guess that no product name holds matches nothing. One that is another word adds that word's products ("news" asks for
+    "new", "pants" for "pant"), and some forms are missed ("cookies", "tomatoes", "knives", "series"). Over the 658 names of
+    2026-12-27 only dog/dogs and stick/sticks are both held."""
     words = re.findall(r"(?<!\w)[^\W\d_]{3,}(?!\w)", query)
     held = {w.lower() for w in words}
     added = [f for f in dict.fromkeys(_other_form(w.lower()) for w in words) if f not in held]

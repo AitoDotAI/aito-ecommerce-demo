@@ -80,7 +80,7 @@ await page.goto(`${BASE}/shop/?q=treats`)
 check('14 a link to a search opens it', await shows('Found product') && await shows('A guinea pig household.'))
 searchFails = true
 await search('hay')
-check('15 a failed search says so', await shows("Couldn't search"))
+check('15 a failed search says so, and shows no products as if it had found nothing', await shows("Couldn't search") && await page.getByText('Picked for you', { exact: true }).count() === 0)
 searchFails = false
 await page.getByRole('button', { name: 'Search', exact: true }).click()
 check('16 pressing Search again with the same words asks again', await shows('Found product'))
