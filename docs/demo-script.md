@@ -8,7 +8,7 @@ on the real-data evidence:
 2. **Product what-if**: the decision for one product, before any lever.
 3. **The lever** in a sandbox: 20 % or more off, and the decision pushes
    back to 10–15 %.
-4. **The Shop** as Anna (shopper key `paivi`): her kit path, and the discounted hideout rising.
+4. **The Shop** as Anna (shopper key `paivi`): her kit path, and the discounted hideout rising if the sandbox shows it.
 5. **The agent** reads the same sandbox and sees the offer just set.
 6. **"How well?"** Evidence, ending on the real-data claim.
 
@@ -16,10 +16,9 @@ Each beat lists what to click, what to say, the number on screen and its
 basis, the one caveat, and a recovery line. Every number was read on
 2026-10-27 through the code paths named below, on `master`, which then held data
 release 3a (ADR 0049, 0050). **Release 3b went live on 2026-10-29** (the data was
-regenerated with churn tells and the action table, ADR 0051). Only section 1's
-Supply numbers have been re-read since, from the release 3b snapshot; every other
-number below is release 3a's and must be re-read before a partner demo (Product, the
-Funnel and Pricing tabs, the Shop, the model checks), except the sections that say otherwise. The
+regenerated with churn tells and the action table, ADR 0051). The numbers of sections 1, 2, 2b, 3 and 4,
+section 5's quote and Patterns were re-read on `master` on 2026-12-28; `tests/test_claims_live.py` checks most of them. The model checks and
+the optional numbers that name an older release have not been re-read. The
 sandbox template is loaded from release 2's files until it is reloaded, so a
 sandbox run may differ from these (see "Open before a partner demo" at the end).
 Numbers that need a sandbox are marked **(Sunday)** and carry no figure until
@@ -118,11 +117,11 @@ Trixie Hideout). Until a lever writes May, the view shows April.
 
 | On screen | Number | Basis |
 |---|---|---|
-| The decision | "Put it on offer at 10–15 % off": bought when shown 12.9 % → 20.4 % (×1.58) | `_predict purchased` on `impressions` per discount band (`src/discount_what_if.py`); margin per showing (`src/product_decision.py`) |
-| Margin per 100 showings | €129.80 → €147.94 (+14 %); break-even ×1.38 | list price €22.28, cost €12.25, one unit per purchase |
-| Why | 14.0 % (all impressions) × 1.32 (10–15 % off, shop-wide) × 1.11 (this product's own) × 1.00 (Aito's normalising constant) = 20.4 % | the band's `$why`; at 10–15 % it was shown 8 times (0 bought), at 20 %+ 7 times (4 bought) |
+| The decision | "Put it on offer at 10–15 % off": bought when shown 16.9 % → 25.8 % (×1.53) | `_predict purchased` on `impressions` per discount band (`src/discount_what_if.py`); margin per showing (`src/product_decision.py`) |
+| Margin per 100 showings | €169.07 → €186.78 (+10 %); break-even ×1.38 | list price €22.28, cost €12.25, one unit per purchase |
+| Why | 13.9 % (all impressions) × 1.31 (10–15 % off, shop-wide) × 1.42 (this product's own) × 1.00 (Aito's normalising constant) = 25.8 % | the band's `$why`; at 10–15 % it was shown 7 times (0 bought), at 20 %+ 8 times (5 bought) |
 
-**Presenter note, the Why row:** 0 of 8 is the observed count at 10–15 %; 20.4 % is the model's shop-wide lift.
+**Presenter note, the Why row:** 0 of 7 is the observed count at 10–15 %; 25.8 % is the model's shop-wide lift.
 
 ## 2b. Pricing and the funnel (about 1 minute)
 
@@ -134,10 +133,10 @@ one, two or three units, so the blocks are tallest first. The money is just the 
 
 | On screen | Number | Basis |
 |---|---|---|
-| Funnel today | 9.6 showings → 5.7 clicks → 4.0 purchases (3.2 × 1 unit, 0.6 × 2, 0.1 × 3) + 2.1 units re-ordered without a showing = 6.9 units; profit €6.44 | showings: `_estimate showings_index`; clicks and purchases: `_predict clicked`, and `purchased` given `clicked` (`src/product_funnel.py`) |
-| At a list price of €1.75 | clicks 5.7 → 6.1, purchases 4.0 → 4.7, units 6.9 → 7.8, profit €6.44 → €6.32 | more shoppers, a thinner margin: the profit falls |
-| Pricing tab | units 6.4 → 8.7 (+35 %); most profit among the prices it has data for: €1.59 list, €7.62 a month | `_estimate units_index` per price (`src/product_pricing.py`) |
-| Cross-check | units by price 8.7, within 25 % of the funnel's 7.8 | the two routes are independent |
+| Funnel today | 10.7 showings → 6.1 clicks → 5.0 purchases (4.0 × 1 unit, 0.8 × 2, 0.3 × 3) + 2.4 units re-ordered without a showing = 8.7 units; profit €8.12 | showings: `_estimate showings_index`; clicks and purchases: `_predict clicked`, and `purchased` given `clicked` (`src/product_funnel.py`) |
+| At a list price of €1.75 | clicks 6.1 → 7.0, purchases 5.0 → 6.0, units 8.7 → 9.9, profit €8.12 → €8.06 | more shoppers, a thinner margin: the profit stays about the same |
+| Pricing tab | units 9.3 → 12.1 (+30 %), profit €8.63 → €9.76; most profit among the prices it has data for: €1.59 list, €10.28 a month | `_estimate units_index` per price (`src/product_pricing.py`) |
+| Cross-check | units by price 12.1, within 25 % of the funnel's 9.9 | the two routes are independent. They agree on more units, not on the profit: the funnel has it level, the Pricing tab up. Say so if asked |
 
 **Caveats to say out loud:** typing a price beyond what the product has sold at (€1.41–€1.90 paid) shows "no data
 here", not a number. Advertising spend is our assumption (none, search €60, banner €180 a month), so a banner on a
@@ -158,13 +157,13 @@ reads it back from the database before it shows anything."
 
 | On screen | Number | Basis |
 |---|---|---|
-| Read back | "May 2026, 20 % or more off, €17.27, 4 stars" **(Sunday)** | `src/product_levers.py`: April's list price €22.28 at the band's typical 22.5 %; April's stars are 4 (1 review) |
-| The what-if's 20 %+ row | 22.3 % bought when shown, ×1.72 vs. no discount, band's lift 1.44 | the same `_predict`; shown 7 times at 20 %+ (4 bought) |
-| The decision, May | "Change its offer to 10–15 % off": margin per 100 showings €111.97 (20 %+) → €147.94 (10–15 %) | the same band table with May's band as the current one; a sandbox run confirms it **(Sunday)** |
+| Read back | "May 2026, 20 % or more off, €17.27, 3 stars" **(Sunday)** | `src/product_levers.py`: April's list price €22.28 at the band's typical 22.5 %; April's stars are 3 (3 reviews) |
+| The what-if's 20 %+ row | 28.9 % bought when shown, ×1.71 vs. no discount, band's lift 1.49 | the same `_predict`; shown 8 times at 20 %+ (5 bought) |
+| The decision, May | "Change its offer to 10–15 % off": margin per 100 showings €144.85 (20 %+) → €186.78 (10–15 %) | the same band table with May's band as the current one; a sandbox run confirms it **(Sunday)** |
 | Price model, May **(Sunday)** | units and profit at €17.27 and €19.50: read in the sandbox | `_estimate units_sold`, regression (`src/price_what_if.py`) |
 
 **Say:** "The decision pushes back. At 20 % off it sells about as well as
-at 10–15 % (22.3 % against 20.4 %), so the extra discount is margin given away. The owner gets the
+at 10–15 % (28.9 % against 25.8 %), so the extra discount is margin given away. The owner gets the
 estimate and the reason, and still decides."
 
 **Click:** press **10–15 % off**: the owner takes the advice. The read-back
@@ -191,7 +190,7 @@ far. A shop sees what a visit is for, so it shows one view per intent."
 
 | On screen | Number | Basis |
 |---|---|---|
-| Next for their kit | PetNord Hideout 22 %, PetNord Exercise Wheel 18.4 %, Trixie Hideout, medium 18 %, Trixie Hideout, small 12.7 % | `_predict product_sku` on `order_lines` where `owned_before` holds a small-animal cage and water bottle (`src/shop_suggestions.py`); read on master for April; May's list in the sandbox **(Sunday)** |
+| Next for their kit | PetNord Hideout 17.9 %, PetNord Exercise Wheel 15.4 %, Trixie Hideout, medium 13.8 %, Trixie Hideout, small 13.3 % | `_predict product_sku` on `order_lines` where `owned_before` holds a small-animal cage and water bottle (`src/shop_suggestions.py`); read on master for April; May's list in the sandbox **(Sunday)** |
 | Buy again | PetNord Guinea Pig Mix Food 15kg, 67 % | `_predict skus.$feature` over her own orders before the month |
 
 **Say, on the kit:** "Shoppers who owned a cage and a bottle bought a
@@ -208,15 +207,15 @@ shows it once, as the SKU Aito ranked highest; scores are never added
 
 | On screen | Number | Basis |
 |---|---|---|
-| Before the lever | Trixie Hideout, small is already the 2nd card, "56 % buy it when shown" (April; May's rank **(Sunday)**). The rise after the lever is from 2nd, not from 10th: find the rank in the sandbox before telling it as a story | the Shop's measured `_recommend`, top 40, read on master |
-| After **(Sunday)** | Trixie Hideout, small rises, with "Score … ↑ … since the offer" and the chip "On offer ×…, learned across the shop" | `src/shop_rescore.py`: Aito's probability × the offer band's factor; the rank change counts cards, as the page shows them |
+| Before the lever | Trixie Hideout, small is not among the 12 cards of "Picked for you" (April; May's rank **(Sunday)**). It is in "Next for their kit". Whether the lever brings it onto the page is not known: find it in the sandbox first, and leave this beat out if it doesn't show | the Shop's measured `_recommend`, read on master with the page's own defaults |
+| After **(Sunday)** | Trixie Hideout, small rises, if the sandbox shows it, with "Score … ↑ … since the offer" and the chip "On offer ×…, learned across the shop" | `src/shop_rescore.py`: Aito's probability × the offer band's factor; the rank change counts cards, as the page shows them |
 | The card's explanation | "Aito's purchase probability … × offer band lift (shop-wide) × star band lift (shop-wide) = score …" | offer factor = lift(band) / lift(none), each from `$why` of `_predict purchased` (`src/shop_state_lifts.py`) |
 
 **Point at the Aito panel** (open it with the tab on the right edge):
 "The query holds only what a shop knows: the pets she told us, the month
 and her cart."
 
-**Say:** "The hideout rises, and the card says why: the
+**Say, only if it rose in the sandbox:** "The hideout rises, and the card says why: the
 explanation multiplies out to the number shown. The probability is Aito's,
 and so is the offer's lift. Multiplying them is this app's choice, and the panel
 says so."
@@ -231,11 +230,11 @@ re-scored Shop exists only in the sandbox.
 
 | On screen | Number | Basis |
 |---|---|---|
-| Read back **(Sunday)** | the star band before and after, with the review count and average | April: Trixie Hideout, small is in the 4-star band with 1 review; `rating_band` uses the generator's rule (`data/shoppers.py`) |
+| Read back **(Sunday)** | the star band before and after, with the review count and average | April: Trixie Hideout, small is in the 3-star band with 3 reviews; `rating_band` uses the generator's rule (`data/shoppers.py`) |
 | Shop card **(Sunday)** | a chip "… stars ×…, learned across the shop" and the new score | lift(new stars) / lift(April's stars), from `$why` (`src/shop_state_lifts.py`) |
 
 **The honest case, to pick on Sunday:** release 3b's products carry few
-reviews (the Trixie Hideout, small has 1), so one review often moves the band. The
+reviews (the Trixie Hideout, small has 3), so one review often moves the band. The
 "no change" example (a 5-star review on a product with many 1–2 star ones,
 read back as "No change in its star band") needs a product with many
 reviews; find one in the sandbox and write it here. **Say:** "One good
@@ -248,7 +247,7 @@ If the Shop doesn't move, check that the URL still has `?db=` and
 
 **Without a sandbox:** the public Shop, `/shop/?shopper=paivi`, is April
 2026 and shows the same kit path and Buy again. Its "Picked for you" leads
-with Trixie Hideout, medium, "58 % buy it when shown", ★ 5, no offer
+with PetNord Exercise Wheel, "63 % buy it when shown", ★ 5, 12.5 % off
 (`_recommend impressions` with her pets read from her orders, the month and the cart,
 `src/shop_ranking.py`). Press the **?** on a card for the `$why` chain behind its
 percentage. Her Buy again rests on a single earlier order, so 67 % comes from
@@ -273,7 +272,7 @@ propose."
 | Expected | Basis |
 |---|---|
 | It finds the Trixie Hideout's May row: 20 % or more off, €17.27 **(Sunday)** | `search product_states where {month: 2026-05}` |
-| It quotes 12.9 % at no discount and 22.3 % at 20 %+, calls the lift shop-wide, and calls the 7 showings at 20 %+ thin (as April reads on master; the sandbox's May may differ) **(Sunday)** | the same `_predict purchased` per band the Product view sends |
+| It quotes 16.9 % at no discount and 28.9 % at 20 %+, calls the lift shop-wide, and calls the 8 showings at 20 %+ thin (as April reads on master; the sandbox's May may differ) **(Sunday)** | the same `_predict purchased` per band the Product view sends |
 
 **Caveat:** the agent's judgement varies from run to run on the same data.
 It proposes, and a person decides. Its brief tells it to quote only
@@ -381,11 +380,11 @@ held out, 56,005 impressions). That was measured on release 2 data and has not b
 - **Patterns** stays out of the path; use it only if asked about baskets.
 
 - **Patterns** (`/patterns/?anchor=dog_dryfood`): dog dry food and dental
-  treats are in the same basket 3.17× more often than chance (interval
-  2.75–3.66). 64 % of dog dry-food orders have dental treats, and 96 %
-  the other way round (2,044 of 10,594 orders hold both). Source: `/api/shop-analytics/baskets`.
+  treats are in the same basket 3.28× more often than chance (interval
+  2.83–3.79). 63 % of dog dry-food orders have dental treats, and 96 %
+  the other way round (1,951 of 10,539 orders hold both). Source: `/api/shop-analytics/baskets`.
 - **What goes with a purchase** (Patterns): products on offer are 1.41×
-  over-represented in purchases ([1.29, 1.53], 2,518 of 6,069 rows). Say "on
+  over-represented in purchases ([1.29, 1.54], 2,454 of 5,958 rows). Say "on
   generated data with a planted offer effect". Don't set it beside the
   planted ×2.5: one is a share ratio, the other an odds ratio.
 - **Shop search:** switch to Janne and search "food": only grain-free
