@@ -45,3 +45,6 @@ data/backtest/
 
 # A personalised-search run in progress (ADR 0037): resumable, never committed.
 data/evidence/*.partial.jsonl
+
+# Ignore editor backup files
+*~
