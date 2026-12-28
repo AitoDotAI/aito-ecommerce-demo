@@ -68,3 +68,14 @@ def test_a_view_name_that_does_not_exist_is_refused(monkeypatch):
 
     with pytest.raises(ValueError, match="no such view.*nope"):
         precompute.precompute_all(FakeReleaseEnv(), verbose=False, files_only=True, only=("nope",))
+
+
+@pytest.mark.parametrize("files_only", [True, False])
+def test_it_says_what_must_follow_so_the_stored_agent_runs_do_not_go_stale(monkeypatch, capsys, files_only):
+    monkeypatch.setattr(precompute, "PRECOMPUTED_ENDPOINTS", _views([]))
+
+    precompute.precompute_all(FakeReleaseEnv(), files_only=files_only)
+
+    said = capsys.readouterr().out
+    assert "./do agent-runs" in said and "./do customer-profiles" in said
+    assert ("restart" in said) is not files_only  # only new rows in Aito reach a demo that is already live

@@ -114,3 +114,6 @@ def precompute_all(client: AitoClient, *, verbose: bool = True, write_as_env: st
 
     if verbose:
         print("Precompute done.")
+        print("Next: the stored agent runs and customer profiles follow these views. Run ./do agent-runs and ./do customer-profiles, and commit them together.")
+        if not files_only:
+            print("Then deploy that commit soon: the live demo reads the new views at its next restart, planned or not, and an older image then shows its agent runs as stale.")
