@@ -86,7 +86,8 @@ config = load_config()
 # database's master (the template) only creates and deletes branches, and
 # data is written only in a `tmp-` branch (src/sandbox_envs.py).
 sandbox_setting = load_sandbox_setting(config)
-petnord_writes = WRITES_NONE if sandbox_setting.config else WRITES_ANY
+# A public demo (PUBLIC_DEMO=1) sends reads only too, whatever its key allows.
+petnord_writes = WRITES_NONE if sandbox_setting.config or config.public_demo else WRITES_ANY
 aito = AitoClient(config, writes=petnord_writes)
 sandbox_template = AitoClient(sandbox_setting.config, writes=WRITES_ENVS) if sandbox_setting.config else None
 sandbox_branches = SandboxBranches(sandbox_template, on_resume=warm_resumed) if sandbox_template else None
