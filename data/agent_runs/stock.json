@@ -2,7 +2,7 @@
  "id": "stock",
  "routine": "stock",
  "title": "Stock-aware morning check",
- "release": "experiments-data",
+ "release": "clean-20261228",
  "as_of_month": "2026-05",
  "simulated": true,
  "source": "data/precomputed/v2-master/supply.json (the snapshot Supply serves)",

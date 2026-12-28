@@ -2,8 +2,8 @@
  "id": "winback",
  "routine": "winback",
  "title": "Weekly win-back run",
- "release": "experiments-data",
- "snapshot_digest": "a68f085842ec6ac8",
+ "release": "clean-20261228",
+ "snapshot_digest": "ca723f36c3117713",
  "as_of_month": "2026-04",
  "simulated": true,
  "source": "data/precomputed/v2-master/retention.json (the snapshot Retention serves)",
@@ -1028,6 +1028,71 @@
    ]
   },
   {
+   "customer_id": "CUST-01074",
+   "name": "Sanna Kinnunen",
+   "risk": "likely",
+   "spend_12m_eur": 287.95,
+   "tells": [],
+   "context": {
+    "recency_bucket": "0-90d",
+    "spend_band": "high",
+    "offer_buyer": "rarely",
+    "open_issue": "none",
+    "email_history": "responded",
+    "tracking_consent": "yes"
+   },
+   "order_value_eur": 120.12,
+   "best": {
+    "action": "none",
+    "label": "No action",
+    "purchase_p": 0.281,
+    "purchase_lift_p": 0.0,
+    "net_vs_none_eur": 0.0,
+    "cost_eur": 0.0
+   },
+   "none_purchase_p": 0.281,
+   "rows": 11,
+   "rows_no_action": 11,
+   "alternatives": [
+    {
+     "label": "Apology and €5 credit",
+     "purchase_p": 0.292,
+     "purchase_lift_p": 0.011,
+     "net_vs_none_eur": -0.59
+    },
+    {
+     "label": "€10 voucher",
+     "purchase_p": 0.298,
+     "purchase_lift_p": 0.017,
+     "net_vs_none_eur": -0.9
+    },
+    {
+     "label": "Personalised ad",
+     "purchase_p": 0.248,
+     "purchase_lift_p": -0.033,
+     "net_vs_none_eur": -5.2
+    },
+    {
+     "label": "Email",
+     "purchase_p": 0.23,
+     "purchase_lift_p": -0.05,
+     "net_vs_none_eur": -6.56
+    },
+    {
+     "label": "€5 voucher",
+     "purchase_p": 0.184,
+     "purchase_lift_p": -0.097,
+     "net_vs_none_eur": -12.57
+    },
+    {
+     "label": "10 % discount",
+     "purchase_p": 0.131,
+     "purchase_lift_p": -0.15,
+     "net_vs_none_eur": -19.59
+    }
+   ]
+  },
+  {
    "customer_id": "CUST-02615",
    "name": "Jouko Koivisto",
    "risk": "likely",
@@ -1209,73 +1274,6 @@
      "purchase_p": 0.164,
      "purchase_lift_p": -0.011,
      "net_vs_none_eur": -3.34
-    }
-   ]
-  },
-  {
-   "customer_id": "CUST-00189",
-   "name": "Kalle Rantanen",
-   "risk": "likely",
-   "spend_12m_eur": 269.0,
-   "tells": [
-    "Had a late or damaged delivery"
-   ],
-   "context": {
-    "recency_bucket": "0-90d",
-    "spend_band": "high",
-    "offer_buyer": "sometimes",
-    "open_issue": "none",
-    "email_history": "ignored",
-    "tracking_consent": "yes"
-   },
-   "order_value_eur": 120.12,
-   "best": {
-    "action": "ad",
-    "label": "Personalised ad",
-    "purchase_p": 0.437,
-    "purchase_lift_p": 0.211,
-    "net_vs_none_eur": 24.17,
-    "cost_eur": 1.2
-   },
-   "none_purchase_p": 0.226,
-   "rows": 14,
-   "rows_no_action": 17,
-   "alternatives": [
-    {
-     "label": "€10 voucher",
-     "purchase_p": 0.287,
-     "purchase_lift_p": 0.061,
-     "net_vs_none_eur": 4.43
-    },
-    {
-     "label": "Email",
-     "purchase_p": 0.262,
-     "purchase_lift_p": 0.036,
-     "net_vs_none_eur": 3.8
-    },
-    {
-     "label": "10 % discount",
-     "purchase_p": 0.253,
-     "purchase_lift_p": 0.027,
-     "net_vs_none_eur": 0.2
-    },
-    {
-     "label": "No action",
-     "purchase_p": 0.226,
-     "purchase_lift_p": 0.0,
-     "net_vs_none_eur": 0.0
-    },
-    {
-     "label": "Apology and €5 credit",
-     "purchase_p": 0.206,
-     "purchase_lift_p": -0.02,
-     "net_vs_none_eur": -3.92
-    },
-    {
-     "label": "€5 voucher",
-     "purchase_p": 0.176,
-     "purchase_lift_p": -0.05,
-     "net_vs_none_eur": -6.92
     }
    ]
   }
