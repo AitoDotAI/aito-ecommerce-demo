@@ -4,20 +4,21 @@
     "learned_until": "2026-01",
     "decision": {
       "customers": 20,
-      "spend_12m_eur": 6498.27,
+      "spend_12m_eur": 6517.22,
       "offers": 20,
-      "offers_expected_return_eur": 160.89,
+      "offers_expected_return_eur": 198.2,
       "email_cost_eur": 0.5,
       "best_actions": {
         "€10 voucher": 6,
         "Apology and €5 credit": 3,
-        "Personalised ad": 11
+        "Personalised ad": 10,
+        "No action": 1
       },
-      "best_actions_net_eur": 284.2
+      "best_actions_net_eur": 260.03
     },
     "counts": {
       "active": 2034,
-      "likely_to_leave": 54,
+      "likely_to_leave": 55,
       "churned": 965
     },
     "at_risk": [
@@ -1135,13 +1136,13 @@
           "final_p": 0.5149
         },
         "offer": {
-          "sku": "SKU-PT-0535",
-          "name": "PetNord Guinea Pig Mix Food 15kg",
+          "sku": "SKU-PT-0530",
+          "name": "PetNord Rabbit Pellets Food 12kg",
           "category": "small_animal/dry-food",
-          "price_eur": 105.37,
+          "price_eur": 86.12,
           "response_p": 0.148,
-          "order_value_eur": 33.07,
-          "expected_return_eur": 4.39
+          "order_value_eur": 31.48,
+          "expected_return_eur": 4.16
         },
         "actions": {
           "context": {
@@ -1649,13 +1650,13 @@
           "final_p": 0.6969
         },
         "offer": {
-          "sku": "SKU-PT-0535",
-          "name": "PetNord Guinea Pig Mix Food 15kg",
+          "sku": "SKU-PT-0530",
+          "name": "PetNord Rabbit Pellets Food 12kg",
           "category": "small_animal/dry-food",
-          "price_eur": 105.37,
+          "price_eur": 86.12,
           "response_p": 0.148,
-          "order_value_eur": 33.07,
-          "expected_return_eur": 4.39
+          "order_value_eur": 31.48,
+          "expected_return_eur": 4.16
         },
         "actions": {
           "context": {
@@ -2114,6 +2115,173 @@
         "tells": []
       },
       {
+        "customer_id": "CUST-01074",
+        "name": "Sanna Kinnunen",
+        "pets": "aquarium",
+        "pets_declared": true,
+        "dog_size": null,
+        "region": "espoo",
+        "tenure_months": 16,
+        "last_order_month": "2026-04",
+        "latest_rating": 5,
+        "risk": "likely",
+        "risk_p": 0.5289,
+        "spend_12m_eur": 287.95,
+        "why_explanation": {
+          "base_p": 0.1367,
+          "predicted_value": "true",
+          "lifts": [
+            {
+              "lift": 3.339,
+              "propositions": [
+                {
+                  "field": "visits",
+                  "value": "4"
+                }
+              ],
+              "highlight": {
+                "field": "visits",
+                "marked_text": "«4»"
+              }
+            },
+            {
+              "lift": 1.223,
+              "propositions": [
+                {
+                  "field": "spent_eur",
+                  "value": "24.5"
+                },
+                {
+                  "field": "pets",
+                  "value": "aquarium"
+                }
+              ],
+              "highlight": {
+                "field": "spent_eur",
+                "marked_text": "«24.5»"
+              },
+              "joint_lift": 1.223,
+              "members": [
+                {
+                  "lift": 1.0,
+                  "propositions": [
+                    {
+                      "field": "pets",
+                      "value": "aquarium"
+                    }
+                  ],
+                  "highlight": {
+                    "field": "pets",
+                    "marked_text": "«aquarium»"
+                  }
+                },
+                {
+                  "lift": 1.0,
+                  "propositions": [
+                    {
+                      "field": "spent_eur",
+                      "value": "24.5"
+                    }
+                  ],
+                  "highlight": {
+                    "field": "spent_eur",
+                    "marked_text": "«24.5»"
+                  }
+                }
+              ]
+            }
+          ],
+          "final_p": 0.5289
+        },
+        "offer": {
+          "sku": "SKU-PT-0609",
+          "name": "JBL Filter Pads, single",
+          "category": "aquarium/aquarium",
+          "price_eur": 26.57,
+          "response_p": 0.568,
+          "order_value_eur": 75.52,
+          "expected_return_eur": 42.43
+        },
+        "actions": {
+          "context": {
+            "recency_bucket": "0-90d",
+            "spend_band": "high",
+            "offer_buyer": "rarely",
+            "open_issue": "none",
+            "email_history": "responded",
+            "tracking_consent": "yes"
+          },
+          "order_value_eur": 120.12,
+          "options": [
+            {
+              "action": "none",
+              "label": "No action",
+              "visit_p": 0.723,
+              "purchase_p": 0.281,
+              "purchase_lift_p": 0.0,
+              "net_vs_none_eur": 0.0,
+              "cost_eur": 0.0
+            },
+            {
+              "action": "apology",
+              "label": "Apology and €5 credit",
+              "visit_p": 0.734,
+              "purchase_p": 0.292,
+              "purchase_lift_p": 0.011,
+              "net_vs_none_eur": -0.59,
+              "cost_eur": 1.96
+            },
+            {
+              "action": "voucher",
+              "label": "€10 voucher",
+              "visit_p": 0.737,
+              "purchase_p": 0.298,
+              "purchase_lift_p": 0.017,
+              "net_vs_none_eur": -0.9,
+              "cost_eur": 2.98
+            },
+            {
+              "action": "ad",
+              "label": "Personalised ad",
+              "visit_p": 0.752,
+              "purchase_p": 0.248,
+              "purchase_lift_p": -0.033,
+              "net_vs_none_eur": -5.2,
+              "cost_eur": 1.2
+            },
+            {
+              "action": "email",
+              "label": "Email",
+              "visit_p": 0.836,
+              "purchase_p": 0.23,
+              "purchase_lift_p": -0.05,
+              "net_vs_none_eur": -6.56,
+              "cost_eur": 0.5
+            },
+            {
+              "action": "voucher",
+              "label": "€5 voucher",
+              "visit_p": 0.662,
+              "purchase_p": 0.184,
+              "purchase_lift_p": -0.097,
+              "net_vs_none_eur": -12.57,
+              "cost_eur": 0.92
+            },
+            {
+              "action": "discount",
+              "label": "10 % discount",
+              "visit_p": 0.565,
+              "purchase_p": 0.131,
+              "purchase_lift_p": -0.15,
+              "net_vs_none_eur": -19.59,
+              "cost_eur": 1.57
+            }
+          ],
+          "best": "No action"
+        },
+        "tells": []
+      },
+      {
         "customer_id": "CUST-02615",
         "name": "Jouko Koivisto",
         "pets": "aquarium",
@@ -2550,181 +2718,6 @@
           "best": "€10 voucher"
         },
         "tells": []
-      },
-      {
-        "customer_id": "CUST-00189",
-        "name": "Kalle Rantanen",
-        "pets": "aquarium",
-        "pets_declared": true,
-        "dog_size": null,
-        "region": "turku",
-        "tenure_months": 19,
-        "last_order_month": "2026-04",
-        "latest_rating": 5,
-        "risk": "likely",
-        "risk_p": 0.5103,
-        "spend_12m_eur": 269.0,
-        "why_explanation": {
-          "base_p": 0.1367,
-          "predicted_value": "true",
-          "lifts": [
-            {
-              "lift": 3.339,
-              "propositions": [
-                {
-                  "field": "visits",
-                  "value": "4"
-                }
-              ],
-              "highlight": {
-                "field": "visits",
-                "marked_text": "«4»"
-              }
-            },
-            {
-              "lift": 1.324,
-              "propositions": [
-                {
-                  "field": "tenure_months_at_month",
-                  "value": "19"
-                }
-              ],
-              "highlight": {
-                "field": "tenure_months_at_month",
-                "marked_text": "«19»"
-              }
-            },
-            {
-              "lift": 1.213,
-              "propositions": [
-                {
-                  "field": "pets",
-                  "value": "aquarium"
-                }
-              ],
-              "highlight": {
-                "field": "pets",
-                "marked_text": "«aquarium»"
-              }
-            },
-            {
-              "lift": 0.831,
-              "propositions": [
-                {
-                  "field": "region",
-                  "value": "turku"
-                }
-              ],
-              "highlight": {
-                "field": "region",
-                "marked_text": "‹turku›"
-              }
-            },
-            {
-              "lift": 0.868,
-              "propositions": [
-                {
-                  "field": "latest_rating",
-                  "value": "5"
-                }
-              ],
-              "highlight": {
-                "field": "latest_rating",
-                "marked_text": "‹5›"
-              }
-            }
-          ],
-          "final_p": 0.5103
-        },
-        "offer": {
-          "sku": "SKU-PT-0609",
-          "name": "JBL Filter Pads, single",
-          "category": "aquarium/aquarium",
-          "price_eur": 26.57,
-          "response_p": 0.258,
-          "order_value_eur": 20.02,
-          "expected_return_eur": 4.66
-        },
-        "actions": {
-          "context": {
-            "recency_bucket": "0-90d",
-            "spend_band": "high",
-            "offer_buyer": "sometimes",
-            "open_issue": "none",
-            "email_history": "ignored",
-            "tracking_consent": "yes"
-          },
-          "order_value_eur": 120.12,
-          "options": [
-            {
-              "action": "ad",
-              "label": "Personalised ad",
-              "visit_p": 0.865,
-              "purchase_p": 0.437,
-              "purchase_lift_p": 0.211,
-              "net_vs_none_eur": 24.17,
-              "cost_eur": 1.2
-            },
-            {
-              "action": "voucher",
-              "label": "€10 voucher",
-              "visit_p": 0.648,
-              "purchase_p": 0.287,
-              "purchase_lift_p": 0.061,
-              "net_vs_none_eur": 4.43,
-              "cost_eur": 2.87
-            },
-            {
-              "action": "email",
-              "label": "Email",
-              "visit_p": 0.629,
-              "purchase_p": 0.262,
-              "purchase_lift_p": 0.036,
-              "net_vs_none_eur": 3.8,
-              "cost_eur": 0.5
-            },
-            {
-              "action": "discount",
-              "label": "10 % discount",
-              "visit_p": 0.617,
-              "purchase_p": 0.253,
-              "purchase_lift_p": 0.027,
-              "net_vs_none_eur": 0.2,
-              "cost_eur": 3.04
-            },
-            {
-              "action": "none",
-              "label": "No action",
-              "visit_p": 0.663,
-              "purchase_p": 0.226,
-              "purchase_lift_p": 0.0,
-              "net_vs_none_eur": 0.0,
-              "cost_eur": 0.0
-            },
-            {
-              "action": "apology",
-              "label": "Apology and €5 credit",
-              "visit_p": 0.663,
-              "purchase_p": 0.206,
-              "purchase_lift_p": -0.02,
-              "net_vs_none_eur": -3.92,
-              "cost_eur": 1.53
-            },
-            {
-              "action": "voucher",
-              "label": "€5 voucher",
-              "visit_p": 0.567,
-              "purchase_p": 0.176,
-              "purchase_lift_p": -0.05,
-              "net_vs_none_eur": -6.92,
-              "cost_eur": 0.88
-            }
-          ],
-          "best": "Personalised ad"
-        },
-        "tells": [
-          "Had a late or damaged delivery"
-        ]
       }
     ],
     "drivers": [
@@ -2776,7 +2769,7 @@
         "churn_rate": 0.174,
         "churn_rate_without": 0.14,
         "lift": 1.25,
-        "at_risk_listed": 8
+        "at_risk_listed": 7
       },
       {
         "tell": "late_delivery",
@@ -2786,7 +2779,7 @@
         "churn_rate": 0.183,
         "churn_rate_without": 0.149,
         "lift": 1.23,
-        "at_risk_listed": 2
+        "at_risk_listed": 1
       },
       {
         "tell": "detractor",
@@ -2887,132 +2880,132 @@
         ]
       }
     },
-    "last_response_ms": 27211
+    "last_response_ms": 12320
   },
   "timings": [
     [
       "_search",
-      62.52
+      93.06
     ],
     [
       "_search",
-      181.52
+      110.58
     ],
     [
       "_search",
-      207.03
+      95.43
     ],
     [
       "_search",
-      9.72
+      10.76
     ],
     [
       "_batch",
-      242.68
+      45.43
     ],
     [
       "_search",
-      32.29
+      4.31
     ],
     [
       "_search",
-      2.88
+      5.39
     ],
     [
       "_search",
-      31.54
+      32.64
     ],
     [
       "_batch",
-      196.41
+      400.29
     ],
     [
       "_search",
-      1.01
+      3.3
     ],
     [
       "_batch",
-      107.47
+      45.32
     ],
     [
       "_search",
-      96.17
+      117.54
     ],
     [
       "_search",
-      121.92
+      124.19
     ],
     [
       "_search",
-      16.4
+      18.83
     ],
     [
       "_search",
-      26.87
+      53.02
     ],
     [
       "_search",
-      9.12
+      20.1
     ],
     [
       "_search",
-      8.27
+      16.05
     ],
     [
       "_search",
-      15.25
+      23.86
     ],
     [
       "_search",
-      108.36
+      107.69
     ],
     [
       "_search",
-      157.14
+      91.93
     ],
     [
       "_search",
-      206.79
+      96.44
     ],
     [
       "_search",
-      256.17
+      106.19
     ],
     [
       "_search",
-      322.08
+      122.0
     ],
     [
       "_search",
-      134.6
+      42.78
     ],
     [
       "_search",
-      1.56
+      3.25
     ],
     [
       "_batch",
-      1244.91
+      494.68
     ],
     [
       "_batch",
-      1048.41
+      369.13
     ],
     [
       "_batch",
-      611.57
+      217.4
     ],
     [
       "_search",
-      0.47
+      1.47
     ],
     [
       "_search",
-      0.58
+      2.36
     ],
     [
       "_search",
-      0.44
+      1.9
     ]
   ]
 }
