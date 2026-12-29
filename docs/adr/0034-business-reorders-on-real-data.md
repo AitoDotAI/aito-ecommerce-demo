@@ -57,7 +57,7 @@ the pet shop.
    is the sum of those prices at one unit each, and is labelled so.
 3. **What they ordered next:** the draft's codes they actually bought after
    the cutoff are marked. The first suggestion's hit is the benchmark's
-   measure.
+   measure, over products only.
 4. **The claim,** worded as cleared (below), with the citation.
 5. **Bought together:** pick a product, see what is bought with it.
 
@@ -77,7 +77,9 @@ Money is shown in £, as the data are; nothing is converted.
   their next order, each line with its rank, reason, description and £ price.
 - When the buyer later ordered a drafted code, the page marks it. The first
   suggestion's mark matches the benchmark's hit@1 for that buyer
-  (`benchmarks/ecommerce-reco/retail2/analysis.json`, aito-core 625867faca).
+  (`benchmarks/ecommerce-reco/retail2/analysis.json`, aito-core 625867faca),
+  except where the benchmark's first suggestion, or its hit, was a line that
+  isn't a product: the page leaves those out (amended 29.12.2026).
 - The claim is worded exactly as cleared (below). The page cites UCI.
 - `./do aito-check` on env `uci` reproduces the benchmark: Aito's hit@1 over
   the benchmark's buyers with 1–2 earlier orders is exactly 197 of 636
