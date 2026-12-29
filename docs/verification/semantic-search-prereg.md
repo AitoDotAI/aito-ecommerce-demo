@@ -1,7 +1,7 @@
 # Semantic and hybrid product search: pre-registration (ADR 0026 step 2, td-20260928211130690878)
 
 **Fixed:** 2026-10-30, before any vector arm was built or scored.
-**Status:** proposed; nothing below runs until the gates at the end are cleared.
+**Status:** frozen since 2026-10-30, changed only by the dated amendments at the end; nothing below runs until the gates are cleared.
 **Question:** does adding meaning (embeddings) to today's search find products that today's search does not, without losing what it finds?
 
 A change after a result is seen is an amendment at the end of this file, dated, with its reason. A bar is never moved.
@@ -95,13 +95,20 @@ No arm has been run and no query scored, so these tighten the plan and move no b
 
 ### 2026-12-29, before any run: the engine, and what the vector arms are compared with
 
-No arm has been built or run and no query scored. The arms' formulas, the queries and every bar's number stay as they are. Point 2 only makes P1 to P3 harder to pass.
+No arm has been built or run and no query scored. The queries, the arms' formulas and the bars' numbers stay. **What the bars are measured against changes, and that can make them easier or harder than the original plan:** a newer engine may answer today's search differently, in a direction nobody knows. On the new engine, asking P1 to P3 against two baselines is stricter than against tables alone. It isn't a claim that the plan as a whole got stricter.
 
-1. **The engine is a released public image, not the v2.11.9 JAR.** The JAR is two months old and nobody would ship on it. The run uses the newest released image on the day it starts, on loopback, with synthetic data. Its tag and digest are written here before the first held-out query is scored, and the same image serves every arm. Before that, one check that scores nothing: the image must hold the demo's fixtures. If its row limit is too small, the run waits for an engine that can hold them; the fixtures are not cut to fit.
-2. **Two storages, so a gain from storage is not taken for a gain from meaning.** The demo's search runs on v1 tables today, and the vector arms run on v2 collections, which can rank the same words differently.
-   - `shipped` is therefore run twice on the same rows: on **tables** (what a visitor gets today) and on **collections**.
-   - The vector arms, `bm25` and both controls run on collections.
-   - **P1, P2 and P3 must hold against both.** Against `shipped` on collections they show that meaning helps; against `shipped` on tables, that a visitor gains.
-   - P6 compares with `shipped` on collections, where only the vector differs.
-   - The difference between the two `shipped` runs is reported and decides nothing.
-3. **The embedding model may be downloaded** (the maintainer, 2026-12-27) into the experiment environment, pinned by SHA-256. The packages it needs there (`onnxruntime`, a tokenizer) are still to be approved, as are any new dependency of the demo and any write to the shared instance.
+1. **The engine is a released public image, not the v2.11.9 JAR**, which is two months old and which nobody would ship on. One image serves every arm. Its tag and digest are written here **before any query is sent, the tuning queries included**.
+2. **Two storages, so a gain from storage is not taken for a gain from meaning.** The demo's search runs on v1 tables today, and the vector arms run on v2 collections, which can rank the same words differently. `shipped` is run on both, from the same rows. The difference between those two runs is reported and decides nothing.
+
+   | bar | what is compared, and where |
+   |:--|:--|
+   | P1, P2, P3 | `three_way` on collections against `shipped` on collections (does meaning help) **and** against `shipped` on tables (does a visitor gain); both must hold |
+   | P4, P5 | `three_way` on collections |
+   | P6 | the two vector controls against `shipped`, all on collections, where only the vector differs. This is a changed baseline, not a stricter one |
+   | P7 | `bm25`, table order and random order, all on collections |
+   | P8, P9 | `three_way` on collections, on the pinned image |
+
+3. **`shipped` must be faithful on collections first.** It ranks products through a link from impressions. A fix to how the engine answers that kind of query on collections is finished but in no release (up to v2.14.3). The run waits for a released image that has it.
+4. **The run also waits for an engine that can hold the data.** The free image takes 10,000 rows per collection; the demo has 10,539 orders and 35,972 order lines. The fixtures are not cut to fit, and another kind of image is the maintainer's decision.
+5. **The embedding model may be downloaded** (the maintainer, 2026-12-27) into the experiment environment, pinned by SHA-256. The packages it needs there (`onnxruntime`, a tokenizer) are still to be approved, as are any new dependency of the demo and any write to the shared instance.
+6. The status line at the top said "proposed", though the design was fixed on 2026-10-30. It now says so.
