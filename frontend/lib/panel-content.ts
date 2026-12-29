@@ -106,15 +106,16 @@ export function businessReordersPanel(): AitoPanelConfig {
       `One <code style="color:var(--aito-teal);">_predict</code> of <code>code</code> over ` +
       `<code>lines</code>, conditioned on the buyer through the <code>invoice</code> link, drafts ` +
       `the next order. Aito learned from invoices before 1 Sep 2011 only; what the buyer ordered ` +
-      `next is checked against the draft outside Aito. Labels and prices come from a ` +
-      `<code style="color:var(--aito-teal);">_search</code> on <code>products</code>, and Bought ` +
+      `next is checked against the draft outside Aito. Postage and fees are left out of what is ` +
+      `shown. Labels, prices and the buyer's earlier orders come from a ` +
+      `<code style="color:var(--aito-teal);">_search</code>, and Bought ` +
       `together is a <code style="color:var(--aito-teal);">_relate</code> over each invoice's codes.`,
     query:
 `${k('"predict"')}: {
   ${n('"from"')}: ${s('"lines"')},
   ${n('"where"')}: { ${n('"invoice.customer_id"')}: ${s('"12357"')} },
   ${n('"predict"')}: ${s('"code"')},
-  ${n('"limit"')}: 10,
+  ${n('"limit"')}: 24,
   ${n('"select"')}: [${s('"$p"')}, ${s('"$value"')}]
 }`,
     links: [

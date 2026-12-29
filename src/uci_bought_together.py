@@ -22,6 +22,7 @@ from dataclasses import asdict, dataclass
 
 from src.aito_client import AitoClient
 from src.aito_compat import related_value
+from src.uci_not_goods import is_goods
 from src.uci_products import Product, find_product, lookup_products
 from src.uci_tables import basket_token, code_of_token
 
@@ -67,7 +68,8 @@ def bought_together(client: AitoClient, code: str) -> BoughtTogether:
     if len(others) == len(hits):
         raise ValueError(f"_relate for {code} has no hit for the code itself: the $match "
                          f"and the tokens disagree. First hit: {hits[:1]}")
-    common = [h for h in others if h["fs"]["fOnCondition"] >= MIN_SHARED_INVOICES]
+    common = [h for h in others if h["fs"]["fOnCondition"] >= MIN_SHARED_INVOICES
+              and is_goods(code_of_token(related_value(h, "codes")))]      # postage is on many invoices, and isn't a product
     common.sort(key=lambda h: h["lift"], reverse=True)
     shown = common[:SHOWN]
 

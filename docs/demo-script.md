@@ -354,8 +354,8 @@ longer interpretation notes fold behind **Details**.
 
 **On screen, don't dwell on:** the page's default buyer (12357) ordered
 131 products next, so a hit is easy for this buyer; the 31 % is the
-measure. Aito's 0.3–0.4 % per product is a probability among 4,415
-products, not a confidence in the order.
+measure. The list leaves out lines that aren't products, such as postage,
+and says so below the table.
 
 **The caveat to say aloud:** "Everything on the PetNord screens is
 generated data with planted effects. It shows how Aito works, not how much

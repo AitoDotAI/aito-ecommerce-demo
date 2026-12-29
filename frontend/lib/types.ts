@@ -927,7 +927,7 @@ export interface UciBuyer {
 export interface UciDraftLine {
   code: string;
   description: string;
-  probability: number;        // Aito's $p
+  earlier_orders: number;     // how many of the buyer's earlier orders held it
   last_price_gbp: number;
   ordered_next: boolean;      // in the buyer's next order, which Aito never saw
 }
@@ -938,7 +938,8 @@ export interface UciDraftOrder {
   lines: UciDraftLine[];
   draft_value_gbp: number;    // last prices, one of each
   next_order_date: string | null;
-  next_order_size: number;
+  next_order_size: number;    // products only
+  left_out: string[];         // kinds of line that aren't products: "postage", ...
   top_suggestion_ordered: boolean;
   query: Record<string, unknown>;
 }

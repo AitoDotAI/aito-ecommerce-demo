@@ -49,8 +49,11 @@ the pet shop.
 1. **Pick a buyer:** a short list of real customer ids, for buyers with
    1–2 earlier orders and for regular buyers. Customer ids only; UCI holds
    no names.
-2. **Aito's draft of their next order:** the top 10 codes, with Aito's
-   probability, the description and the last price in £. The draft's value
+2. **Aito's draft of their next order:** the top 10 products in Aito's
+   order, with the description, a reason (in how many of the buyer's earlier
+   orders it was) and the last price in £. Lines that aren't products, such
+   as postage, are left out by a fixed list the page names
+   (`src/uci_not_goods.py`; amended 29.12.2026). The draft's value
    is the sum of those prices at one unit each, and is labelled so.
 3. **What they ordered next:** the draft's codes they actually bought after
    the cutoff are marked. The first suggestion's hit is the benchmark's
@@ -64,14 +67,14 @@ Money is shown in £, as the data are; nothing is converted.
 
 | What | Query | Status |
 |---|---|---|
-| The draft order | `_predict` `{"from": "lines", "where": {"invoice.customer_id": id}, "predict": "code", "limit": 10}` | The benchmark's shape; byte-stable across the v2.11.9 candidates (dev3, 2026-10-21) |
+| The draft order | `_predict` `{"from": "lines", "where": {"invoice.customer_id": id}, "predict": "code", "limit": 24}` | The benchmark's shape; byte-stable across the v2.11.9 candidates (dev3, 2026-10-21) |
 | Bought together | `_relate` on `baskets`, `where {"codes": {"$match": code}}`, relating `codes` | `_relate` over a Text field is in the cheatsheet; probed on `uci` before use |
 | Labels | `_search products` by code | plain search |
 
 ## Acceptance criteria
 
 - A user can pick a buyer with 1–2 earlier orders and see Aito's draft of
-  their next order, each line with its probability, description and £ price.
+  their next order, each line with its rank, reason, description and £ price.
 - When the buyer later ordered a drafted code, the page marks it. The first
   suggestion's mark matches the benchmark's hit@1 for that buyer
   (`benchmarks/ecommerce-reco/retail2/analysis.json`, aito-core 625867faca).
