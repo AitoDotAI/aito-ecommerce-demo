@@ -36,6 +36,7 @@ from src.uci_outcomes import BuyerOutcome, load_outcomes
 from src.uci_products import lookup_products
 
 DRAFT_LENGTH = 10
+RANKED = DRAFT_LENGTH + len(NOT_GOODS)     # room to leave every line that isn't a product out
 MAX_EARLIER_LINES = 5_000     # ten codes, one line each per earlier order
 
 
@@ -72,16 +73,16 @@ class DraftOrder:
         return {**asdict(self), "top_suggestion_ordered": self.top_suggestion_ordered}
 
 
-def draft_query(customer_id: str, limit: int = DRAFT_LENGTH + len(NOT_GOODS)) -> dict:
+def draft_query(customer_id: str, limit: int = RANKED) -> dict:
     """The `_predict` body, exactly as sent, for the page's query panel."""
     return {"from": "lines", "where": {"invoice.customer_id": customer_id},
             "predict": "code", "limit": limit, "select": ["$p", "$value"]}
 
 
-def predicted_codes(client: AitoClient, customer_id: str) -> list[tuple[str, float]]:
+def predicted_codes(client: AitoClient, customer_id: str, limit: int = RANKED) -> list[tuple[str, float]]:
     """(code, $p) pairs, most probable first: Aito's answer as it is, postage and all.
     The benchmark counts on this ranking, so nothing is left out here."""
-    body = draft_query(customer_id)
+    body = draft_query(customer_id, limit)
     response = client.predict_rows(body["from"], body["predict"], where=body["where"],
                                    limit=body["limit"], select=body["select"])
     hits = response["hits"]

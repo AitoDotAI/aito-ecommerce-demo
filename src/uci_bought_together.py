@@ -22,7 +22,7 @@ from dataclasses import asdict, dataclass
 
 from src.aito_client import AitoClient
 from src.aito_compat import related_value
-from src.uci_not_goods import is_goods
+from src.uci_not_goods import NOT_GOODS
 from src.uci_products import Product, find_product, lookup_products
 from src.uci_tables import basket_token, code_of_token
 
@@ -47,6 +47,7 @@ class BoughtTogether:
     product: Product
     invoices_with_product: int    # fCondition: invoices holding the chosen code
     bought_with: list[BoughtWith]
+    left_out: list[str]           # kinds of line left out here because they aren't products (postage, ...)
     query: dict
 
     def to_dict(self) -> dict:
@@ -68,10 +69,10 @@ def bought_together(client: AitoClient, code: str) -> BoughtTogether:
     if len(others) == len(hits):
         raise ValueError(f"_relate for {code} has no hit for the code itself: the $match "
                          f"and the tokens disagree. First hit: {hits[:1]}")
-    common = [h for h in others if h["fs"]["fOnCondition"] >= MIN_SHARED_INVOICES
-              and is_goods(code_of_token(related_value(h, "codes")))]      # postage is on many invoices, and isn't a product
+    common = [h for h in others if h["fs"]["fOnCondition"] >= MIN_SHARED_INVOICES]
     common.sort(key=lambda h: h["lift"], reverse=True)
-    shown = common[:SHOWN]
+    left_out = [NOT_GOODS[c] for c in (code_of_token(related_value(h, "codes")) for h in common) if c in NOT_GOODS]
+    shown = [h for h in common if code_of_token(related_value(h, "codes")) not in NOT_GOODS][:SHOWN]
 
     codes = [code_of_token(related_value(h, "codes")) for h in shown]
     products = lookup_products(client, codes) if codes else {}
@@ -83,5 +84,6 @@ def bought_together(client: AitoClient, code: str) -> BoughtTogether:
                        shared_invoices=h["fs"]["fOnCondition"], invoices_with_code=h["fs"]["f"])
             for c, h in zip(codes, shown)
         ],
+        left_out=list(dict.fromkeys(left_out)),
         query=body,
     )

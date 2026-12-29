@@ -956,6 +956,7 @@ export interface UciBoughtTogether {
   product: { code: string; description: string; last_price_gbp: number };
   invoices_with_product: number;
   bought_with: UciBoughtWith[];
+  left_out: string[];         // kinds left out here because they aren't products; often none
   query: Record<string, unknown>;
 }
 

@@ -100,7 +100,8 @@ def test_the_ranking_the_published_figure_counts_on_keeps_every_line(client, htt
     httpx_mock.add_response(url=f"{API}/_predict", method="POST", json={"offset": 0, "total": 4415, "hits": [
         {"$p": 0.21, "$value": "POST"}, {"$p": 0.12, "$value": "85123A"}]})
 
-    assert predicted_codes(client, "13085") == [("POST", 0.21), ("85123A", 0.12)]
+    assert predicted_codes(client, "13085", 10) == [("POST", 0.21), ("85123A", 0.12)]
+    assert sent(httpx_mock, "/_predict")["limit"] == 10     # the backtest asks for its own ten
 
 
 def test_each_line_says_in_how_many_of_the_buyers_earlier_orders_it_was(client, httpx_mock):
@@ -194,6 +195,7 @@ def test_bought_together_relates_codes_over_baskets_holding_the_chosen_code(clie
                                             "relate": ["codes"], "limit": 50}
     assert [(b.code, b.lift, b.shared_invoices) for b in result.bought_with] == [
         ("PADS", 4.2, 25), ("21733", 3.1, 410)]
+    assert result.left_out == ["bank charges"]     # named only because one was left out here
     assert result.invoices_with_product == 1200
 
 
