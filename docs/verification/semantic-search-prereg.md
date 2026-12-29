@@ -92,3 +92,16 @@ No arm has been run and no query scored, so these tighten the plan and move no b
 
 1. **P3 is judged on the interval too.** P1 and P2 use the interval's lower bound; P3 used the point estimate only, so a loss with a wide interval could pass. P3 now also needs the interval's lower bound of `three_way` − `shipped` on exact + brand to be ≥ −0.05, which is the same as the loss's upper bound being at most 0.05. With only 20 queries the interval is wide, so P3 can fail on noise; that failure is reported as inconclusive, not as harm, and the exact + brand set is not enlarged to rescue it.
 2. **θ_vec is written before the held-out queries are scored.** The harness must refuse to score `queries_heldout.json` unless the run output already holds the chosen θ_vec and the sha256 of the held-out file (`e37912ae…bf695`). The refusal is a test of the harness, written with the harness; the held-out set is not opened before it exists.
+
+### 2026-12-29, before any run: the engine, and what the vector arms are compared with
+
+No arm has been built or run and no query scored. The arms' formulas, the queries and every bar's number stay as they are. Point 2 only makes P1 to P3 harder to pass.
+
+1. **The engine is a released public image, not the v2.11.9 JAR.** The JAR is two months old and nobody would ship on it. The run uses the newest released image on the day it starts, on loopback, with synthetic data. Its tag and digest are written here before the first held-out query is scored, and the same image serves every arm. Before that, one check that scores nothing: the image must hold the demo's fixtures. If its row limit is too small, the run waits for an engine that can hold them; the fixtures are not cut to fit.
+2. **Two storages, so a gain from storage is not taken for a gain from meaning.** The demo's search runs on v1 tables today, and the vector arms run on v2 collections, which can rank the same words differently.
+   - `shipped` is therefore run twice on the same rows: on **tables** (what a visitor gets today) and on **collections**.
+   - The vector arms, `bm25` and both controls run on collections.
+   - **P1, P2 and P3 must hold against both.** Against `shipped` on collections they show that meaning helps; against `shipped` on tables, that a visitor gains.
+   - P6 compares with `shipped` on collections, where only the vector differs.
+   - The difference between the two `shipped` runs is reported and decides nothing.
+3. **The embedding model may be downloaded** (the maintainer, 2026-12-27) into the experiment environment, pinned by SHA-256. The packages it needs there (`onnxruntime`, a tokenizer) are still to be approved, as are any new dependency of the demo and any write to the shared instance.
