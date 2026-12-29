@@ -48,3 +48,6 @@ data/evidence/*.partial.jsonl
 
 # Ignore editor backup files
 *~
+
+# Generated booking world (booking_demo/report.py), deterministic by seed
+booking_demo/data/
