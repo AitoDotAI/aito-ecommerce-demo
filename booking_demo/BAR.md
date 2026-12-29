@@ -21,3 +21,26 @@ on the measure at hand.
 
 A measure that misses is reported as missed. No accuracy figure goes on the page. Changing a number here after a
 scoring run is a new, dated version of this file, not an edit.
+
+
+---
+
+# Version 2, 2026-12-29 (before any scoring run; supersedes the table above where it differs)
+
+The first scoring run has not happened. Changes, on the CPO's review:
+
+1. About eight venues a city, fewer after the capacity filter, so a top 3 is easy. Every hit@3 (M1, M4) is reported beside what
+   a random order gets (the mean of min(1, 3/k) over requests with k fitting candidates), and the bar is on the gain over the best
+   baseline AND over random. A measure without that weakness is added:
+   **M1b regret**: mean truth P of the model's first choice, against the best baseline's first choice and the best possible (the
+   planted maximum). Bar: the model closes at least 50 % of the gap between the best baseline and the best possible.
+2. M5 (form (a) by id or (b) by the venue's properties): the choice is made on seed 42 only. Seeds 101-103 check it and do not choose.
+   M5 is given over the three check seeds together, as a rank correlation with an interval (bootstrap over the new venues' candidates),
+   not as one number on six venues.
+3. Every number says what it rests on. Requests and venues counted: M1/M1b/M2 rest on the held-out requests that have two or more
+   fitting candidates; M3 on all held-out logged proposals; M4 on the held-out requests whose planted best is a bottom-quartile
+   venue (count printed; if fewer than 30, the number is reported as not enough to judge); M5 on the new venues' candidates over the
+   three check seeds; M6 on 20 sampled requests x their candidates; M7 on the held-out proposals per rating tercile and on the extras rows;
+   M8 on the outdoor candidates of Bangalore requests with both months asked; M9 on the held-out accepted proposals.
+4. The page words a probability as "chance that this proposal is accepted". Several venues side by side are not alternatives that
+   sum to one: a buyer accepts one proposal of several. The evaluation does not score the page as a choice model.
