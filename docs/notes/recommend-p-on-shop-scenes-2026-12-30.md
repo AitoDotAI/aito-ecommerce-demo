@@ -1,5 +1,8 @@
 # Shop grid figures against the generator's true purchase chance (seed 42, local v2.14.3)
 
+> **Status, 30.12.2026, later the same day.** A first held-out check (88 identity-grid cards and 82 pets-only cards, April held out, one engine, small bins) does **not** show the figures separating cards: observed purchase rates were flat at about 22-37 % whatever the shown figure. That contradicts "the shown figures sit at the observed pets-only rate" below for the high figures (78 % shown against 22 % observed on identity grids, 70 % against 36 % on pets-only). The scene tables below stand as what they are: the scene figures against counts for the same condition. A larger held-out check (per-impression outcomes, three methods, February to April each held out in turn) follows and will replace this paragraph.
+
+
 True = mean over the customers who match the condition's pets (identity scene: Anna herself) of the generator's click x cart x purchase for the product when shown (data/generate_fixtures._impression_funnel, odds 1), weighted by how often that customer is shown the product and their visits. Not modelled: the cart's complement boost, offers/stock, placement. Variants ask the same ten products with the same where: 'as shown' (control), the pets and basket words cut to the first word each, and `"config":{"ai":"fast"}` (comparison only).
 
 
