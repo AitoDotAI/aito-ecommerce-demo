@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from booking_demo.queries import (accept_queries, blend_weights, candidates_query, extra_queries, probability_of_true)
+from booking_demo.queries import (accept_queries, blend_fill, blend_weights, candidates_query, extra_queries, probability_of_true)
 
 VENUE = {"venue_id": "v001", "type": "resort", "price_per_head": 150, "capacity_max": 300, "capacity_band": "200-499", "outdoor": True}
 REQUEST = {"buyer_type": "corporate", "event_kind": "incentive", "group_size": 100, "city": "Bangalore", "month": 10,
@@ -60,3 +60,17 @@ def test_probability_of_true_reads_the_true_hit_and_fails_without_one():
 def test_an_unknown_form_fails_loudly():
     with pytest.raises(ValueError):
         accept_queries(REQUEST, VENUE, "magic")
+
+
+def test_the_fill_band_is_blended_so_a_venue_does_not_jump_when_one_more_person_crosses_an_edge():
+    # 100 people in a venue for 168 fill 59.5 %, 101 fill 60.1 %: the 60 % edge.
+    for ratio in (0.1, 0.3, 0.5, 0.595, 0.601, 0.8, 0.99):
+        assert math.isclose(sum(w for _, w in blend_fill(ratio)), 1.0)
+    a, b = dict(blend_fill(100 / 168)), dict(blend_fill(101 / 168))
+    assert all(abs(a.get(k, 0) - b.get(k, 0)) < 0.03 for k in set(a) | set(b))
+
+
+def test_one_candidate_is_asked_in_at_most_four_blended_queries_whose_weights_sum_to_one():
+    asked = accept_queries({**REQUEST, "group_size": 99}, {**VENUE, "capacity_max": 168}, "id")
+
+    assert 1 <= len(asked) <= 4 and math.isclose(sum(w for w, _ in asked), 1.0)

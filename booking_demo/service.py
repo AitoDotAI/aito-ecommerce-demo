@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from booking_demo.aito_predictor import with_weather
-from booking_demo.queries import accept_queries, candidates_query, extra_queries, probability_of_true
+from booking_demo.queries import accept_queries, candidates_query, extra_queries, probability_of_true, venue_where
 from src.why_processor import process_why
 
 MIN_SUPPORT = 30
@@ -37,6 +37,8 @@ def reasons(hit: dict, limit: int = 3) -> list[dict]:
     for lift in explained["lifts"]:
         if 1 / MIN_LIFT < lift["lift"] < MIN_LIFT:
             continue
+        if {p["field"] for p in lift["propositions"]} == {"extra"}:
+            continue   # the extra's own base rate says nothing about this request
         parts = [PHRASES.get(p["field"], lambda v, f=p["field"]: f"{f} is {v}")(p["value"]) for p in lift["propositions"]]
         if parts:
             out.append({"text": " and ".join(parts), "lift": round(lift["lift"], 2)})
@@ -53,13 +55,13 @@ class Answer:
     reasons: list[dict] = field(default_factory=list)
 
 
-def _ask(client, queries: list[tuple[float, dict]], table: str) -> tuple[float, int, list[dict]]:
-    results = client.batch([q for _, q in queries] + [{"from": table, "where": q["where"], "limit": 0} for _, q in queries])
-    n = len(queries)
-    p = sum(w * probability_of_true(r["hits"]) for (w, _), r in zip(queries, results[:n]))
-    support = round(sum(w * c["total"] for (w, _), c in zip(queries, results[n:])))
+def _ask(client, queries: list[tuple[float, dict]], table: str, support_where: dict) -> tuple[float, int, list[dict]]:
+    """(P, support, reasons). Support counts the past rows the answer stands on: those that match `support_where`, the
+    venue (or the extra) and not every feature at once, which would count almost nothing for any request."""
+    results = client.batch([q for _, q in queries] + [{"from": table, "where": support_where, "limit": 0}])
+    p = sum(w * probability_of_true(r["hits"]) for (w, _), r in zip(queries, results))
     hit = next(h for h in results[0]["hits"] if h["feature"] is True)
-    return p, support, reasons(hit)
+    return p, int(results[-1]["total"]), reasons(hit)
 
 
 def venues_for(client, request: dict) -> dict:
@@ -69,8 +71,9 @@ def venues_for(client, request: dict) -> dict:
     candidates = found[0]["hits"]
     ranked, thin = [], []
     for venue in candidates:
-        by_id = _ask(client, accept_queries(request, venue, "id"), "proposals")
-        form, (p, support, why) = ("id", by_id) if by_id[1] >= MIN_SUPPORT else ("properties", _ask(client, accept_queries(request, venue, "properties"), "proposals"))
+        by_id = _ask(client, accept_queries(request, venue, "id"), "proposals", venue_where("id", venue))
+        form, (p, support, why) = ("id", by_id) if by_id[1] >= MIN_SUPPORT else (
+            "properties", _ask(client, accept_queries(request, venue, "properties"), "proposals", venue_where("properties", venue)))
         answer = Answer(venue["venue_id"], venue["name"], round(p, 3), support, form, why)
         (ranked if support >= MIN_SUPPORT else thin).append(answer)
     ranked.sort(key=lambda a: -a.p)
@@ -83,7 +86,8 @@ def extras_for(client, request: dict, venue: dict) -> dict:
     request = with_weather(request)
     shown, thin = [], []
     for extra, queries in extra_queries(request, venue).items():
-        p, support, why = _ask(client, queries, "proposal_extras")
+        where = {"extra": extra, "event_kind": request["event_kind"], "venue_type": venue["type"]}
+        p, support, why = _ask(client, queries, "proposal_extras", where)
         (shown if support >= MIN_SUPPORT else thin).append({"extra": extra, "p": round(p, 3), "support": support, "reasons": why})
     shown.sort(key=lambda e: -e["p"])
     return {"extras": shown, "not_enough_history": [e["extra"] for e in thin]}

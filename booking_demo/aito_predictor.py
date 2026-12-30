@@ -5,6 +5,8 @@
 
 from __future__ import annotations
 
+import json
+
 from booking_demo.queries import accept_queries, extra_queries, probability_of_true
 from booking_demo.truth import rainy
 
@@ -23,6 +25,12 @@ class AitoPredictor:
         self.cache: dict[str, float] = {}
 
     def _blend(self, queries: list[tuple[float, dict]]) -> float:
+        key = json.dumps(queries, sort_keys=True)
+        if key not in self.cache:
+            self.cache[key] = self._ask(queries)
+        return self.cache[key]
+
+    def _ask(self, queries: list[tuple[float, dict]]) -> float:
         results = self.client.batch([q for _, q in queries])
         return sum(weight * probability_of_true(r["hits"]) for (weight, _), r in zip(queries, results))
 

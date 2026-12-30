@@ -26,3 +26,20 @@ def test_the_report_names_what_each_number_rests_on_and_passes_the_truth(world):
 
     assert "100 held-out requests" in text and "requests)" in text and "held-out proposals" in text
     assert "M1 hit@3" in text and "PASS" in text and "MISS" not in text.split("M4")[0]
+
+
+def test_the_aito_predictor_does_not_reuse_an_answer_across_sizes_that_ask_the_same_bands_with_other_weights():
+    from booking_demo.aito_predictor import AitoPredictor
+
+    class Client:
+        def batch(self, queries):
+            return [{"hits": [{"feature": True, "$p": 0.9 if "100-199" in q["where"]["size_band"] else 0.1}]} for q in queries]
+
+    venues = [{"venue_id": "v1", "type": "resort", "price_per_head": 100, "capacity_max": 1000, "capacity_band": "500+", "outdoor": False}]
+    request = {"buyer_type": "corporate", "event_kind": "conference", "city": "Bangalore", "month": 1, "lead_days": 90, "budget_per_head": 120, "origin": "domestic"}
+    predictor = AitoPredictor(Client(), venues, "id")
+
+    small = predictor.accept({**request, "group_size": 80}, {"venue": "v1"})
+    larger = predictor.accept({**request, "group_size": 120}, {"venue": "v1"})
+
+    assert larger > small + 0.1

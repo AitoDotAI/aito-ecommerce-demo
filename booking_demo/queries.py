@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import math
 
-from booking_demo.bands import fill_band, lead_band, price_band, price_vs_budget, size_band
+from booking_demo.bands import lead_band, price_band, price_vs_budget
 from booking_demo.truth import EXTRAS
 
 # Band centres on a log axis for the bands of the group size (and the `fill` ratio's own), used for blending.
@@ -45,6 +45,22 @@ def blend_weights(group_size: int) -> list[tuple[str, float]]:
     raise AssertionError(group_size)
 
 
+FILL_CENTRES = [("<30%", 0.15), ("30-59%", 0.45), ("60-84%", 0.725), ("85%+", 0.95)]
+
+
+def blend_fill(ratio: float) -> list[tuple[str, float]]:
+    """The fill bands to ask (group size over capacity) and their weights: linear between the two nearest band centres."""
+    if ratio <= FILL_CENTRES[0][1]:
+        return [(FILL_CENTRES[0][0], 1.0)]
+    if ratio >= FILL_CENTRES[-1][1]:
+        return [(FILL_CENTRES[-1][0], 1.0)]
+    for (la, ca), (lb, cb) in zip(FILL_CENTRES, FILL_CENTRES[1:]):
+        if ca <= ratio <= cb:
+            wb = (ratio - ca) / (cb - ca)
+            return [(la, 1 - wb), (lb, wb)]
+    raise AssertionError(ratio)
+
+
 def venue_where(form: str, venue: dict) -> dict:
     """The venue part of the where: (a) by id, or (b) by the venue's own properties through the link."""
     if form == "id":
@@ -56,12 +72,12 @@ def venue_where(form: str, venue: dict) -> dict:
 
 
 def accept_queries(request: dict, venue: dict, form: str) -> list[tuple[float, dict]]:
-    """(weight, `_predict` body) to ask for one candidate: one per blended size band, each with that band's fill band."""
+    """(weight, `_predict` body) to ask for one candidate: one per blended size band and fill band (at most four)."""
     out = []
-    for size_label, weight in blend_weights(request["group_size"]):
-        where = {**request_features(request, venue), **venue_where(form, venue), "size_band": size_label,
-                 "fill_band": fill_band(request["group_size"], venue["capacity_max"])}
-        out.append((weight, {"from": "proposals", "where": where, "predict": "accepted", "select": ["$p", "feature", "$why"]}))
+    for size_label, size_weight in blend_weights(request["group_size"]):
+        for fill_label, fill_weight in blend_fill(request["group_size"] / venue["capacity_max"]):
+            where = {**request_features(request, venue), **venue_where(form, venue), "size_band": size_label, "fill_band": fill_label}
+            out.append((size_weight * fill_weight, {"from": "proposals", "where": where, "predict": "accepted", "select": ["$p", "feature", "$why"]}))
     return out
 
 
