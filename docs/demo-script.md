@@ -247,7 +247,7 @@ If the Shop doesn't move, check that the URL still has `?db=` and
 
 **Without a sandbox:** the public Shop, `/shop/?shopper=paivi`, is April
 2026 and shows the same kit path and Buy again. Its "Picked for you" leads
-with PetNord Exercise Wheel, "63 % buy it when shown", ★ 5, 12.5 % off
+with PetNord Exercise Wheel, ★ 5, 12.5 % off (say "the top card", not its percentage: `docs/notes/recommend-p-on-shop-scenes-2026-12-30.md`)
 (`_recommend impressions` with her pets read from her orders, the month and the cart,
 `src/shop_ranking.py`). Press the **?** on a card for the `$why` chain behind its
 percentage. Her Buy again rests on a single earlier order, so 67 % comes from
