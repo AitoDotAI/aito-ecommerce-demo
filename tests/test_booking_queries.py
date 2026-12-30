@@ -30,7 +30,8 @@ def test_the_two_forms_differ_only_in_how_the_venue_is_named():
 
     assert by_id["venue"] == "v001" and "venue.type" not in by_id
     assert by_properties["venue.type"] == "resort" and "venue" not in by_properties
-    assert {k: v for k, v in by_id.items() if k != "venue"} == {k: v for k, v in by_properties.items() if not k.startswith("venue.")}
+    named_venue = lambda k: k.startswith(("venue", "kind_", "lead_type"))
+    assert {k: v for k, v in by_id.items() if not named_venue(k)} == {k: v for k, v in by_properties.items() if not named_venue(k)}
 
 
 def test_a_request_between_two_bands_asks_both_and_a_request_at_a_centre_asks_one_or_a_blend_of_neighbours():
@@ -48,7 +49,7 @@ def test_every_extra_gets_its_own_query_with_the_request_and_the_venue_type():
     queries = extra_queries(REQUEST, VENUE)
 
     assert len(queries) == 10 and queries["gala_dinner"][0][1]["where"]["extra"] == "gala_dinner"
-    assert queries["gala_dinner"][0][1]["where"]["venue_type"] == "resort"
+    assert queries["gala_dinner"][0][1]["where"]["x_type"] == "gala_dinner|resort"
 
 
 def test_probability_of_true_reads_the_true_hit_and_fails_without_one():
@@ -74,3 +75,16 @@ def test_one_candidate_is_asked_in_at_most_four_blended_queries_whose_weights_su
     asked = accept_queries({**REQUEST, "group_size": 99}, {**VENUE, "capacity_max": 168}, "id")
 
     assert 1 <= len(asked) <= 4 and math.isclose(sum(w for w, _ in asked), 1.0)
+
+
+def test_crossed_keys_join_the_two_columns_an_effect_depends_on():
+    from booking_demo.crossed import crossed_accept, crossed_extra
+
+    assert crossed_accept("incentive", "resort", "v017", "association", "over 120%", "<30")["kind_type"] == "incentive|resort"
+    assert crossed_extra("gala_dinner", "incentive", "corporate", "50-99", "domestic", "resort", "indoor", "<30")["x_kind"] == "gala_dinner|incentive"
+
+
+def test_the_extras_where_names_the_extra_and_its_crossed_keys_not_the_columns_separately():
+    where = extra_queries(REQUEST, VENUE)["gala_dinner"][0][1]["where"]
+
+    assert where["extra"] == "gala_dinner" and where["x_kind"] == "gala_dinner|incentive" and "event_kind" not in where

@@ -11,6 +11,7 @@ import random
 import zlib
 from dataclasses import dataclass, field
 
+from booking_demo.crossed import crossed_accept, crossed_extra
 from booking_demo.bands import capacity_band, fill_band, lead_band, price_band, price_vs_budget, size_band
 from booking_demo.truth import (BUYER_TYPES, EVENT_KINDS, EXTRAS, RAINY_MONTHS, VENUE_TYPES, Request, Venue,
                                 accept_probability, extra_probability, rainy)
@@ -98,7 +99,12 @@ def _proposal(row: dict, venue: dict, n: int, accepted: bool) -> dict:
             "weather": weather, "origin": row["origin"], "size_band": size_band(row["group_size"]), "lead_band": lead_band(row["lead_days"]),
             "price_vs_budget": price_vs_budget(venue["price_per_head"], row["budget_per_head"]),
             "fill_band": fill_band(row["group_size"], venue["capacity_max"]),
-            "outdoor_weather": ("outdoor-" + weather) if venue["outdoor"] else "indoor", "accepted": accepted}
+            "outdoor_weather": ("outdoor-" + weather) if venue["outdoor"] else "indoor", "accepted": accepted,
+            # Crossed keys: Aito adds evidence column by column, so an effect that depends on two columns at once
+            # (a venue type suits one kind of event, an association minds the price more) needs them as one value.
+            "venue_type": venue["type"], **crossed_accept(row["event_kind"], venue["type"], venue["venue_id"], row["buyer_type"],
+                                                         price_vs_budget(venue["price_per_head"], row["budget_per_head"]),
+                                                         lead_band(row["lead_days"]))}
 
 
 def generate(seed: int = 42, n_requests: int = 6000) -> World:
@@ -159,6 +165,8 @@ def _extras(rng: random.Random, proposal: dict, request: Request, venue: dict) -
     return [{"proposal_id": proposal["proposal_id"], "extra": e, "event_kind": proposal["event_kind"], "buyer_type": proposal["buyer_type"],
              "size_band": proposal["size_band"], "origin": proposal["origin"], "venue_type": venue["type"],
              "outdoor_weather": proposal["outdoor_weather"], "lead_band": proposal["lead_band"],
+             **crossed_extra(e, proposal["event_kind"], proposal["buyer_type"], proposal["size_band"], proposal["origin"], venue["type"],
+                             proposal["outdoor_weather"], proposal["lead_band"]),
              "added": rng.random() < extra_probability(e, request, truth_venue)} for e in EXTRAS]
 
 

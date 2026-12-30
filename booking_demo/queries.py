@@ -9,6 +9,7 @@ from __future__ import annotations
 import math
 
 from booking_demo.bands import lead_band, price_band, price_vs_budget
+from booking_demo.crossed import crossed_accept, crossed_extra
 from booking_demo.truth import EXTRAS
 
 # Band centres on a log axis for the bands of the group size (and the `fill` ratio's own), used for blending.
@@ -76,7 +77,13 @@ def accept_queries(request: dict, venue: dict, form: str) -> list[tuple[float, d
     out = []
     for size_label, size_weight in blend_weights(request["group_size"]):
         for fill_label, fill_weight in blend_fill(request["group_size"] / venue["capacity_max"]):
-            where = {**request_features(request, venue), **venue_where(form, venue), "size_band": size_label, "fill_band": fill_label}
+            where = {**request_features(request, venue), **venue_where(form, venue), "size_band": size_label, "fill_band": fill_label,
+                     **crossed_accept(request["event_kind"], venue["type"], venue["venue_id"], request["buyer_type"],
+                                      price_vs_budget(venue["price_per_head"], request["budget_per_head"]), lead_band(request["lead_days"]))}
+            if form == "properties":
+                del where["kind_venue"]   # the venue's own id is not used by this form
+            else:
+                where = {k: v for k, v in where.items() if k not in ("kind_type", "lead_type")}
             out.append((size_weight * fill_weight, {"from": "proposals", "where": where, "predict": "accepted", "select": ["$p", "feature", "$why"]}))
     return out
 
@@ -86,10 +93,9 @@ def extra_queries(request: dict, venue: dict) -> dict[str, list[tuple[float, dic
     out: dict[str, list[tuple[float, dict]]] = {}
     for extra in EXTRAS:
         out[extra] = [(weight, {"from": "proposal_extras", "predict": "added", "select": ["$p", "feature", "$why"],
-                                "where": {"extra": extra, "event_kind": request["event_kind"], "buyer_type": request["buyer_type"],
-                                          "size_band": size_label, "origin": request["origin"], "venue_type": venue["type"],
-                                          "outdoor_weather": request_features(request, venue)["outdoor_weather"],
-                                          "lead_band": lead_band(request["lead_days"])}})
+                                "where": {"extra": extra, **crossed_extra(
+                                    extra, request["event_kind"], request["buyer_type"], size_label, request["origin"], venue["type"],
+                                    request_features(request, venue)["outdoor_weather"], lead_band(request["lead_days"]))}})
                       for size_label, weight in blend_weights(request["group_size"])]
     return out
 

@@ -41,3 +41,30 @@ class AitoPredictor:
     def extra(self, request: dict, venue: dict, extra: str) -> float:
         row = self.venues[venue["venue"]]
         return self._blend(extra_queries(with_weather(request), row)[extra])
+
+
+class MeanPredictor:
+    """The mean of two predictors' answers: the venue by id and by its properties together."""
+
+    def __init__(self, first, second):
+        self.first, self.second = first, second
+
+    def accept(self, request: dict, venue: dict) -> float:
+        return (self.first.accept(request, venue) + self.second.accept(request, venue)) / 2
+
+    def extra(self, request: dict, venue: dict, extra: str) -> float:
+        return self.first.extra(request, venue, extra)
+
+
+class AutoPredictor:
+    """The page's choice: by id when the venue has at least `min_support` proposals of its own, else by its properties."""
+
+    def __init__(self, by_id, by_properties, proposals_per_venue: dict, min_support: int):
+        self.by_id, self.by_properties, self.counts, self.min_support = by_id, by_properties, proposals_per_venue, min_support
+
+    def accept(self, request: dict, venue: dict) -> float:
+        chosen = self.by_id if self.counts.get(venue["venue"], 0) >= self.min_support else self.by_properties
+        return chosen.accept(request, venue)
+
+    def extra(self, request: dict, venue: dict, extra: str) -> float:
+        return self.by_id.extra(request, venue, extra)

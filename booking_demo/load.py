@@ -10,7 +10,7 @@ import sys
 
 from booking_demo.report import DATA_DIR
 from booking_demo.schema import SCHEMAS
-from src.aito_client import AitoClient
+from src.aito_client import AitoClient, AitoError
 from src.config import load_config
 
 BATCH = 1000
@@ -25,6 +25,12 @@ def main() -> None:
     config = load_config(use_dotenv=False)
     require_local(config.aito_api_url)
     client = AitoClient(config)
+    for table in reversed(SCHEMAS):   # the linkers first: a reload starts from empty tables
+        try:
+            client._request("DELETE", f"/schema/{table}")
+        except AitoError as error:
+            if error.status_code != 404:
+                raise
     for table, schema in SCHEMAS.items():
         client._request("PUT", f"/schema/{table}", json=schema)
     for table in SCHEMAS:

@@ -155,3 +155,10 @@ def bootstrap_interval(values: list[float], seed: int = 0, rounds: int = 1000) -
     rng = random.Random(seed)
     means = sorted(mean(rng.choices(values, k=len(values))) for _ in range(rounds))
     return means[int(0.025 * rounds)], means[int(0.975 * rounds)]
+
+
+def bootstrap_spearman(pairs: list[tuple[float, float]], seed: int = 0, rounds: int = 300) -> tuple[float, float]:
+    """A 95 % interval of the rank correlation of (model, truth) pairs, resampling the pairs."""
+    rng = random.Random(seed)
+    values = sorted(v for v in (spearman(*zip(*rng.choices(pairs, k=len(pairs)))) for _ in range(rounds)) if not math.isnan(v))
+    return values[int(0.025 * len(values))], values[int(0.975 * len(values)) - 1]
