@@ -2,12 +2,12 @@
 
 Run 29.12.2026. For ADR 0034's claim: buyers with 1–2 earlier orders, UCI Online Retail II, orders before 1 Sep 2011 as training.
 
-**Result: Aito's top suggestion was in the buyer's next order for 28.6 % of them, against 15.5 % for the strongest of five classical baselines (EASE).** With postage counted as a product it was 31.0 % against 15.4 %.
+**Result: Aito's top suggestion was in the buyer's next order for 28.6 % of them, against 15.48 % (98 of 633) for the strongest of five classical baselines (EASE), so the claim says 15 %.** With postage counted as a product it was 31.0 % against 15.4 %.
 
 | Method | As published, of 636 buyers | Products only, of 633 | |
 |---|---|---|---|
 | Aito | 197 | 181 | 28.6 %, 95 % [25.1, 32.2] |
-| EASE | 98 | 98 | 15.5 % [12.8, 18.5] |
+| EASE | 98 | 98 | 15.48 % [12.8, 18.5] |
 | The buyer's own repeats | 92 | 88 | 13.9 % |
 | Bought together | 79 | 79 | 12.5 % |
 | Most bought | 53 | 53 | 8.4 % |
@@ -17,6 +17,7 @@ Aito's lead over EASE is 13.1 percentage points, 95 % [9.0, 17.1], paired by buy
 
 ## How it was counted
 
+- **A hit:** the top suggestion was in the buyer's first order on or after 1 Sep 2011. One order per buyer.
 - **First check:** all six published counts had to come out exactly before anything was left out. They did.
 - **What is left out:** the 14 codes in `src/uci_not_goods.py` (postage, fees, corrections, samples, test products). The list was fixed before the run.
 - **Where:** in the finished suggestions, so the first real product counts as the top one, and in the next orders. The same for every method.

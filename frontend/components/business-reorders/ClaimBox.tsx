@@ -5,7 +5,7 @@
  * The Evidence index quotes `CLAIM` as this entry's result.
  */
 export const CLAIM =
-  "For buyers with 1–2 earlier orders, Aito's top suggestion was in their next orders 29 % of the " +
+  "For buyers with 1–2 earlier orders, Aito's top suggestion was in their next order 29 % of the " +
   "time, against 15 % for the strongest of five classical baselines. Postage and fees are left out.";
 
 export default function ClaimBox() {

@@ -11,7 +11,7 @@ years of invoices from a UK online giftware wholesaler, many of whose
 customers are themselves businesses. The result is cleared for use:
 
 > For buyers with 1–2 earlier orders, Aito's top suggestion was in their next
-> orders 29 % of the time, against 15 % for the strongest of five classical
+> order 29 % of the time, against 15 % for the strongest of five classical
 > baselines (EASE). Postage and fees are left out.
 
 A buyer's reorder is the B2B use case partners ask about (a draft of the next
@@ -89,7 +89,7 @@ Money is shown in £, as the data are; nothing is converted.
 ## The claim, as cleared
 
 - **Say:** "For buyers with 1–2 earlier orders, Aito's top suggestion was in
-  their next orders 29 % of the time, against 15 % for the strongest of five
+  their next order 29 % of the time, against 15 % for the strongest of five
   classical baselines. Postage and fees are left out."
 - **Don't say:**
   - "the whole order was right" (it's the top suggestion: hit@1);
@@ -103,7 +103,7 @@ Money is shown in £, as the data are; nothing is converted.
 - **Changed 30.12.2026 (Antti):** the claim was 31 % (197 of 636), with
   postage counted as a product. The page suggests products only, so its
   figure now counts products only: 181 of 633 (28.6 %) against EASE's 98
-  (15.5 %). Nothing was retrained without the postage lines; they were taken
+  (15.48 %). Nothing was retrained without the postage lines; they were taken
   out of the finished suggestions. Counts and method:
   [`business-reorders-products-only.md`](../verification/business-reorders-products-only.md).
 

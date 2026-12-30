@@ -336,13 +336,13 @@ Under the arms, "What if": three sliders (share on the second arm, exploration f
 data).
 
 **Say, word for word:** "For buyers with 1–2 earlier orders, Aito's top
-suggestion was in their next orders 29 % of the time, against 15 % for
+suggestion was in their next order 29 % of the time, against 15 % for
 the strongest of five classical baselines. Postage and fees are left out."
 
 | Number | Basis |
 |---|---|
 | 29 %: 181 of 633 buyers, 95 % [25.1, 32.2] | Aito core's pre-registered benchmark (aito-core 625867faca), counted over products only: `docs/verification/business-reorders-products-only.md`, `./do uci-check` |
-| 15 %: EASE, 15.5 % [12.8, 18.5] | the same buyers and the same rule |
+| 15 %: EASE, 15.48 % [12.8, 18.5] | the same buyers and the same rule |
 
 **Say also:** "It's the top suggestion, not the whole order. For regular
 buyers, with 3 or more orders, Aito ties the best simple method. With no

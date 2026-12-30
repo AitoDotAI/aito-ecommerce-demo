@@ -57,7 +57,7 @@ whose conversations are stored and can be replayed without a key). A rule acts w
 before the kinds you name ([ADR 0052](docs/adr/0052-shopkeeper-agent.md), [0054](docs/adr/0054-rules-and-agents.md), [0057](docs/adr/0057-stock-rule-and-product-entry-agent.md)). Nothing is sent or ordered.
 
 **Evidence, on real data.** On UCI Online Retail II: "For buyers with 1–2
-earlier orders, Aito's top suggestion was in their next orders 29 % of the
+earlier orders, Aito's top suggestion was in their next order 29 % of the
 time, against 15 % for the strongest of five classical baselines. Postage and
 fees are left out."
 

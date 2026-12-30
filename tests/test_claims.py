@@ -73,7 +73,7 @@ def test_readme_says_how_many_cards_the_sandbox_shop_re_scores():
 # The benchmark's counts over products only (ADR 0034, changed 30.12.2026), pinned by tests/test_backtest_uci_reproduction.py
 # (EASE, n = 633) and by the live uci-check (Aito's 181 of 633).
 UCI_BUYERS, UCI_AITO_HITS, UCI_EASE_HITS = 633, 181, 98
-UCI_CLAIM = ("For buyers with 1–2 earlier orders, Aito's top suggestion was in their next orders "
+UCI_CLAIM = ("For buyers with 1–2 earlier orders, Aito's top suggestion was in their next order "
              "29 % of the time, against 15 % for the strongest of five classical baselines. "
              "Postage and fees are left out.")
 
@@ -91,7 +91,7 @@ def test_the_uci_claim_is_worded_the_same_wherever_it_is_quoted(path):
 
 def test_the_demo_scripts_uci_row_gives_the_same_counts():
     assert says("docs/demo-script.md", f"29 %: {UCI_AITO_HITS} of {UCI_BUYERS} buyers")
-    assert says("docs/demo-script.md", "15 %: EASE, 15.5 %")
+    assert says("docs/demo-script.md", "15 %: EASE, 15.48 %")
 
 
 # ── UI copy against the constants it describes ───────────────────────────
