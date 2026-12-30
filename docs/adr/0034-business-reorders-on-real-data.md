@@ -11,13 +11,13 @@ years of invoices from a UK online giftware wholesaler, many of whose
 customers are themselves businesses. The result is cleared for use:
 
 > For buyers with 1–2 earlier orders, Aito's top suggestion was in their next
-> orders 31 % of the time, against 15 % for the strongest of five classical
-> baselines (EASE).
+> orders 29 % of the time, against 15 % for the strongest of five classical
+> baselines (EASE). Postage and fees are left out.
 
 A buyer's reorder is the B2B use case partners ask about (a draft of the next
 order, ready before they ask). This ADR adds one page that shows it on that
-data, with the benchmark's own query, so the number on the page is the
-benchmarked one.
+data, with the benchmark's own query. The number on the page is the benchmark's,
+counted over products only (amended 30.12.2026, below).
 
 Source: Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning
 Repository. https://doi.org/10.24432/C5CG6D. Licence CC BY 4.0: attribution
@@ -89,15 +89,23 @@ Money is shown in £, as the data are; nothing is converted.
 ## The claim, as cleared
 
 - **Say:** "For buyers with 1–2 earlier orders, Aito's top suggestion was in
-  their next orders 31 % of the time, against 15 % for the strongest of five
-  classical baselines."
+  their next orders 29 % of the time, against 15 % for the strongest of five
+  classical baselines. Postage and fees are left out."
 - **Don't say:**
   - "the whole order was right" (it's the top suggestion: hit@1);
   - "beats every baseline": for buyers with 3 or more orders, Aito and the
     best classical baseline tie (paired test, n = 1,708). That's a tie, not
     a loss, and the page doesn't concede one;
   - anything about buyers with no history (there Aito equals popularity).
-- **Overall:** 31.5 % vs 28.7 % for the strongest baseline.
+- **Overall:** 31.5 % vs 28.7 % for the strongest baseline. Postage is
+  included in this figure and in the tie above; neither has been rechecked
+  without it.
+- **Changed 30.12.2026 (Antti):** the claim was 31 % (197 of 636), with
+  postage counted as a product. The page suggests products only, so its
+  figure now counts products only: 181 of 633 (28.6 %) against EASE's 98
+  (15.5 %). Nothing was retrained without the postage lines; they were taken
+  out of the finished suggestions. Counts and method:
+  [`business-reorders-products-only.md`](../verification/business-reorders-products-only.md).
 
 ## Demo impact
 

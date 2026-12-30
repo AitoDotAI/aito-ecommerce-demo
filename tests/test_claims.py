@@ -70,15 +70,16 @@ def test_readme_says_how_many_cards_the_sandbox_shop_re_scores():
 
 # ── The real-data claim: README, the Evidence copy, the demo script and ADR 0034 ──────────────
 
-# The benchmark's counts, pinned by tests/test_backtest_uci_reproduction.py (hits in the 1–2 slice, n = 636)
-# and by the live uci-check (Aito's 197 of 636).
-UCI_BUYERS, UCI_AITO_HITS, UCI_EASE_HITS = 636, 197, 98
+# The benchmark's counts over products only (ADR 0034, changed 30.12.2026), pinned by tests/test_backtest_uci_reproduction.py
+# (EASE, n = 633) and by the live uci-check (Aito's 181 of 633).
+UCI_BUYERS, UCI_AITO_HITS, UCI_EASE_HITS = 633, 181, 98
 UCI_CLAIM = ("For buyers with 1–2 earlier orders, Aito's top suggestion was in their next orders "
-             "31 % of the time, against 15 % for the strongest of five classical baselines.")
+             "29 % of the time, against 15 % for the strongest of five classical baselines. "
+             "Postage and fees are left out.")
 
 
 def test_the_uci_claim_is_what_its_counts_round_to():
-    assert round(UCI_AITO_HITS / UCI_BUYERS * 100) == 31
+    assert round(UCI_AITO_HITS / UCI_BUYERS * 100) == 29
     assert round(UCI_EASE_HITS / UCI_BUYERS * 100) == 15
 
 
@@ -89,8 +90,8 @@ def test_the_uci_claim_is_worded_the_same_wherever_it_is_quoted(path):
 
 
 def test_the_demo_scripts_uci_row_gives_the_same_counts():
-    assert says("docs/demo-script.md", f"31 %: {UCI_AITO_HITS} of {UCI_BUYERS} buyers")
-    assert says("docs/demo-script.md", "15 %: EASE, 15.4 %")
+    assert says("docs/demo-script.md", f"29 %: {UCI_AITO_HITS} of {UCI_BUYERS} buyers")
+    assert says("docs/demo-script.md", "15 %: EASE, 15.5 %")
 
 
 # ── UI copy against the constants it describes ───────────────────────────
