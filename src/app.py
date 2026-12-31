@@ -20,7 +20,7 @@ from pathlib import Path
 
 from typing import Literal
 
-from fastapi import FastAPI, Query, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -392,7 +392,16 @@ def _view_data(name: str) -> dict | None:
 
 # The KPI API (td-20261222084704024462; CPO 23.12): the BI dashboard's answers, read-only, for the dashboard and aito-agent-frame's tool alike.
 # It reads through the app's own client (`_search` only); deployed behind the same auth as the rest of the demo.
-app.include_router(make_kpi_router(lambda: lambda op, body: aito._request("POST", f"/{op}", json=body), client_factory=lambda: aito))
+if _PUBLIC:
+    # Not part of the public demo yet: on generated data it shows +285 % growth and a forecast, and two of its blocks are empty. Its page
+    # (`/kpis/`, served from the built frontend) and its API answer 404; routes of their own, ahead of the static mount below.
+    @app.get("/kpis", include_in_schema=False)
+    @app.get("/kpis/{rest:path}", include_in_schema=False)
+    @app.get("/api/kpi/{rest:path}", include_in_schema=False)
+    def kpi_hidden_in_public_mode(rest: str = ""):
+        raise HTTPException(status_code=404)
+else:
+    app.include_router(make_kpi_router(lambda: lambda op, body: aito._request("POST", f"/{op}", json=body), client_factory=lambda: aito))
 
 
 @app.get("/api/overview")
