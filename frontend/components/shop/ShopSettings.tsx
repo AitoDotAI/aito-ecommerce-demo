@@ -76,9 +76,10 @@ export default function ShopSettings({ personalisation, lastOrder, season, month
         not. A later held-out check (February to April, each held out in turn) found worse: with the customer in the query
         <code>_recommend</code> gave figures of 60 % and over that were bought 15 % of the time
         (<code>docs/notes/recommend-calibration-results-2026-12-30.md</code>). The last order as cart words lost on both hit@12 and Brier
-        (<code>last-basket-prereg.md</code>). &quot;Their pets only&quot; is the default because it measured best; the last order stays on
-        because it shows what the shop learned from the order; the own-history choices are there to try, until the engine
-        faults are fixed.
+        (<code>last-basket-prereg.md</code>). &quot;Their pets only&quot; is the default because it measured clearly better than putting the customer in
+        the query; with the last order on, the default has not been measured exactly, and the nearest measured setting is no
+        better than the product&apos;s own purchase rate. The last order stays on because it shows what the shop learned from
+        the order; the own-history choices are there to try, for now.
       </div>
     </div>
   );

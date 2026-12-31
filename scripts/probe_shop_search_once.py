@@ -34,8 +34,8 @@ WORDS = 16
 # Words that name food both within and against the grain-free rule ("breed": only against it). There the two ways send different
 # candidates: ranked twice, the last query lists only the products the rule let through; ranked once, it lists them all.
 RULE_WORDS_TO_TRY = ["duck", "sheba", "control", "weight", "whitefish", "value", "breed"]
-# As the page asks by default, and without the customer and with the season.
-CONDITIONS = {"page default": {"identity": True, "season": False}, "no customer": {"identity": False, "season": True}}
+# As the page asks by default (the household's pets, no customer, no season), with the customer, and with the season.
+CONDITIONS = {"page default": {"identity": False, "season": False}, "with customer": {"identity": True, "season": False}, "with season": {"identity": False, "season": True}}
 SAME_P = 1e-9
 
 

@@ -6,7 +6,7 @@ Rule: `recommend-calibration-rule-2026-12-30.md`, committed before the run. Loca
 
 - **With the customer's identity in the query (the grid's default until this change), `_recommend` is bad and `_predict` of the same conditions is good.** Over 2,744 held-out list impressions: (a) `_recommend` Brier 0.215, AUC 0.546; (b) `_predict` Brier 0.140, AUC 0.662; (c) the product's overall rate Brier 0.152, AUC 0.632. 279 impressions got a figure of 60 % or more (mean 92.9 %); 15.4 % of them were bought (95 % interval 11.6-20.1 %). By the rule's reading: the `_recommend` fault, not the conditions or the data (engine tickets td-20261014203906606327 and td-20261025121311386579).
 - **Pets and month only (config P):** `_recommend` and `_predict` agree (Brier 0.141 and 0.140, AUC 0.656 and 0.665), and both beat the product's rate.
-- **Pets, month and the last order as basket words (config L):** `_recommend` Brier 0.156, AUC 0.620; `_predict` 0.140 / 0.662. After this change the page's default is L (it also sends the last order); the page's earlier default, identity plus last order, was not measured as one setting.
+- **Pets, month and the last order as basket words (config L):** `_recommend` Brier 0.156, AUC 0.620; `_predict` 0.140 / 0.662. L is **no better than the product's own purchase rate** (0.152 / 0.632); it is clearly better than identity (0.215 / 0.546), and that is the reason for the change. The page's new default (pets and the last order, **without** the month: `season=0`) was not measured as such; L is the nearest, and the old default (identity plus last order) was not measured either.
 - **Within one customer's grid** (256 customer-months): AUC 0.628 for `_recommend` without identity, 0.617 for `_predict` per product with identity, 0.571 for today's `_recommend` with identity. Ranking by `_predict` per product costs about five times a `_recommend` (one `_batch` of ~260 predictions took 1.8-2.4 s against 0.34-0.53 s locally) and gains nothing over dropping the identity.
 - **Strictly by the rule (every reported bin inside its interval), nothing is calibrated:** the 0-20 % bin shows 9-10 % against 13-15 % observed in both (a) and (b), about four points low. The observed rate per month (18.4, 18.8, 16.1 %) is above the mean `_predict` figure (13.7-13.8 %) every month; a trend does not explain it (all-customer list purchase rate 8.3, 8.8, 10.5 %). An untested guess: the training mixes anonymous visitors, who buy less, with customers.
 - **Sample shortfall:** the rule asks for at least 1,000 impressions per surface; the run reached 935 (for_you), 959 (search) and 850 (other lists) per configuration, after 733 impressions the page's own pets filter gives no figure for and 431 of customers the Shop cannot read were left out. The size of the gap does not depend on it.
@@ -16,7 +16,11 @@ Rule: `recommend-calibration-rule-2026-12-30.md`, committed before the run. Loca
 
 ## What this changed
 
-"Picked for you" asks with the household's pets and the month (and the last order), not the customer's identity, until the engine faults are fixed and the check above is repeated. The identity choices stay in the page's settings.
+"Picked for you" and the Shop's search ask with the household's pets (and the last order, without the month), not the customer's identity, for now. What the page asks was not measured exactly (see the deviation note). The identity choices stay in the page's settings.
+
+## Deviation note, 31.12.2026
+
+The rule file defines its P as pets, month and the last order's basket words. This file's tables call that config L, and use P for pets and month only; the rule is not rewritten. Two settings were not measured: the page's exact default (pets and the last order, no month) and the old default (identity and the last order, no month). A next step: measure exactly what the page asks, with and without the last order.
 
 ## Tables
 
