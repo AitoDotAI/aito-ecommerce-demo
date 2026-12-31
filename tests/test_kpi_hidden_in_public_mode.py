@@ -26,7 +26,9 @@ def test_the_kpi_page_answers_404_by_any_method_and_any_number_of_slashes_in_pub
     c = client(request, monkeypatch, public=True)
     app_module = request.getfixturevalue("app_module")
 
-    # The hiding must be the app's own answer: a test run has no built frontend, so any 404 would pass.
+    # The hiding must be the app's own answer: a test run has no built frontend, so any 404 would pass. That is why GET is compared with the
+    # middleware's body. HEAD has no body to compare, so its 404 alone would pass without the middleware here; the GET and `//` cases carry
+    # the proof, and HEAD is read once on the deployed build (`curl -I /kpis/`, after the deploy).
     for path in ("/kpis", "/kpis/", "//kpis/", "///kpis", "/kpis/?kpi=churn", "/api/kpi/v1/choices", "//api/kpi/v1/series"):
         for method in ("GET", "HEAD"):
             response = c.request(method, "http://testserver" + path)   # spelled out, or "//kpis/" parses as a host

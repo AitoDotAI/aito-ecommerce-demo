@@ -4,7 +4,7 @@ Rule: `recommend-calibration-rule-2026-12-30.md`, committed before the run. Loca
 
 ## Headline
 
-- **With the customer's identity in the query (the grid's default until this change), `_recommend` is bad and `_predict` of the same conditions is good.** Over 2,744 held-out list impressions: (a) `_recommend` Brier 0.215, AUC 0.546; (b) `_predict` Brier 0.140, AUC 0.662; (c) the product's overall rate Brier 0.152, AUC 0.632. 279 impressions got a figure of 60 % or more (mean 92.9 %); 15.4 % of them were bought (95 % interval 11.6-20.1 %). By the rule's reading: the `_recommend` fault, not the conditions or the data (engine tickets td-20261014203906606327 and td-20261025121311386579).
+- **With the customer's identity in the query (config I: pets, month and identity, without the last order; the old default, identity with the last order and without the month, was not measured), `_recommend` is bad and `_predict` of the same conditions is good.** Over 2,744 held-out list impressions: (a) `_recommend` Brier 0.215, AUC 0.546; (b) `_predict` Brier 0.140, AUC 0.662; (c) the product's overall rate Brier 0.152, AUC 0.632. 279 impressions got a figure of 60 % or more (mean 92.9 %); 15.4 % of them were bought (95 % interval 11.6-20.1 %). By the rule's reading: the `_recommend` fault, not the conditions or the data (engine tickets td-20261014203906606327 and td-20261025121311386579).
 - **Pets and month only (config P):** `_recommend` and `_predict` agree (Brier 0.141 and 0.140, AUC 0.656 and 0.665), and both beat the product's rate.
 - **Pets, month and the last order as basket words (config L):** `_recommend` Brier 0.156, AUC 0.620; `_predict` 0.140 / 0.662. L is **no better than the product's own purchase rate** (0.152 / 0.632); it is clearly better than identity (0.215 / 0.546), and that is the reason for the change. The page's new default (pets and the last order, **without** the month: `season=0`) was not measured as such; L is the nearest, and the old default (identity plus last order) was not measured either.
 - **Within one customer's grid** (256 customer-months): AUC 0.628 for `_recommend` without identity, 0.617 for `_predict` per product with identity, 0.571 for today's `_recommend` with identity. Ranking by `_predict` per product costs about five times a `_recommend` (one `_batch` of ~260 predictions took 1.8-2.4 s against 0.34-0.53 s locally) and gains nothing over dropping the identity.
@@ -16,11 +16,11 @@ Rule: `recommend-calibration-rule-2026-12-30.md`, committed before the run. Loca
 
 ## What this changed
 
-"Picked for you" and the Shop's search ask with the household's pets (and the last order, without the month), not the customer's identity, for now. What the page asks was not measured exactly (see the deviation note). The identity choices stay in the page's settings.
+"Picked for you" asks with the household's pets and the last order, without the month, and the Shop's search asks with the household's pets only, without the month and without the last order (`/api/shop/search` has no `recent`); neither asks with the customer's identity, for now. What the page asks was not measured exactly (see the deviation note). The identity choices stay in the page's settings.
 
 ## Deviation note, 31.12.2026
 
-The rule file defines its P as pets, month and the last order's basket words. This file's tables call that config L, and use P for pets and month only; the rule is not rewritten. Two settings were not measured: the page's exact default (pets and the last order, no month) and the old default (identity and the last order, no month). A next step: measure exactly what the page asks, with and without the last order.
+The rule file defines its P as pets, month and the last order's basket words, and its I as P plus the customer's identity, so the rule's I includes the last order. This file's tables call the rule's P config L and use P for pets and month only, and the table's I is pets, month and identity **without** the last order: it is not the rule's I. The rule is not rewritten. Two settings were not measured: the page's exact default (pets and the last order, no month) and the old default (identity and the last order, no month). A next step: measure exactly what the page asks, with and without the last order.
 
 ## Tables
 
@@ -29,7 +29,7 @@ All surfaces pooled, (a) `_recommend` / (b) `_predict` / (c) product rate:
 | Config | (a) Brier, AUC | (b) Brier, AUC | (c) Brier, AUC |
 |---|---|---|---|
 | P: pets + month | 0.141, 0.656 | 0.140, 0.665 | 0.152, 0.632 |
-| I: identity added (the old default) | 0.215, 0.546 | 0.140, 0.662 | 0.152, 0.632 |
+| I: pets + month + identity (no last order; not the old default) | 0.215, 0.546 | 0.140, 0.662 | 0.152, 0.632 |
 | L: pets + month + last order as basket words | 0.156, 0.620 | 0.140, 0.662 | 0.152, 0.632 |
 
 Config I, the figure against what happened, by bin (all surfaces):
