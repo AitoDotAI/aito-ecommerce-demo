@@ -2,9 +2,12 @@ export type Personalisation = "history" | "history-pets" | "pets";
 
 const CHOICES: Personalisation[] = ["history", "history-pets", "pets"];
 
-/** "Picked for you" keeps the household's pets filter unless the URL says otherwise: with the customer in the
- *  query and no pets filter, a thin pet signal let an aquarium filter pad into a dog household's picks. */
-export const DEFAULT_PERSONALISATION: Personalisation = "history-pets";
+/** "Picked for you" asks with the household's pets and the month, not the customer's identity. With the identity in the
+ *  query `_recommend` gave figures of 60 % and over that were bought 15 % of the time, and ranked worse than the product's
+ *  plain purchase rate (held-out check, docs/notes/recommend-calibration-results-2026-12-30.md). The engine faults are
+ *  td-20261014203906606327 and td-20261025121311386579; when they are fixed, the identity choices can become the default
+ *  again, after the same held-out check. */
+export const DEFAULT_PERSONALISATION: Personalisation = "pets";
 
 export function parsePersonalisation(param: string): Personalisation {
   return (CHOICES as string[]).includes(param) ? (param as Personalisation) : DEFAULT_PERSONALISATION;

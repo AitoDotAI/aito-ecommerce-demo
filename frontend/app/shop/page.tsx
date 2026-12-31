@@ -36,7 +36,7 @@ const monthLabel = (m: string) =>
 function ShopView() {
   usePagePanel(shopPanel(), {
     title: "Shop",
-    description: "Be a shopper: the cart, the month and their history change what Aito suggests.",
+    description: "Be a shopper: the cart, the month and their last order change what Aito suggests.",
     breadcrumb: "Shop",
   });
   const { setPanel } = useShell();
@@ -47,8 +47,8 @@ function ShopView() {
   const months = sandbox ? [SANDBOX_MONTH, ...MONTHS] : MONTHS;
   const [cartParam] = useUrlState("cart", "");
   // An experiment: also rank by the customer themselves (`context.customer`, ADR 0033), not only their pets.
-  // How "Picked for you" is personalised (the ⚙ next to it). Defaults: own history with the pets filter kept, from the
-  // last order; the URL holds only what differs (`personalise=pets|history`, `last=none|path|path2`).
+  // How "Picked for you" is personalised (the ⚙ next to it). Defaults: the household's pets without the customer's identity,
+  // from the last order; the URL holds only what differs (`personalise=history|history-pets`, `last=none|path|path2`).
   const [personaliseParam] = useUrlState("personalise", "");
   const [lastParam] = useUrlState("last", "cart");
   // The season (the month as evidence) is off by default; the Month select is in the ⚙, shown with it on. A
