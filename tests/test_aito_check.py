@@ -960,28 +960,30 @@ UCI_REPRODUCTION_CHECKLIST = (
 )
 
 
-def test_uci_draft_reproduces_the_benchmarks_hit_at_1_for_buyers_with_1_2_orders(uci_client):
-    """The page's claim: for the 636 buyers with 1-2 orders before the cutoff
-    and a next order after it, Aito's top suggestion was in that next order
-    for 31 % (197 of 636 in the benchmark, aito-core 625867faca)."""
+def test_uci_draft_reproduces_the_benchmark_and_the_pages_claim_for_buyers_with_1_2_orders(uci_client):
+    """Two counts over the 636 buyers with 1-2 orders before the cutoff and a next order after it.
+    First the benchmark's own, on the raw ranking: 197 (aito-core 625867faca). Then the page's claim,
+    products only: the first suggestion that is a product was in that order for 181 of 633 (29 %);
+    3 buyers' next orders hold no product."""
+    from src.uci_not_goods import is_goods
     from src.uci_outcomes import load_outcomes
-    from src.uci_reorder_service import predicted_codes
+    from src.uci_reorder_service import RANKED, predicted_codes
 
     buyers = [o for o in load_outcomes().values() if 1 <= o.prior_invoices <= 2 and o.next_order]
     assert len(buyers) == 636, len(buyers)
 
-    hits = 0
+    hits = goods_hits = goods_buyers = 0
     for buyer in buyers:
-        codes = predicted_codes(uci_client, buyer.customer_id)
+        codes = predicted_codes(uci_client, buyer.customer_id, limit=RANKED)
         assert all(0.0 <= p <= 1.0 for _, p in codes), codes
         hits += codes[0][0] in buyer.next_order.codes
+        ordered = {c for c in buyer.next_order.codes if is_goods(c)}
+        goods_buyers += bool(ordered)
+        goods_hits += next(c for c, _ in codes if is_goods(c)) in ordered
 
-    hit_at_1 = hits / len(buyers)
-    # The query is deterministic, so the reproduction is exact: the same hits,
-    # not a number within a tolerance (±0.01 would be far tighter than the
-    # ±0.036 95 % interval at n = 636 anyway).
-    assert hits == 197, (
-        f"hit@1 {hit_at_1:.4f} ({hits} of {len(buyers)}), benchmark 197 of 636. {UCI_REPRODUCTION_CHECKLIST}")
+    # The query is deterministic, so both are exact: the same hits, not a number within a tolerance.
+    assert hits == 197, f"{hits} of {len(buyers)}, benchmark 197 of 636. {UCI_REPRODUCTION_CHECKLIST}"
+    assert (goods_hits, goods_buyers) == (181, 633), (goods_hits, goods_buyers)
 
 
 def test_uci_bought_together_answers_lifts_for_a_common_code(uci_client):

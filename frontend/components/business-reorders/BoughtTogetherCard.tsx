@@ -38,6 +38,11 @@ export default function BoughtTogetherCard({ options, code, onPick, data }: {
           <strong style={{ color: b.lift > 1 ? "var(--green)" : "var(--red)", whiteSpace: "nowrap" }}>{b.lift.toFixed(1)}×</strong>
         </div>
       ))}
+      {data && data.left_out.length > 0 && (
+        <div className="card-sub" style={{ marginTop: 8 }}>
+          Left out, because they aren&apos;t products: {data.left_out.join(", ")}.
+        </div>
+      )}
     </div>
   );
 }

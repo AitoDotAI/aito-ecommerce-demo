@@ -4,27 +4,40 @@ One `_predict` per buyer, the exact query Aito core benchmarked on UCI
 Online Retail II:
 
     {"from": "lines", "where": {"invoice.customer_id": id},
-     "predict": "code", "limit": 10, "select": ["$p", "$value"]}
+     "predict": "code", "limit": 24, "select": ["$p", "$value"]}
+
+(the benchmark's body; the limit only says how much of the ranking to
+return, and leaves room for the lines dropped below).
 
 `lines` holds one row per (invoice, StockCode) before 2011-09-01, and
 `invoice.customer_id` reaches through the `lines.invoice` link to the
 invoice's buyer. So the ranking is P(code | a line of this buyer's): the
 buyer's own history, plus what buyers like them ordered.
 
+Lines that aren't products (postage, fees) are left out of the draft and of
+the next order's size: `src/uci_not_goods.py`. `$p` is one product's share of
+all order lines, under 1 % even at the top, so the page shows the rank and in
+how many of the buyer's earlier orders the product was, not the number.
+
 The draft is then set against what the buyer really ordered next (their
 first invoice on or after the cutoff, which Aito never saw). The first
-line's mark is the benchmark's hit@1 for this buyer.
+line's mark is the benchmark's hit@1 for this buyer, except where the
+benchmark's own first suggestion was one of the lines left out here.
 """
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import asdict, dataclass
 
 from src.aito_client import AitoClient, AitoError
+from src.uci_not_goods import NOT_GOODS, NOT_GOODS_KINDS, is_goods
 from src.uci_outcomes import BuyerOutcome, load_outcomes
 from src.uci_products import lookup_products
 
 DRAFT_LENGTH = 10
+RANKED = DRAFT_LENGTH + len(NOT_GOODS)     # room to leave every line that isn't a product out
+MAX_EARLIER_LINES = 5_000     # ten codes, one line each per earlier order
 
 
 class UnknownBuyerError(LookupError):
@@ -35,7 +48,7 @@ class UnknownBuyerError(LookupError):
 class DraftLine:
     code: str
     description: str
-    probability: float        # Aito's $p for this code
+    earlier_orders: int       # how many of the buyer's earlier orders held it
     last_price_gbp: float
     ordered_next: bool        # in the buyer's next order (Aito never saw it)
 
@@ -47,26 +60,28 @@ class DraftOrder:
     lines: list[DraftLine]
     draft_value_gbp: float    # the lines' last prices, one unit each
     next_order_date: str | None
-    next_order_size: int      # distinct codes in the next order; 0 if none
+    next_order_size: int      # distinct products in the next order; 0 if none
+    left_out: list[str]       # the kinds of line that aren't products, for the page to say
     query: dict
 
     @property
     def top_suggestion_ordered(self) -> bool:
-        """The benchmark's hit@1: was the first line in the next order?"""
+        """Was the first line in the next order? (The benchmark's hit@1, over products.)"""
         return bool(self.lines) and self.lines[0].ordered_next
 
     def to_dict(self) -> dict:
         return {**asdict(self), "top_suggestion_ordered": self.top_suggestion_ordered}
 
 
-def draft_query(customer_id: str, limit: int = DRAFT_LENGTH) -> dict:
+def draft_query(customer_id: str, limit: int = RANKED) -> dict:
     """The `_predict` body, exactly as sent, for the page's query panel."""
     return {"from": "lines", "where": {"invoice.customer_id": customer_id},
             "predict": "code", "limit": limit, "select": ["$p", "$value"]}
 
 
-def predicted_codes(client: AitoClient, customer_id: str, limit: int = DRAFT_LENGTH) -> list[tuple[str, float]]:
-    """(code, $p) pairs, most probable first."""
+def predicted_codes(client: AitoClient, customer_id: str, limit: int = RANKED) -> list[tuple[str, float]]:
+    """(code, $p) pairs, most probable first: Aito's answer as it is, postage and all.
+    The benchmark counts on this ranking, so nothing is left out here."""
     body = draft_query(customer_id, limit)
     response = client.predict_rows(body["from"], body["predict"], where=body["where"],
                                    limit=body["limit"], select=body["select"])
@@ -80,15 +95,26 @@ def predicted_codes(client: AitoClient, customer_id: str, limit: int = DRAFT_LEN
     return [(hit["$value"], float(hit["$p"])) for hit in hits]
 
 
-def draft_order(client: AitoClient, customer_id: str, limit: int = DRAFT_LENGTH) -> DraftOrder:
+def earlier_orders_with(client: AitoClient, customer_id: str, codes: list[str]) -> Counter[str]:
+    """How many of the buyer's earlier orders held each code: `lines` has one row per (invoice, code)."""
+    response = client.search("lines", where={"invoice.customer_id": customer_id, "code": {"$or": codes}},
+                             select=["code"], limit=MAX_EARLIER_LINES)
+    hits = response["hits"]
+    if response["total"] > len(hits):
+        raise AitoError(f"only {len(hits)} of {response['total']} earlier lines of customer {customer_id} could be read")
+    return Counter(hit["code"] for hit in hits)
+
+
+def draft_order(client: AitoClient, customer_id: str) -> DraftOrder:
     outcome = _outcome(customer_id)
-    codes = predicted_codes(client, customer_id, limit)
-    products = lookup_products(client, [code for code, _ in codes])
-    ordered = outcome.next_order.codes if outcome.next_order else frozenset()
+    codes = [code for code, _ in predicted_codes(client, customer_id) if is_goods(code)][:DRAFT_LENGTH]
+    products = lookup_products(client, codes)
+    earlier = earlier_orders_with(client, customer_id, codes)
+    ordered = {code for code in outcome.next_order.codes if is_goods(code)} if outcome.next_order else set()
     lines = [
-        DraftLine(code=code, description=products[code].description, probability=round(p, 4),
+        DraftLine(code=code, description=products[code].description, earlier_orders=earlier[code],
                   last_price_gbp=products[code].last_price_gbp, ordered_next=code in ordered)
-        for code, p in codes
+        for code in codes
     ]
     return DraftOrder(
         customer_id=customer_id,
@@ -97,7 +123,8 @@ def draft_order(client: AitoClient, customer_id: str, limit: int = DRAFT_LENGTH)
         draft_value_gbp=round(sum(line.last_price_gbp for line in lines), 2),
         next_order_date=outcome.next_order.date if outcome.next_order else None,
         next_order_size=len(ordered),
-        query=draft_query(customer_id, limit),
+        left_out=NOT_GOODS_KINDS,
+        query=draft_query(customer_id),
     )
 
 

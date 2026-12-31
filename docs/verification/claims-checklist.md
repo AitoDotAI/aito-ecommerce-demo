@@ -15,14 +15,14 @@ which release that measurement was made on.
 | R3 | sandbox branch "deleted after 3 hours" (README:129) | `src/sandbox_envs.py` `MAX_AGE` | any | `test_readme_sandbox_branch_lives_as_long_as_the_code_lets_it` | ok |
 | R4 | a lever writes "May 2026" (README:130) | `src/demand_forecast.py` `FORECAST_MONTH` | 3b | `test_readme_names_the_month_a_lever_writes` | ok |
 | R5 | the sandbox Shop re-scores its "top 40" (README:132) | `src/shop_rescore.py` `RESCORED` | any | `test_readme_says_how_many_cards_the_sandbox_shop_re_scores` | ok |
-| R6 | 31 % against 15 % on UCI (README:48-50) | 197 of 636 and EASE 98 of 636 (`tests/test_backtest_uci_reproduction.py`, `uci-check`) | UCI, real data | `test_the_uci_claim_is_what_its_counts_round_to` | ok (the counts' own tests need `data/uci/`, skipped without it) |
+| R6 | 29 % against 15 % on UCI, products only (README:60-62) | 181 of 633 and EASE 98 of 633, 15.48 % (`tests/test_backtest_uci_reproduction.py`, `uci-check`) | UCI, real data | `test_the_uci_claim_is_what_its_counts_round_to` | ok (the counts' own tests need `data/uci/`, skipped without it) |
 | R7 | "6–8 minutes" walkthrough (README:19) | the demo script's own title | none | none | README now matches the script's title; a duration, not a measured number (no timed run) |
 
 ## UI copy
 
 | # | claim | where | source | test | status |
 |:--|:--|:--|:--|:--|:--|
-| U1 | 31 % / 15 % claim | `components/business-reorders/ClaimBox.tsx:8` | as R6 | `test_the_uci_claim_is_worded_the_same_wherever_it_is_quoted` | ok |
+| U1 | 29 % / 15 % claim | `components/business-reorders/ClaimBox.tsx:8` | as R6 | `test_the_uci_claim_is_worded_the_same_wherever_it_is_quoted` | ok |
 | U2 | "tested at 5–20 % off", "a quarter (13 weeks)", "even at 20 % off" | `app/supply/page.tsx:81,118` | `src/markdown_proposal.py` `DISCOUNT_LEVELS_PCT`, `HORIZON_WEEKS` | `test_supply_says_the_markdown_range_and_horizon_the_code_tests` | ok |
 | U3 | "30 or more" independent rows, "95 %" family interval | `lib/panel-content.ts:175` | `src/price_bands.py` `MIN_SWEET_SPOT_SUPPORT`, `src/lift_rows.py` `FAMILY_CONFIDENCE` | `test_the_lift_panel_says_the_support_and_confidence_it_requires` | ok |
 | U4 | the held-out sweeps' result, on which release | `components/shop/ShopSettings.tsx:74` | `docs/verification/last-basket-prereg.md` | `tests/test_shop_claims_are_traceable.py` (branch `traceable-shop-claims`) | ok after that branch; not re-measured on 3b |
@@ -43,7 +43,7 @@ which release that measurement was made on.
 | D8 | Shop kit path: Trixie Hideout small 22.5 %, medium 18.9 %, Exercise Wheel 16.1 %, PetNord Hideout 10 % (:171) | `GET /api/shop/suggestions?shopper=paivi&month=2026-04` → PetNord Hideout 22 %, Exercise Wheel 18.4 %, Trixie medium 18 %, small 12.7 % | 3a | `test_the_scripts_kit_path_is_the_order_and_percentages_the_shop_shows` | fixed 2026-10-30 (was: a different order) |
 | D9 | Buy again: Guinea Pig Mix Food 15kg, 67 % (:172) | the same endpoint | 3b | `test_the_scripts_buy_again_card_is_the_one_the_shop_shows` | ok |
 | D10 | Patterns: dog dry food + dental treats 3.11× (2.70–3.57), 64 % / 96 %, 2,168 of 10,894 (:313-315) | `GET /api/shop-analytics/baskets` → 3.17× (2.75–3.66), 64 % / 96 %, 2,044 of 10,594 | 3a | `test_the_scripts_dog_food_and_dental_treats_numbers_are_the_patterns_views` | fixed 2026-10-30 |
-| D11 | UCI row: 31 %: 197 of 636, 15.4 % EASE (:274-275) | as R6 | UCI | `test_the_demo_scripts_uci_row_gives_the_same_counts` | ok |
+| D11 | UCI row: 29 %: 181 of 633; EASE 98 of 633, 15.48 % (:344-345) | as R6 | UCI | `test_the_demo_scripts_uci_row_gives_the_same_counts` | ok |
 
 | D12 | Why chain 14.0 % × 1.32 × 1.11 × 1.00 = 20.4 %, shown 8 (0 bought) / 7 (4 bought) (:102) | `GET /api/product?sku=SKU-PT-0563…` `discount.bands` | 3b | `test_the_scripts_why_chain_multiplies_out_the_offer_bands_factors` | ok |
 | D13 | The 20 %+ row: 22.3 %, ×1.72, band lift 1.44, shown 7 (4 bought) (:139) | the same | 3b | `test_the_scripts_20_percent_row_is_the_bands_numbers` | ok |
