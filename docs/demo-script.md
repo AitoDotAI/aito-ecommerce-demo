@@ -207,7 +207,7 @@ shows it once, as the SKU Aito ranked highest; scores are never added
 
 | On screen | Number | Basis |
 |---|---|---|
-| Before the lever | Trixie Hideout, small is not among the 12 cards of "Picked for you" (April; May's rank **(Sunday)**). It is in "Next for their kit". Whether the lever brings it onto the page is not known: find it in the sandbox first, and leave this beat out if it doesn't show | the Shop's measured `_recommend`, read on master with the page's own defaults |
+| Before the lever | Trixie Hideout, small is the 3rd card of "Picked for you" (April, with the default that asks with her pets and not her identity; May's rank **(Sunday)**). It is also in "Next for their kit". Whether the lever moves it up is not known: find its rank in the sandbox first, and leave this beat out if it doesn't move | the Shop's measured `_recommend`, read on master with the page's own defaults |
 | After **(Sunday)** | Trixie Hideout, small rises, if the sandbox shows it, with "Score … ↑ … since the offer" and the chip "On offer ×…, learned across the shop" | `src/shop_rescore.py`: Aito's probability × the offer band's factor; the rank change counts cards, as the page shows them |
 | The card's explanation | "Aito's purchase probability … × offer band lift (shop-wide) × star band lift (shop-wide) = score …" | offer factor = lift(band) / lift(none), each from `$why` of `_predict purchased` (`src/shop_state_lifts.py`) |
 
@@ -247,8 +247,8 @@ If the Shop doesn't move, check that the URL still has `?db=` and
 
 **Without a sandbox:** the public Shop, `/shop/?shopper=paivi`, is April
 2026 and shows the same kit path and Buy again. Its "Picked for you" leads
-with PetNord Exercise Wheel, ★ 5, 12.5 % off (say "the top card", not its percentage: `docs/notes/recommend-p-on-shop-scenes-2026-12-30.md`)
-(`_recommend impressions` with her pets read from her orders, the month and the cart,
+with PetNord Veggie Crunch Treats 100g, soft (a €1.78 treat, ★ 3.8, no offer); the two hideouts come 3rd and 4th (say "the top card", not its percentage: `docs/notes/recommend-p-on-shop-scenes-2026-12-30.md`; read on the build that goes live, not on master)
+(`_recommend impressions` with her pets read from her orders, her last order as cart words and the cart; the month is not in the query by default,
 `src/shop_ranking.py`). Press the **?** on a card for the `$why` chain behind its
 percentage. Her Buy again rests on a single earlier order, so 67 % comes from
 very little history.

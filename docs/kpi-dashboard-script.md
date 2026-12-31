@@ -11,6 +11,7 @@ here.
 
 ## Before the session
 
+- **The page is hidden when `PUBLIC_DEMO=1`** (404 for `/kpis/` and `/api/kpi/*`, 31.12.2026), and `./do dev` sets it: start the app for this session with `PUBLIC_DEMO=0`.
 - **Start the app well ahead**, at least a few minutes before the room opens it. The start warms the churn scores and actions in the
   background (7.5–14 s measured); reads in the ~15 s after a start are slow. Open `/kpis/` once yourself after that.
 - **Run the preflight** on the session laptop once the app is up (with the built export and the KPI API on 8612):

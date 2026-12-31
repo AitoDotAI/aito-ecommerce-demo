@@ -14,6 +14,7 @@ Lifecycle:
 """
 
 import os
+import re
 
 from dataclasses import replace
 from pathlib import Path
@@ -198,6 +199,7 @@ app = FastAPI(
 # the API's own origin, and `./do dev`'s Next server proxies /api/ to the
 # backend, so neither needs CORS; curl ignores it.
 _PUBLIC = os.environ.get("PUBLIC_DEMO", "").lower() in ("1", "true", "yes")
+KPI_HIDDEN_DETAIL = "The KPI dashboard is not part of the public demo."
 _allow_origins = [o.strip() for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()]
 
 app.add_middleware(
@@ -392,7 +394,18 @@ def _view_data(name: str) -> dict | None:
 
 # The KPI API (td-20261222084704024462; CPO 23.12): the BI dashboard's answers, read-only, for the dashboard and aito-agent-frame's tool alike.
 # It reads through the app's own client (`_search` only); deployed behind the same auth as the rest of the demo.
-app.include_router(make_kpi_router(lambda: lambda op, body: aito._request("POST", f"/{op}", json=body), client_factory=lambda: aito))
+if _PUBLIC:
+    # Not part of the public demo yet: on generated data it shows +285 % growth and a forecast, and two of its blocks are empty. Its page
+    # (`/kpis/`, served from the built frontend) and its API answer 404, whatever the method and however many slashes the path has
+    # (the static mount serves `//kpis/` and answers HEAD), so a middleware looks at the path before any route does.
+    @app.middleware("http")
+    async def kpi_hidden_in_public_mode(request: Request, call_next):
+        path = re.sub(r"/{2,}", "/", request.scope["path"])
+        if path == "/kpis" or path.startswith(("/kpis/", "/api/kpi/")):
+            return JSONResponse(status_code=404, content={"detail": KPI_HIDDEN_DETAIL})
+        return await call_next(request)
+else:
+    app.include_router(make_kpi_router(lambda: lambda op, body: aito._request("POST", f"/{op}", json=body), client_factory=lambda: aito))
 
 
 @app.get("/api/overview")

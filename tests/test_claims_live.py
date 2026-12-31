@@ -160,19 +160,21 @@ def test_the_pushback_still_holds_at_20_percent_off_it_sells_about_as_well_as_at
 
 @pytest.fixture(scope="module")
 def picked_for_anna(app_client) -> list[dict]:
-    # The parameters the page sends by default (frontend/app/shop/page.tsx): her own history within her pets, the last basket as cart words.
-    return get(app_client, "/api/shop/grid?shopper=paivi&month=2026-04&cart=&identity=1&recent=cart&season=0")["items"]
+    # The parameters the page sends by default (frontend/app/shop/page.tsx): her pets without her identity, the last basket as cart words, no season.
+    return get(app_client, "/api/shop/grid?shopper=paivi&month=2026-04&cart=&recent=cart&season=0")["items"]
 
 
 def test_the_scripts_before_the_lever_row_is_where_the_hideout_stands_in_picked_for_you(picked_for_anna):
-    assert "Trixie Hideout, small" not in [x["name"] for x in picked_for_anna], "it is on the page again: write its rank into the script"
-    assert says(f"Trixie Hideout, small is not among the {len(picked_for_anna)} cards of \"Picked for you\"")
+    names = [x["name"] for x in picked_for_anna]
+
+    assert names.index("Trixie Hideout, small") == 2, f"its rank moved to {names.index('Trixie Hideout, small') + 1}: write it into the script"
+    assert says("Trixie Hideout, small is the 3rd card of \"Picked for you\"")
 
 
 def test_the_scripts_public_shop_line_names_the_card_picked_for_you_leads_with(picked_for_anna):
     top = picked_for_anna[0]
 
-    assert says(f"with {top['name']}, \"{round(top['p'] * 100)} % buy it when shown\", ★ {top['avg_rating']:g}")
+    assert says(f"with {top['name']} (a €{top['price_eur']:.2f} treat, ★ {top['avg_rating']:g}")
 
 
 # ── 4. The kit path's leader, the read-back and the offers row ──────────────────────────────
