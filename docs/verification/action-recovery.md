@@ -1,3 +1,5 @@
+> **Superseded as the figure to quote (1.1.2027).** The larger, frozen run, three seeds of about 4,500 customers each (`retention-euro-results.md`, prereg `retention-euro-prereg.md`), gives 51 to 63 % of customers for whom Aito's top action is the generator's best, and €3.05 to €3.17 per customer lost less than the best single action. Use that. The 81 % below is one run of 300 customers of one seed on release 3b, kept as history.
+
 # Does Aito recover the planted best action? (ADR 0051, slice 1)
 
 Run on env `release3b`, 2026-10-29, 300 random customers from `action_contexts`;

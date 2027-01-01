@@ -45,8 +45,9 @@ who to reach, what they have been through and which action fits them (an email,
 a discount, a voucher, an ad or an apology, each against doing nothing), not with
 the euros: the actions and their outcomes are simulated and the page says so. Open the next
 best action for one customer; say that an ad is only offered to customers who consented to
-tracking, and that the model's top action is the generator's best for 81 % of customers
-(`docs/verification/action-recovery.md`).
+tracking, and that the model's top action is the generator's best for 51 to 63 % of customers
+(three seeds of about 4,500 customers, on generated data; it loses €3.05 to €3.17 per customer less than the best single action:
+`docs/verification/retention-euro-results.md`). Do not quote 81 %: that was one run of 300 customers.
 
 **Five minutes before a call:** run `./do demo-check`. It makes read-only GETs to the demo's views, splits each call's
 time into DNS, connect, TLS, wait and transfer, and ends with one line: READY, or SLOW with whose stage it was. A slow

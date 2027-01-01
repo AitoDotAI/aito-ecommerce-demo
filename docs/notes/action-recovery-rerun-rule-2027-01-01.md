@@ -20,7 +20,7 @@ That is one run on one generation, with no interval.
 
 ## What is decided beforehand
 
-Amended 1.1.2027 13:45, still before any run (CPO decision, before the number exists; the first version, commit 3432a48, said the new
+Amended 1.1.2027 (commit time in git), still before any run (CPO decision, before the number exists; the first version, commit 3432a48, said the new
 figures replace the old ones).
 
 - **The public figure is the frozen three-seed run**, not this rerun: `docs/verification/retention-euro-results.md` (prereg
