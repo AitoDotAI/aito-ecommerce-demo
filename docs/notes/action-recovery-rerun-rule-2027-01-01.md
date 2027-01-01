@@ -20,10 +20,19 @@ That is one run on one generation, with no interval.
 
 ## What is decided beforehand
 
-**The new figures replace the old ones whatever they are**: higher, lower, or with an interval that includes 0.81. Anywhere the old figures
-stand (`docs/verification/action-recovery.md`, the website text, the demo script) they are changed to the new ones, with the date, the
-release and the interval, and the old run is kept in the report as history. If the new share is clearly lower, the text says so and
-does not cite the old one as the result.
+Amended 1.1.2027 13:45, still before any run (CPO decision, before the number exists; the first version, commit 3432a48, said the new
+figures replace the old ones).
+
+- **The public figure is the frozen three-seed run**, not this rerun: `docs/verification/retention-euro-results.md` (prereg
+  `retention-euro-prereg.md`, frozen 23.12.2026; seeds 3102, 3106, 3107, about 4,500 customers each): Aito's top action is the generator's
+  best for 51 to 63 % of customers, and it loses €3.05 to €3.17 per customer less than the best single action. It stays the public figure
+  **whatever this rerun gives**.
+- **This rerun is not a public figure.** It has 300 customers of one seed, and it exists to explain the gap to the 81 % of 29.10.
+  (`action-recovery.md`); it is reported as that, with its interval, in the results note.
+- **The 81 % and its table stop being quoted.** `docs/verification/action-recovery.md` gets a line on top that points to the larger run, and
+  the demo script carries the same figure (51 to 63 %). The 29.10. run stays in the report as history.
+- **The euro net on Retention.** The larger run says the euro net and the "Best:" pick may return to the Retention panel only with
+  Antti's yes. The page shows euros today; the results note says whether that yes was given and where, or that none was found.
 
 ## How the result is read
 
